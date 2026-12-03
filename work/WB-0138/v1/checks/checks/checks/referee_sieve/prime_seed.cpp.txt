@@ -1,0 +1,27 @@
+#include <cstdio>
+#include <cmath>
+#include <algorithm>
+#include <vector>
+int main(){
+ const unsigned X=4000000;
+ std::vector<unsigned> divisor(X+1);
+ std::vector<long double> logs(X+2), values(X+1);
+ for(unsigned n=1;n<=X+1;n++) logs[n]=logl(n);
+ for(unsigned p=2;p<=X;p++) if(!divisor[p]) for(unsigned n=p;n<=X;n+=p) divisor[n]=p;
+ for(unsigned j:{3,5,7,11,13}) {
+  long double weighted=0,theta=0,worst=0, integral=0;
+  values[1]=1;
+  for(unsigned n=1;n<=X;n++){
+   if(n>=2){
+    unsigned p=divisor[n], q=n/p;
+    unsigned rho=1+(p==j)+(j-1)*(p%j==1);
+    values[n]=(q%p)? (long double)rho*values[q]/(p-rho):0;
+    if (n==p){weighted+=rho*logs[p]/p; theta+=rho*logs[p];}
+   }
+   worst=std::max(worst,1.99L*logs[n+1]-weighted);
+   integral+=values[n]*(logs[X]-logs[n]);
+  }
+  long double end=1.99L*logs[X]-weighted+theta/X-1.99L;
+  printf("%u %.10Lf %.10Lf %.10Lf\n",j,worst,end,integral);
+ }
+}

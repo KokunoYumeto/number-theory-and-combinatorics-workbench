@@ -1,0 +1,23 @@
+// CC0 1.0. Segmented sieve with weighted-prefix block counts. No data input.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+int main(){
+ const long long limit=10000000000LL, segment=1000000;
+ std::vector<bool> small(100001,true); std::vector<int> primes;
+ for(int p=2;p<=100000;p++)if(small[p]){primes.push_back(p);if(p<=316)for(int j=p*p;j<=100000;j+=p)small[j]=false;}
+ std::array<int,5> mod{3,5,7,11,13}; long long total=0;
+ for(long long lo=0;lo<=limit;lo+=segment){
+  const long long hi=std::min(limit,lo+segment-1);std::vector<unsigned char> live(hi-lo+1,1);
+  for(long long p:primes){if(p*p>hi)break;for(long long j=std::max(p*p,(lo+p-1)/p*p);j<=hi;j+=p)live[j-lo]=0;}
+  if(lo==0)live[0]=live[1]=0;
+  const long long step=lo<1000000?1000000:lo<1000000000?10000:100000;
+  for(long long a=lo;a<=hi;a+=step){const long long b=std::min(a+step-1,hi);std::array<int,6> counts{};
+   for(long long n=a;n<=b;++n)if(live[n-lo]){++counts[0];for(int i=0;i<5;++i)counts[i+1]+=n%mod[i]==1;}
+   total+=counts[0];std::cout<<a<<' '<<b;for(int k:counts)std::cout<<' '<<k;std::cout<<'\n';}
+ }
+ if(total!=455052511){std::cerr<<"unexpected prime count: "<<total<<'\n';return 1;}std::cerr<<"pi(10^10) = "<<total<<'\n';
+}

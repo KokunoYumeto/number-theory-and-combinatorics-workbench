@@ -1,0 +1,31 @@
+3 deficit upper 101095474247/31250000000 integral lower 1615951128891/2500000000
+tail bound 3198180223881/1000000000000
+5 deficit upper 3471827665087/1000000000000 integral lower 3963725332087/10000000000
+tail bound 3429854269881/1000000000000
+7 deficit upper 4238100823313/1000000000000 integral lower 330319637493/1250000000
+tail bound 4111875592281/1000000000000
+11 deficit upper 2025297124457/500000000000 integral lower 15427377983/50000000
+tail bound 3799084002581/1000000000000
+13 deficit upper 4934404952567/1000000000000 integral lower 287605692333/1250000000
+tail bound 4404947007081/1000000000000
+ceil B x 100000 {3: 323506, 5: 347183, 7: 423811, 11: 405060, 13: 493441} floor I x 100000 {3: 64638045, 5: 39637253, 7: 26425570, 11: 30854755, 13: 23008455}
+(3, 5) 58 combined upper (outward) 0.684162 certifies
+(3, 5) 57 combined upper (outward) 0.697618 threshold not certified
+(3, 7) 84 combined upper (outward) 0.682264 certifies
+(3, 7) 83 combined upper (outward) 0.691518 certifies
+(3, 7) 82 combined upper (outward) 0.701031 threshold not certified
+(5, 7) 99 combined upper (outward) 0.680594 certifies
+(5, 7) 98 combined upper (outward) 0.688353 certifies
+(5, 7) 97 combined upper (outward) 0.696292 threshold not certified
+(3, 5, 7) 126 combined upper (outward) 0.682184 certifies
+(3, 5, 7) 125 combined upper (outward) 0.68858 certifies
+(3, 5, 7) 124 combined upper (outward) 0.695099 threshold not certified
+(3, 5, 7, 11) 186 combined upper (outward) 0.681492 certifies
+(3, 5, 7, 11) 185 combined upper (outward) 0.685945 certifies
+(3, 5, 7, 11) 184 combined upper (outward) 0.690458 certifies
+(3, 5, 7, 11) 183 combined upper (outward) 0.695032 threshold not certified
+(3, 5, 7, 11, 13) 273 combined upper (outward) 0.68383 certifies
+(3, 5, 7, 11, 13) 272 combined upper (outward) 0.686884 certifies
+(3, 5, 7, 11, 13) 271 combined upper (outward) 0.689966 certifies
+(3, 5, 7, 11, 13) 270 combined upper (outward) 0.693077 certifies
+(3, 5, 7, 11, 13) 269 combined upper (outward) 0.696216 threshold not certified

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Run in a clean copy of this source directory. No downloaded tables are used.
+set -eu
+out_dir=${1:-output}
+mkdir -p "$out_dir"
+c++ -O3 -std=c++17 prime_blocks.cpp -o "$out_dir/prime_blocks"
+c++ -O3 -std=c++17 -ffp-contract=off prime_constants.cpp -Wl,-l:libmpfr.so.6 -o "$out_dir/prime_constants"
+"$out_dir/prime_blocks" > "$out_dir/blocks.tsv" 2> "$out_dir/count.txt"
+"$out_dir/prime_constants" "$out_dir/blocks.tsv" > "$out_dir/factors.tsv"
+python3 certify.py "$out_dir/factors.tsv" parameters.tsv > "$out_dir/bounds.txt"
+python3 smoothness.py > "$out_dir/smoothness.txt"
+python3 definitions.py > "$out_dir/definitions.txt"
+cat "$out_dir/count.txt" "$out_dir/bounds.txt" "$out_dir/smoothness.txt" "$out_dir/definitions.txt"
+
+python3 support_denominators.py > "$out_dir/support_denominators.txt"
+python3 support_bounds.py "$out_dir/support_denominators.txt" > "$out_dir/support_bounds.txt"
+python3 independent_support.py > "$out_dir/independent_support.txt"
+cat "$out_dir/support_denominators.txt" "$out_dir/support_bounds.txt" "$out_dir/independent_support.txt"
+python3 independent_support_grid.py > "$out_dir/independent_support_grid.txt"

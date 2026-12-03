@@ -1,0 +1,1 @@
+310 complete residue tests; 28 exact interval sieve tests; W(3,5,7)=44; three false extensions rejected.

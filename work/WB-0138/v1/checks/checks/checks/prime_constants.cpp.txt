@@ -1,0 +1,73 @@
+// CC0 1.0. Real interval prefix bounds, local Riesz factors, and AP prime tails.
+// MPFR supplies correctly directed transcendental evaluations. Each elementary
+// long-double operation is expanded by one ULP (compile without fast-math).
+#include <gmp.h>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <vector>
+// Public MPFR 4 real-number ABI. This allows building on a runtime-only install.
+extern "C" {
+struct real_mp {long precision;int sign;long exponent;mp_limb_t* limbs;};
+void mpfr_init2(real_mp*,long); void mpfr_clear(real_mp*);
+int mpfr_set_ld(real_mp*,long double,int); long double mpfr_get_ld(const real_mp*,int);
+int mpfr_log(real_mp*,const real_mp*,int); int mpfr_exp(real_mp*,const real_mp*,int);
+}
+using F=long double;
+F lower(F x){return std::nextafter(x,-std::numeric_limits<F>::infinity());}
+F upper(F x){return std::nextafter(x,std::numeric_limits<F>::infinity());}
+struct I {F a,b;I(F x=0):a(x),b(x){} I(F x,F y):a(x),b(y){} };
+I operator+(I x,I y){return {lower(x.a+y.a),upper(x.b+y.b)};}
+I operator-(I x,I y){return {lower(x.a-y.b),upper(x.b-y.a)};}
+I operator*(I x,I y){std::array<F,4> t{x.a*y.a,x.a*y.b,x.b*y.a,x.b*y.b};return {lower(*std::min_element(t.begin(),t.end())),upper(*std::max_element(t.begin(),t.end()))};}
+I operator/(I x,I y){if(y.a*y.b<=0)throw std::domain_error("zero");return x*I(lower(1/y.b),upper(1/y.a));}
+I power(I x,int n){I y=1;while(n){if(n%2)y=y*x;n/=2;if(n)x=x*x;}return y;}
+I transc(I x,int (*fn)(real_mp*,const real_mp*,int)){
+ static real_mp v;static bool init=false;if(!init){mpfr_init2(&v,80);init=true;}
+ mpfr_set_ld(&v,x.a,0);fn(&v,&v,3);F lo=mpfr_get_ld(&v,3);
+ mpfr_set_ld(&v,x.b,0);fn(&v,&v,2);return {lo,mpfr_get_ld(&v,2)};
+}
+I logi(I x){return transc(x,mpfr_log);}I expi(I x){return transc(x,mpfr_exp);}
+void report(const char*tag,int l,I x){std::cout<<tag<<' '<<l<<' '<<lower(x.a)<<' '<<upper(x.b)<<'\n';}
+int main(int argc,char**argv){
+ if(argc!=2){std::cerr<<"usage: prime_constants BLOCK_COUNTS\n";return 1;}
+ static_assert(std::numeric_limits<F>::digits==64, "This enclosure uses 64-bit long-double significands.");
+ const int H=10000000,R=1000000;std::array<int,6> mods{1,3,5,7,11,13};
+ std::vector<bool> primes(H+1,true);primes[0]=primes[1]=false;for(int p=2;p*p<=H;p++)if(primes[p])for(int n=p*p;n<=H;n+=p)primes[n]=false;
+ std::array<I,6> sum{},C{},K{},J{},A{},h0{},h1{},h2{},norm{};
+ for(auto& j:J)j=1;
+ int counts=0;for(int p=2;p<=H;p++)if(primes[p]){++counts;I P=p,lp=logi(P),q=1/P, base=lp/(P*(P-1));I x=p<=R?expi(lp/4):0;
+  for(int i=0;i<6;i++){
+   int l=mods[i];bool hit=i==0||p%l==1;
+   if(hit&&p<R){A[i].b=std::max(A[i].b,(lp/(i?l-1:1)-sum[i]).b);sum[i]=sum[i]+lp/P;}
+   if(i==0){C[i]=C[i]+base;continue;}
+   int f=0;if(p!=l){f=1;int t=p%l;while(t!=1){t=t*(p%l)%l;++f;}}
+   I pf=power(P,f);if(f==1)C[i]=C[i]+base;else if(f>1){C[i]=C[i]+lp/(pf-1);K[i]=K[i]-(I(l-1)/f)*logi(1-1/pf);}
+   if(hit&&p<10000)J[i]=J[i]*((1-I(l)/P)/power(1-q,l));
+   if(p>R)continue;
+   const int rho=f==0?2:f==1?l:1;I t=x/P,alpha=I(rho)/(P-rho), N;
+   if(f==0)N=1+(alpha-q)*x+alpha*x*x/P;
+   else if(f==1)N=2+(alpha*x-1)*power(1+t,l);
+   else N=(1+(x+x*x)/(P*(P-1)))*power(1+power(t,f),(l-1)/f);
+   norm[i]=norm[i]+logi(N);
+   I d0=logi(1-q)-logi(1-rho*q),d1=1/(P-1)-rho*q,d2=rho*(P-rho)*q*q-P/((P-1)*(P-1));
+   if(f){d0=d0+(I(l-1)/f)*logi(1-1/pf);d1=d1+I(l-1)/(pf-1);d2=d2-(l-1)*f*pf/((pf-1)*(pf-1));}
+   h0[i]=h0[i]+d0;h1[i]=h1[i]+lp*d1;h2[i]=h2[i]+lp*lp*d2;
+  }
+ }
+ if(counts!=664579)throw std::runtime_error("small sieve");
+ std::ifstream data(argv[1]);long long a,b,prev=-1,total=0;std::array<int,6> ns{};while(data>>a>>b){if(a!=prev+1||b<a)throw std::runtime_error("block boundary");prev=b;for(auto &n:ns)if(!(data>>n))throw std::runtime_error("missing block");total+=ns[0];if(a==0)continue;
+  I lb=logi(I(b));for(int i=0;i<6;i++){I density=I(1)/(i?mods[i]-1:1);A[i].b=std::max(A[i].b,(density*lb-sum[i]).b);sum[i]=sum[i]+I(ns[i])*lb/I(b);}
+ }
+ if(prev!=10000000000LL||total!=455052511)throw std::runtime_error("incomplete blocks");
+ // The lower endpoint of 'sum' bounds the full prefix from below.
+ std::cout<<std::setprecision(25);for(int i=0;i<6;i++){int l=mods[i];report("A_prefix",l,A[i]);report("S_lower",l,sum[i]);report("weighted",l,C[i]);if(i){report("logcor",l,K[i]);report("J",l,J[i]);report("h0",l,h0[i]);report("h1",l,h1[i]);report("h2",l,h2[i]);report("lognorm",l,norm[i]);}}
+}

@@ -1,0 +1,3 @@
+# Separate final referee calculations
+
+Compile `c++ -O2 -std=c++17 prime_seed.cpp -o prime_seed`, then run `./prime_seed` and compare its five lines to `prime_seed_expected.txt`. This program factors by the largest prime factor and evaluates finite inputs to four million, using floating arithmetic as a comparison against the rigorous directed bounds in the article. Run `python3 forty_ranges.py` with mpmath 1.3.0 installed; its stdout matches `forty_ranges_expected.txt`. The printed comparison uses 65-decimal working precision. The main paper and its two directed integer/interval implementations provide the proof of the strict numerical statements.

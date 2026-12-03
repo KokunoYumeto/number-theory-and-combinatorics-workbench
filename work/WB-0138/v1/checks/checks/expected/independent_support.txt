@@ -1,0 +1,10 @@
+3 deficit upper 101095474247/31250000000 integral lower 5040045651973/10000000000
+5 deficit upper 3471827665087/1000000000000 integral lower 3098097456623/10000000000
+log Y 124 combined upper (outward) 0.312165
+log Y 100 combined upper (outward) 0.392196
+log Y 80 combined upper (outward) 0.499468
+log Y 70 combined upper (outward) 0.579135
+log Y 64 combined upper (outward) 0.640752
+log Y 61 combined upper (outward) 0.676889
+log Y 60 combined upper (outward) 0.689883
+log Y 59 combined upper (outward) 0.703399

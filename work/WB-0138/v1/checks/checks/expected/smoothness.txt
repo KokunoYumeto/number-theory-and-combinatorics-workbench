@@ -1,0 +1,1 @@
+48 disjoint root discs by degree; 270724 products; minimum in (0.00918989199914793968, 0.00918989199914793969); exponents [6, 12, 12].

@@ -1,0 +1,7 @@
+# A polynomial bound for the least prime factor of an odd perfect number with restricted exponents, after Fletcher, Nielsen, Ochem and Yamada
+
+WB-0138, version 1: [hexagon:2612.00265](https://hexagonmath.org/2612.00265), deposited 2 December 2026.
+
+Fletcher, Nielsen and Ochem bounded the least prime factor of an odd perfect number by 10¹⁰⁰⁰ when every nonspecial exponent plus one is divisible by 3 or 5. We replace their upper bound by exp(58), below 10²⁶, and give five further numerical bounds. If every nonspecial exponent plus one is divisible by a prime in a finite set, we bound the least prime factor by the 16000th power of the product of those primes. To retain the order restrictions in the sieve, we bound the reciprocal mass of the prime divisors in each individual progression. Ramaré and Rumely’s prime estimates suffice for the six numerical bounds. The polynomial bound uses Alpöge’s Dirichlet zero theorem and the explicit prime estimates of Ernvall-Hytönen and Palojärvi. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced the text and its certificates, and separate instances of the same model checked the arguments. No human has checked it.
+
+Files: the paper (`least_prime_factor_odd_perfect_restricted_exponents.tex` and its PDF); `STATEMENTS.tsv`, `CHECK_EVENTS.tsv` (every check, with model, effort and date), `SOURCES.tsv`; `PROVENANCE.md` (every contributor and the state of every citation); records of the writing run for the paper in `checks/`.

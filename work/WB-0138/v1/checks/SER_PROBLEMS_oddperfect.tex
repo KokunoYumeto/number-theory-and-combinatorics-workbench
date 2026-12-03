@@ -1,0 +1,1668 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\sig}{\sigma}
+\newcommand{\G}{\mathbb G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\ph}{\varphi}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\title{A polynomial bound for the least prime factor of an odd perfect number with restricted exponents, after Fletcher, Nielsen, Ochem and Yamada}
+\author{}\date{2 December 2026}\begin{document}\maketitle
+\begin{abstract}
+Fletcher, Nielsen and Ochem bounded the least prime factor of an odd perfect number by $10^{1000}$ when every nonspecial exponent plus one is divisible by $3$ or $5$. We replace their upper bound by $e^{58}<10^{26}$ and give five further numerical bounds. If every nonspecial exponent plus one is divisible by a prime in a finite set, we bound the least prime factor by the $16000$th power of the product of those primes. To retain the order restrictions in the sieve, we bound the reciprocal mass of the prime divisors in each individual progression. Ramar\'e and Rumely's prime estimates suffice for the six numerical bounds. The polynomial bound uses Alp\"oge's Dirichlet zero theorem and the explicit prime estimates of Ernvall-Hyt\"onen and Paloj\"arvi. GPT-6 Astra (OpenAI, ChatGPT Pro mode) produced the text and its certificates, and separate instances of the same model checked the arguments. No human has checked it.
+\end{abstract}
+\section{The least prime factor in an exponent family}
+An \emph{odd perfect number} is an odd integer $N>1$ with $\sigma(N)=2N$, where $\sigma$ is the sum of its positive divisors. Euler's form is
+\begin{equation}\label{eq-opn-euler}
+ N=q^\alpha\prod_{p\ne q}p^{a_p},\qquad q\equiv\alpha\equiv1\pmod4,
+ \qquad a_p\equiv0\pmod2.
+\end{equation}
+Here and throughout a product indexed by $p\mid N$ runs over distinct prime factors; $q$ is the \emph{special prime}. For a nonempty finite set $\Pset$ of odd primes, define $\F(\Pset)$ to consist of the odd perfect numbers for which each $a_p+1$, with $p\ne q$, has a prime factor in $\Pset$. Write
+\[
+ B=\prod_{\ell\in\Pset}\ell,\quad h=|\Pset|,\quad L=\max\Pset,
+ \quad\kappa_\ell=\frac{\ell-1}{\ph(B)},\quad
+ \tau_\ell=\frac{\ell-2}{\ell-1}.
+\]
+The empty set gives an empty family, so causes no exception.
+
+The exponents alone place no upper bound on the number of prime factors. The question here is whether the congruence classes of those exponents nevertheless force a small prime. The common-divisor and mixed cases look very different. In the common-divisor case, if $m$ divides every nonspecial $a_p+1$, Kanold proved that $m^4\mid N$, and \citet[Theorem~1]{KanoldY} improved this to $m^5\mid N$. In a mixed family the greatest common divisor can be one.
+
+\citet[Main Theorem and Theorem~3]{FNO} prove the interval $(10^8,10^{1000})$ for $\F(\{3,5\})$ and an effective bound when all but a fixed number of exponents are constrained. \citet[Theorem~1]{Yamada} made the general bound explicit by combining the large sieve with estimates in progressions. We use the same forbidden classes. We retain them even above the proposed least divisor, except at primes that actually divide the candidate. We use the Dirichlet zero theorem of \citet{Alpoge} for all moduli and their divisors, precisely the hypothesis in \citet[Theorem~3, pp.~2--3 of arXiv v4]{EHP}.
+
+\begin{theorem}[Six mixed exponent families]\label{theorem-opn-support}
+Every $N\in\F(\Pset)$ has a prime factor strictly smaller than $e^g$ at the following thresholds.
+\[
+\begin{array}{c|rrrrrr}
+\Pset&\{3,5\}&\{3,7\}&\{5,7\}&\{3,5,7\}&\{3,5,7,11\}&\{3,5,7,11,13\}\\\hline
+g&58&83&98&125&184&270
+\end{array}
+\]
+\end{theorem}
+The first interval now ends below $10^{26}$. For example, the exponent pattern $2,4,2,4,\ldots$ at the nonspecial primes meets its hypothesis. Ochem and Zelinsky show that if exactly one nonspecial exponent exceeds two, its prime is $3$ and its exponent is at least $23\,000\,000\,000$ \citep[Theorem~1]{OZ}. Consequently no member of $\F(\{3,5\})$ has exactly one such exponent, by the lower bound of Fletcher, Nielsen and Ochem.
+
+\begin{theorem}[Polynomial dependence on the exponent primes]\label{theorem-opn-polynomial}
+Let $\Pset$ be a nonempty finite set of odd primes, $h=|\Pset|$ and $B=\prod_{j\in\Pset}j$. Every $N\in\F(\Pset)$ has a prime factor smaller than
+\[
+ \min\big\{(e^hB)^{9000},\;B^{16000}\big\}.
+\]
+With the classical prime progression estimates alone the bound is
+\[
+ \exp\!\left(360\sum_{j\in\Pset}\max(j,e^9)\right).
+\]
+\end{theorem}
+The number of factors of $N$, their sizes and the sizes of their exponents are unrestricted. The product $B$ of the allowed exponent primes is the only input needed for the second power bound. The proof first excludes a large reciprocal mass of prime divisors in any one progression $1\bmod j$; this lets us continue sieving in every one of these progressions at once.
+
+The parameter dependence in Yamada's Theorem~1 is exponential in a constant times $h\ph(B)B$, with the other parameters fixed. There is a threshold issue in its proof. Lemma~5, equation~(41), uses $z\ge x_0^{100.7}$ with $\log x_0=\max(\ell,e^9)$. The subsequent application requires the same lower bound on $x_1$. For $B=15$, $\ell=3$ and $s_0=2$, the definition in Theorem~1 gives $\log x_1=e^9$. Replacing its entry $e^{e^9}$ by $e^{100.7e^9}$ supplies the required threshold. This correction leaves the order of dependence on $B$ unchanged. The estimate of \citet[Theorem~3]{EHP} supplies a different threshold for all moduli.
+
+Gr\"un's least-prime estimate uses the number of prime factors \citep[p.~2]{FNO}. Ochem and Rao give lower bounds on the size of $N$ and its largest component \citep[Sections~3 and~5]{OR}. Nielsen bounds $N$ from above once its number of prime factors is fixed \citep[Corollary~1.8]{Nielsen}. Vega's bound in terms of the number of distinct prime factors likewise applies to a different parameter \citep[Corollary~9.4]{Vega26}. Mantovanelli withdrew his claimed exclusions of least primes $5,7,11,13,17$ on 13 November 2026 after finding missing support bounds in the application of Lemma~7.3 \citep{Mant}. The six families here require no such exclusions.
+
+\section{Proof overview}
+Fix a proposed lower bound $Y$ for all prime divisors. If $j\mid a_p+1$, each prime factor of $\Phi_j(p)$ divides $N$. Thus modulo any prime $r\equiv1\pmod j$ outside the support of $N$, the prime $p$ avoids all $j-1$ residues of order $j$. Instead of discarding a progression once its primes reach $Y$, we compare the full sieve with the sieve after removing just the classes at primes dividing $N$. The loss depends on the sum of $1/r$ over those prime divisors in $1\bmod j$. Sieve also within each such progression to bound that sum.
+
+For the six families a differential inequality for the integrated sieve denominator propagates a finite lower bound up to every larger scale. For primes $p$ up to $x$, the sieve needs the missing classes only up to $\sqrt{x}$, so the previous scale bounds the losses at the next. For the uniform result, a contradiction at the first progression whose reciprocal sum is too large removes the need for numerical iteration. A second treatment uses only the common progression $1\bmod B$ above the least prime. It gives an explicit Riesz lower bound for the full dimension-two denominator, and an independent check on the sizes of the six families. The valuation equations and the role of prime coordinates in the fixed-exponent hypersurface are given in the appendices.
+
+\section{The exponent condition gives a sieve}
+This section identifies exactly the residue classes that an odd perfect number must avoid.
+
+\begin{lemma}[Euler's form]\label{lemma-opn-euler}
+Every odd perfect number has the form \eqref{eq-opn-euler}.
+\end{lemma}
+\begin{proof}
+The factors $\sigma(p^a)=1+p+\cdots+p^a$ multiply to $2N$, whose $2$-adic valuation is one. Such a factor is even exactly when $a$ is odd. Thus exactly one exponent $\alpha$ is odd, at a prime $q$. Write $\alpha+1=2t$. Then
+\[
+ \sigma(q^\alpha)=(1+q)(1+q^2+\cdots+q^{2t-2}).
+\]
+The second factor must be odd, so $t$ is odd and $\alpha\equiv1\pmod4$. The first has $2$-adic valuation one, so $q\equiv1\pmod4$.
+An odd prime power cannot be perfect, since
+\[
+ \frac{\sigma(p^a)}{p^a}<\frac p{p-1}\le\frac32<2.
+\]
+Thus an odd perfect number has a non-special prime factor. In particular
+$\Pset_N$ is nonempty and the family associated to the empty set is empty.
+\end{proof}
+
+\begin{proposition}[The family reduction and the forbidden classes]\label{proposition-opn-structure}
+Every odd perfect number belongs to $\F(\Pset_N)$, where $\Pset_N$ is the union of the prime factors of its non-special $a_p+1$. In particular, nonexistence of odd perfect numbers is equivalent to emptiness of every $\F(\Pset)$.
+
+Suppose $N\in\F(\Pset)$, $(N,B)=1$, and $y$ is its least prime factor. Set
+\[
+ \begin{aligned}
+ Q_\ell&=\{p\mid N:p\ne q,\ \ell\mid a_p+1\},\\
+ R&=\{r\text{ prime}:r<y\}\cup
+ \{r\text{ prime}:r\ge y,\ r\equiv1\pmod B,\ r\ne q\}.
+ \end{aligned}
+\]
+No prime of $R$ divides $N$. Each $p\in Q_\ell$ satisfies $p\not\equiv1\pmod\ell$, and for every $r\in R$ with $r\equiv1\pmod\ell$, its residue modulo $r$ does not have order $\ell$. Furthermore
+\begin{equation}\label{eq-opn-abundance}
+ \sum_{\ell\in\Pset}\sum_{p\in Q_\ell}\frac1p>
+ T(y):=\frac{\log2-1/(y-1)}{1+1/y}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each non-special exponent is positive and even, so $a_p+1$ is an odd integer at least three. Its prime factors give the finite set $\Pset_N$. This proves the first assertion.
+
+For $p\in Q_\ell$, the cyclotomic factor
+\[
+ \Phi_\ell(p)=1+p+\cdots+p^{\ell-1}
+ \quad\text{divides}\quad \sigma(p^{a_p})\mid2N.
+\]
+It is odd. If $p\equiv1\pmod\ell$, then $\ell\mid\Phi_\ell(p)$, contrary to $(N,B)=1$. A prime $r<y$ cannot divide $N$. If $r\ge y$, $r\equiv1\pmod B$, $r\ne q$ and $r\mid N$, then $r\in Q_j$ for some $j\in\Pset$; but $r\equiv1\pmod j$ contradicts the assertion just proved. This proves $R\cap\{p:p\mid N\}=\varnothing$. Finally, if $r\equiv1\pmod\ell$, then $r\ne\ell$ and the roots of $\Phi_\ell$ over $\mathbb F_r$ are exactly the elements of order $\ell$. Such a root $p$ would force $r\mid N$.
+
+Since the sets $Q_\ell$ cover all non-special primes, with possible repetitions,
+\[
+ 2=\frac{\sigma(N)}N<\prod_{p\mid N}(1-1/p)^{-1}
+ \le(1-1/q)^{-1}\prod_{\ell\in\Pset}\prod_{p\in Q_\ell}(1-1/p)^{-1}.
+\]
+For $p\ge y\ge3$, the power series gives
+\[
+ -\log(1-1/p)\le \frac1p+\frac1{2p(p-1)}
+ \le\frac{1+1/y}{p},\qquad
+ -\log(1-1/q)\le\frac1{y-1}.
+\]
+Taking logarithms proves \eqref{eq-opn-abundance}.
+\end{proof}
+
+For a fixed $\ell$, sieve the interval $[1,t]$ by the class $0$ at every prime $r<w$, by the $\ell-1$ classes of order $\ell$ when $r\in R$ and $r\equiv1\pmod\ell$, and by the additional class $1$ at $r=\ell$. Let $\rho_\ell(r)$ be the number of classes. Thus $\rho_\ell(\ell)=2$, and otherwise it is either $1$ or $\ell$; in all cases $\rho_\ell(r)<r$. For squarefree $d$, put
+\[
+ g_\ell(d)=\prod_{r\mid d}\frac{\rho_\ell(r)}{r-\rho_\ell(r)},\quad
+ G_\ell(w)=\sum_{d\le w}g_\ell(d),\quad
+ V_\ell(z)=\prod_{r<z}\left(1-\frac{\rho_\ell(r)}r\right),
+\]
+where the sum defining $G_\ell$ is restricted to squarefree $d$ composed of primes $r<w$. The large sieve, in the precise form \citet[Lemma~1]{Yamada} obtains from Iwaniec--Kowalski, gives
+\begin{equation}\label{eq-opn-large}
+ \#\{n\in[1,t]:n\text{ avoids the classes at }r<w\}
+ \le\frac{t+w^2}{G_\ell(w)}.
+\end{equation}
+Consequently, if $\pi_\ell(t)=\#\{p\in Q_\ell:p\le t\}$, then
+\begin{equation}\label{eq-opn-count}
+ \pi_\ell(t)\le w+\frac{t+w^2}{G_\ell(w)}.
+\end{equation}
+The term $w$ allows for prime factors at most $w$; all the larger primes of $Q_\ell$ survive the sieve by Proposition~\ref{proposition-opn-structure}.
+
+\section{Removing the primes that divide the candidate}\label{sec-opn-deletion}
+The estimates in this section retain the order restrictions at every available prime. The cost of the lost restrictions is measured by the reciprocal mass of prime divisors of $N$ in a \emph{single} progression.
+
+Assume that every prime divisor of $N$ is at least $Y=e^g>L$. Assign each nonspecial prime to one eligible $j\in\Pset$, and use $Q'_j$ for the resulting disjoint classes. For a prime $m\in\Pset$ put $S_m(v)=\sum_{p\mid N,\,p\le v,\,p\equiv1\ (m)}1/p$ and put $S_1(v)=\sum_{p\mid N,\,p\le v}1/p$. Write $P_{jm}(x)$ for the number of primes in $Q'_j$ up to $x$ that are $1\bmod m$, allowing $m=1$. In particular $P_{jj}=0$ by Proposition~\ref{proposition-opn-structure}.
+
+\begin{lemma}[Changing the local sieve weights]\label{lemma-opn-local-deletion}
+Use the zero residue at every prime and the $j-1$ order-$j$ residues at a chosen subset of the primes $r\equiv1\pmod j$. The additional residue $1$ at $j$ may also be used. Write $\rho(r)$ for the local number of residues, $a(r)=\rho(r)/(r-\rho(r))$, and $G(u)=\sum_{d\le u}\mu^2(d)\prod_{r\mid d}a(r)$. For $m=1$ put $D_{jm}=1$, and for primes $m\ne j$ put $D_{jm}=m/(m-\rho(m))$. For any $u>1$,
+\[
+ P_{jm}(x)\le u+
+ \frac{(x/m+1+u^2)D_{jm}}{G(u)}
+ \exp\!\left(\sum_{\substack{r\mid N,\ r\le u\\r\equiv1\ (j)}}
+     \frac{j-1}{r-j}\right).
+\]
+In the sum only primes at which the full system imposes order restrictions are needed.
+\end{lemma}
+\begin{proof}
+At a prime $r\mid N$ the zero class still sieves primes larger than $u$; discard only the order-$j$ classes. Replacing its weight $a$ by $b=1/(r-1)$ changes the truncated sum in the ratio $(H+aH')/(H+bH')\le(1+a)/(1+b)$, since the sums with the other moduli satisfy $H'=G^{(r)}(u/r)\le H=G^{(r)}(u)$. The ratio is $(r-1)/(r-j)\le\exp((j-1)/(r-j))$ if $a=j/(r-j)$. Delete the weight at the progression prime $m$ altogether, at cost $1+a(m)=D_{jm}$. Every other modulus acts by an invertible affine change on the parameter $n$ in $1+mn$. Apply the large sieve of \citet[Proposition~1]{FNO} to the resulting interval. There are at most $u$ small primes to add back. The $d\le u$ convention follows equivalently by taking the sieve level down to $u$ from above in \eqref{eq-opn-large}.
+\end{proof}
+
+\subsection{A denominator bound from small-modulus prime sums}
+For the numerical bounds take all order restrictions, including the additional residue at $j$. Set $X=4\cdot10^6$, $\delta=1.99$ and $A_j(t)=\sum_{p\le t}\rho(p)\log p/p$. For the corresponding full weights put $I_j(v)=\int_0^vG(e^t)\,dt$.
+
+\begin{lemma}\label{lemma-opn-growth}
+Suppose $A_j(t)\ge\delta\log t-b_j$ for $t\ge1$ and $I_j(\log X)\ge J_j>0$. Then
+\[
+ G(u)\ge c_j(b_j+\log u)^\delta\quad(u\ge X),\qquad
+ c_j=\frac{(1+\delta)J_j}{(b_j+\log X)^{1+\delta}}.
+\]
+These hypotheses hold with the following values:
+\[
+\begin{array}{c|rrrrr}
+ j&3&5&7&11&13\\\hline
+ b_j&3.23506&3.47183&4.23811&4.05060&4.93441\\
+ J_j&646.38045&396.37253&264.25570&308.54755&230.08455 .
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Counting a prime factor of a squarefree integer with logarithmic weight gives
+\[
+ \sum_{n\le z}a(n)\log n
+ =\sum_{p\le z} a(p)\log p\,G^{(p)}(z/p)
+ \ge \sum_{n\le z}a(n)A_j(z/n),
+\]
+where $a(n)=\mu^2(n)\prod_{p\mid n}a(p)$. Indeed $G^{(p)}(w)\ge G(w)/(1+a(p))$ and $a(p)/(1+a(p))=\rho(p)/p$. Also $I_j(\log z)=\sum_{n\le z}a(n)\log(z/n)$. Therefore $(v+b_j)G(e^v)\ge(1+\delta) I_j(v)$. Since $I'_j(v)=G(e^v)$ almost everywhere, integrating its logarithmic derivative and substituting the resulting lower bound gives the claim.
+
+Here are reproducible details for the constants. For $X\le t\le10^{10}$, Ramar\'e and Rumely's Table~2 gives $|\theta(t;k,1)-t/\varphi(k)|\le c_k\sqrt t$ with the following constants \citep[Table~2, p.~422]{RR}:
+\[
+\begin{array}{c|rrrrrr} k&1&3&5&7&11&13\\\hline
+c_k&2.052818&1.798158&1.412480&1.105822&.976421&.892444
+\end{array}
+\] Above $10^{10}$ their Theorem~1 and Table~1 bound the relative errors in these six progressions by $.005$; for $k=1$ the stronger bound is $.000213$. Thus $1.99t\le\Theta_j(t)\le2.02t$ on $t\ge X$, where $\Theta_j(t)=\theta(t;1,1)+(j-1)\theta(t;j,1)+\log j$. For $X\le t\le10^{10}$ the maximum of $(c_1+(j-1)c_j)/\sqrt X+\log(j)/X$ over the five listed primes is below $.0064$. Partial summation gives $A_j(t)-A_j(X)\ge1.99\log(t/X)+1.99-\Theta_j(X)/X$.
+
+For completeness the finite calculations use only integers and rational numbers. Let $D=10^{10}$ and $M=1024$. Tabulate for $h=0,\dots,M$ the integer
+\[
+ d_h=\left\lfloor D\sum_{n=0}^{11}\frac{2}{2n+1}
+              \left(\frac{h}{2M+h}\right)^{2n+1}\right\rfloor.
+\]
+The discarded tail of twice the inverse hyperbolic tangent is at most $2(1/3)^{25}/(25(1-1/9))<1/D$. If $2^k\le n<2^{k+1}$ and $h=\lfloor M(n/2^k-1)\rfloor$, bracket $D\log n$ between $kd_M+d_h$ and $k(d_M+2)+d_{h+1}+2$. At every integer $1\le n\le X$ accumulate the lower prime terms $\lfloor\rho(p)(D\log p)_{\rm low}/p\rfloor$. Subtract this sum from $\delta(D\log(n+1))_{\rm up}$, take the maximum and divide by $D$. This covers the real points between successive integers. Also accumulate $\Theta_j(X)$ using the upper logarithms. Take the larger of the finite deficit and the upper endpoint for $1.99\log X-A_j(X)+\Theta_j(X)/X-1.99$. Rounding up to five decimals gives the displayed $b_j$. To bound $I_j(\log X)$, set $v(1)=D$ and, with $p$ the least prime of $n$, set $v(n)=0$ if $p^2\mid n$ and $v(n)=\lfloor\rho(p)v(n/p)/(p-\rho(p))\rfloor$ otherwise. Now $v(n)\le D a(n)$. For each $1\le n<X$, put $V=\sum_{d\le n}v(d)$ and $r=2n+1$. Add $\lfloor2V/r\rfloor+\lfloor2V/(3r^3)\rfloor$. This is a lower weight for the integral since $\log(1+1/n)=2\operatorname{arctanh}(1/r)\ge2/r+2/(3r^3)$. Division by $D$ and rounding down to five decimals gives the displayed $J_j$.
+\end{proof}
+
+\subsection{The six numerical bounds}
+Put $u=e^{-b_j}\sqrt{x/m}$ and $\lambda_j=j-1+.001$. In all six cases $u\ge X$ at $x=Y$ for every relevant $j,m$. For $r\ge Y$ one has $(j-1)/(r-j)\le\lambda_j/r$. Lemmas~\ref{lemma-opn-local-deletion} and \ref{lemma-opn-growth} give
+\[
+ P_{jm}(x)\le\sqrt x+
+  \frac{k_{jm}x}{(\log x-\log m)^\delta}\,
+  \exp\big(\lambda_j S_j(u)\big),\qquad x\ge Y,
+\]
+where $k_{j1}=(1.00001+e^{-2b_j})2^\delta/c_j$ and $k_{jm}=k_{j1}/(m-\rho(m))$ for primes $m\ne j$. The correction $.00001$ covers $m/x$. The factor $m-\rho(m)$ accounts in particular for $m\equiv1\pmod j$.
+
+Here is the complete recursion. For $m=1$ and $m\in\Pset$ initialize $F_m=0$; initialize $s_j=0$ for $j\in\Pset$. At step $n=0,\dots,39$ write $a=2^n g$, $b=2a$, and $v_j=\exp(\lambda_js_j)$. For a sum indexed by $j\ne m$ below, all $j\in\Pset$ are included when $m=1$. Update the running integrals by
+\[
+ F_m\leftarrow F_m+\sum_{j\ne m}\frac{k_{jm}v_j}{\delta-1}
+       \big[(a-\log m)^{1-\delta}-(b-\log m)^{1-\delta}\big].
+\]
+Simultaneously set the new $s_m$, for $m\in\Pset$, equal to the smaller of $.694$ and
+\[
+ F_m+\sum_{j\ne m}\frac{k_{jm}v_j}{(b-\log m)^\delta}+10^{-8}.
+\]
+Indeed, on $e^a\le x\le e^b$ the sieve level $u$ is strictly below $e^a$. At the first step $u<Y$ and no prime can have been lost. At every subsequent step the preceding $s_j$ bounds $S_j(e^a)$. Partial summation up to $e^b$ gives the displayed endpoint contribution. The total of the $\sqrt{x}$ terms, including endpoints, and the one special prime, is at most $3h/\sqrt Y+1/Y<10^{-8}$. The cap is valid since $\prod_{p\mid N}(1+1/p)\le2$ and $\sum_{n\ge Y}n^{-2}\le1/(Y-1)$, so $S_1(\infty)\le\log2+1/(Y-1)<.694$.
+
+Integrating the remaining range with this universal cap gives the following upper bound for $S_1(\infty)$:
+\[
+ F_1+10^{-8}+
+  \sum_j\frac{k_{j1}\exp(.694\lambda_j)}{(\delta-1)(2^{40}g)^{\delta-1}}.
+\]
+In the order of Theorem~\ref{theorem-opn-support}, with families ordered first by cardinality and then lexicographically, outward rounding gives
+\[
+ .68416112,\quad .69151732,\quad .68835210,\quad
+ .68857969,\quad .69045767,\quad .69307655 .
+\]
+All are below $.69314$. But $2<\prod_{p\mid N}(1-1/p)^{-1}$ gives $S_1(\infty)>\log 2-1/(Y-1)>.69314$, by expansion of the logarithms. This proves Theorem~\ref{theorem-opn-support}. Repeating with each $g$ one integer smaller gives values above $.6950$ in all six cases. This tests the finite inequalities; the true least possible bounds are unknown.
+
+\subsection{An estimate uniform in the exponent primes}
+For the uniform argument choose positive $T_j$ and impose the order-$j$ restrictions only at primes $p\ge e^{T_j}$. Elsewhere retain the zero class. Use either
+\[
+ T_j=25(1+\log j)\qquad\hbox{or}\qquad T_j=\max(j,e^9).
+\]
+The first choice uses the Dirichlet zero theorem. The second uses the earlier unconditional prime estimates of Yamada. Set $g=360\sum_jT_j$ and $Y=e^g$. In the singleton case $j^5\mid N$ by \citet[Theorem~1]{KanoldY}, which gives all the asserted upper bounds. Assume $h\ge2$.
+
+For $x\ge Y$ and $m=1$ or $m\in\Pset$, set $s=x/m$, $z=s^{1/6}$ and $u=\sqrt{s}/10$. Both choices give $\log s\ge.999\log x$, $\log s>40000$, and $\log s>100T_j$. Indeed $g\ge360T_j$ and $g\ge 1400\log m$: for the classical choice $\max(m,e^9)/\log m>4$. The least $g$ for two or more primes occurs for the first choice at $\Pset=\{3,5\}$ and exceeds $42000$. We claim
+\begin{equation}\label{eq-opn-single-dim}
+ \sum_{p<z}\rho(p)\log p/p<2.01\log z,\qquad
+ V(z):=\prod_{p<z}(1-\rho(p)/p)\le1.001 T_j/(\log z)^2.
+\end{equation}
+For the first choice, put $v=1+\log j$, $T=25v$. The Chebyshev error bound proved before \eqref{eq-opn-crudeerror} gives
+\[
+ (j-1)E_\theta(e^t,j)/e^t\le D(t):=10^4e^{v-1}v^3(t+1)^2e^{-t/2}.
+\]
+At $T$, the right side is at most $10^4\cdot26^2 v^5 e^{-11.5v-1}<.004$ by differentiation for $v\ge1+\log3$. Its logarithmic derivative is below $-1/3$ for $t\ge T$. By the two partial summations in Lemma~\ref{lemma-opn-mertens}, the error times $j-1$ in the log-weighted sum is at most $2D(T)+\int_T^\infty D(t)\,dt\le5D(T)$. The corresponding error in the reciprocal sum is at most $2D(T)/T+\int_T^\infty(1/t+1/t^2)D(t)\,dt\le7D(T)/T<.00054$. Its exponential is below $1.001$.
+For $T_j=\max(j,e^9)$, equations (39) and (40) of \citet[Lemma~4.2 of arXiv v6]{Yamada} give respectively a weighted error less than $10^{-4}(T_j^{-2}+(\log z)^{-2}+T_j^{-1})$ and a multiplicative error at most $\exp(1/(4000T_j^2))$, after taking the $(j-1)$st power in the product. The zero-class contribution to the sum in \eqref{eq-opn-single-dim} is at most $\log z$ by \eqref{eq-opn-RS}. Its ordinary reciprocal product is at least $\sum_{1\le n<z}1/n\ge\log z$. Use $1-\rho(p)/p\le(1-1/p)^{\rho(p)}$ and the single-progression product bound for the additional classes. In the prime sum an endpoint prime costs at most $jT_je^{-T_j}<1$. These estimates prove \eqref{eq-opn-single-dim}.
+
+Independently select each prime $p<z$ with probability $\rho(p)/p$. A squarefree product $d$ of the selected primes has probability $V(z)a(d)$. Its expected logarithm is less than $2.01\log z$. Markov's inequality and $\log u/\log z=3-6\log10/\log s>2.99$ give
+\[
+ 1/G(u)\le 112 T_j/(\log s)^2,
+\]
+since $36(1.001)/(1-2.01/2.99)<112$.
+
+Consider the first prime $v$ where any $(j-1)S_j(v)$ reaches $2/3$, if such a prime exists. For $Y\le x\le v$ we have $u<v$. At the deleted primes $(j-1)/(r-j)\le1.001(j-1)/r$ since $Y>1001j$ for every $j$. Lemma~\ref{lemma-opn-local-deletion} bounds the loss by $\exp(1.001\cdot2/3)<1.95$. For a prime $m\ne j$, $(m-1)D_{jm}/m$ is exactly one when $\rho(m)=1$. Otherwise $m\ge e^{T_j}>1001j$ and $(m-1)/(m-j)<1.001$. Since $s+1+u^2<1.02s$,
+\[
+ P_{jm}(x)\le\sqrt{x}+\frac{120D_{jm}(1.95)T_j x}{m(\log x)^2}.
+\]
+Partial summation up to $v$, including the boundary $P_{jm}(v)/v$, bounds each $(m-1)S_m(v)$ by
+\[
+ L/Y+3Lh/\sqrt Y+
+ 120(1.95)(1.001)(1+1/g)\frac{\sum_jT_j}{g}< .652 .
+\]
+Indeed $L=\max\Pset$, $h\le L$, and $L/Y+3Lh/\sqrt Y<10^{-5}$ because $g\ge1400\log L$ and $g>42000$. This contradicts a first crossing. The loss bound consequently holds for all $u$. Use $m=1$ and integrate to infinity, giving
+\[
+ S_1(\infty)\le Y^{-1}+2h/\sqrt Y+120(1.95)\sum_jT_j/g<.651 .
+\]
+This contradicts $S_1(\infty)>\log2-1/(Y-1)$. For the first choice $Y=(e^h B)^{9000}$. For $h\ge2$, the geometric mean of $h$ distinct odd primes is at least $\sqrt{15}$, so $9000(1+h/\log B)\le9000(1+2/\log15)<16000$. Substitution of the second choice gives the bound depending on $\sum_j\max(j,e^9)$. This proves Theorem~\ref{theorem-opn-polynomial}.
+
+\section{The common progression and the Riesz bound}\label{sec-opn-comparison}
+There is a second way to make the reciprocal-sum argument effective. Below $Y$ we use all available residue classes. Above $Y$ we use the common progression $1\bmod B$, in which at most one prime can divide $N$. This yields the following estimates and an explicit Riesz bound of independent interest. The first table is weaker than Theorem~\ref{theorem-opn-support} but its numerical proof uses a different denominator and a different high-range estimate. The uniform criterion below exhibits the sum of the reciprocals of the individual sieve densities.
+\begin{theorem}[Bounds from the common progression]\label{theorem-opn-numeric}
+If $N\in\F(\Pset)$, its least prime factor is strictly smaller than $e^g$ for the following values of $g$.
+\begin{center}\begin{tabular}{lr@{\hspace{2em}}lr}\toprule
+$\Pset$&$g$&$\Pset$&$g$\\\midrule
+$\{3,5\}$&123.61&$\{3,5,7\}$&486.56\\
+$\{3,7\}$&179.90&$\{3,5,7,11\}$&3760.16\\
+$\{5,7\}$&247.63&$\{3,5,7,11,13\}$&49601.77\\\bottomrule\end{tabular}\end{center}
+\end{theorem}
+\begin{theorem}[Uniform common-progression bound]\label{theorem-opn-general}
+For a nonempty finite set $\Pset$ of odd primes define
+\[
+ W(\Pset)=\ph(B)\sum_{\ell\in\Pset}\frac1{\ell-1}
+ =\sum_{\ell\in\Pset}\prod_{j\in\Pset\setminus\{\ell\}}(j-1).
+\]
+Every $N\in\F(\Pset)$ has a prime factor strictly below
+\begin{equation}\label{eq-opn-generalC}
+ C(\Pset)=\exp\!\left(10^6 W(\Pset)(1+\log L)\right).
+\end{equation}
+\end{theorem}
+
+
+\section{Explicit prime-sum estimates}
+This section turns the analytic input into the product and moment estimates needed by the sieve. Define $\theta(x;k,a)=\sum_{p\le x,\,p\equiv a\ (k)}\log p$. Ernvall-Hyt\"onen--Paloj\"arvi's Theorem~3 bounds $|\psi(x;k,a)-x/\ph(k)|$ by
+\begin{align}\label{eq-opn-EHP}
+ E(x,k)={}&\left(\frac1{8\pi\ph(k)}+\frac1{6\pi}\right)\sqrt{x}\log^2x
+ +(0.184\log k+8.250)\sqrt{x}\log x\notag\\
+ &+(5.314\log k+124.318)\sqrt{x}
+ +(5.048\log^2k+109.573\log k+725.316)\frac{\sqrt{x}}{\log x}\notag\\
+ &+(2.015\log k+0.5)\log x+R_1(k),
+\end{align}
+for $x\ge2$, $k\ge3$, $(a,k)=1$, where
+\[
+R_1(k)=\begin{cases}
+ .014\sqrt{k}\log k+.034\sqrt{k}+3.679\log k+263.886,&k<4\cdot10^5,\\
+ 1.858\log^2k+3.679\log k+104.626,&4\cdot10^5\le k<10^{29},\\
+ (.297\log\log k+.603)\log^2k+3.679\log k+104.626,&k\ge10^{29}.
+\end{cases}
+\]
+All terminating decimals in this paper denote exact rationals.
+
+Set
+\[
+ \Delta(x)=\log4\left(\sqrt{x}+x^{1/3}\frac{\log x}{\log2}\right),\qquad
+ E_\theta(x,k)=E(x,k)+\Delta(x).
+\]
+The elementary bound $\theta(t)<t\log4$ implies $0\le\psi(x)-\theta(x)\le\Delta(x)$. For completeness, the integer inequality $\prod_{p\le n}p<4^n$ follows by induction: at odd $n=2m+1$, the primes in $(m+1,2m+1]$ divide $\binom{2m+1}{m}\le4^m$; an even integer greater than two is composite. Summing $\theta(x^{1/j})$ over $j\ge2$ gives the asserted bound. Hence
+\[
+ |\theta(x;k,a)-x/\ph(k)|<E_\theta(x,k).
+\]
+For $y\ge10^8$ define
+\begin{align}\label{eq-opn-tails}
+ \epsilon_k(y)&=\frac{2E_\theta(y,k)}{y\log y}
+ +\int_y^\infty\frac{E_\theta(t,k)(1+\log t)}{t^2\log^2t}\,dt,\notag\\
+ \eta_k(y)&=\frac{2E_\theta(y,k)}y+\int_y^\infty\frac{E_\theta(t,k)}{t^2}\,dt.
+\end{align}
+
+\begin{lemma}[Mertens estimates]\label{lemma-opn-mertens}
+For $z>y\ge10^8$ and $(a,k)=1$,
+\begin{align}\label{eq-opn-mertens}
+ \left|\sum_{y<p\le z\atop p\equiv a\ (k)}\frac1p
+ -\frac1{\ph(k)}\log\frac{\log z}{\log y}\right|&\le\epsilon_k(y),\notag\\
+ \left|\sum_{y<p\le z\atop p\equiv a\ (k)}\frac{\log p}p
+ -\frac1{\ph(k)}\log\frac zy\right|&\le\eta_k(y),\notag\\
+ \prod_{y\le p<z\atop p\equiv a\ (k)}(1-1/p)
+ &\le\left(\frac{\log y}{\log z}\right)^{1/\ph(k)}e^{\epsilon_k(y)}.
+\end{align}
+Both error functions decrease with $y$.
+\end{lemma}
+\begin{proof}
+Put $R(t)=\theta(t;k,a)-t/\ph(k)$. Partial summation against $1/(t\log t)$ gives the error
+\[
+ \frac{R(z)}{z\log z}-\frac{R(y)}{y\log y}
+ +\int_y^z\frac{R(t)(1+\log t)}{t^2\log^2t}\,dt.
+\]
+Partial summation against $1/t$ gives $R(z)/z-R(y)/y+\int_y^zR(t)t^{-2}\,dt$. The functions $E_\theta(t,k)/t$ and $E_\theta(t,k)/(t\log t)$ decrease for $\log t\ge\log10^8$: each is a positive sum of terms $t^{-1/2}\log^jt$, $-2\le j\le2$, $t^{-1}\log^jt$, and $t^{-2/3}\log^jt$, whose derivatives have the asserted sign there. This proves the first two inequalities and the monotonicity of their upper bounds. Finally $\log(1-1/p)\le-1/p$. Apply the lower reciprocal-sum estimate, include the factor at $p=y$ if present, and approach $z$ from below. This proves the product estimate with its exact endpoint convention.
+\end{proof}
+
+We also use \citet[p.~70, (3.24) and (3.26)]{RS}:
+\begin{equation}\label{eq-opn-RS}
+ \sum_{p\le x}\frac{\log p}p<\log x,\qquad
+ \prod_{p<x}(1-1/p)\le\frac{e^{-\gamma}}{\log x}
+ \left(1+\frac1{2\log^2x}\right)\quad(x>1).
+\end{equation}
+Here $\gamma$ denotes Euler's constant. The product convention follows from the published strict $p\le x$ bound by a limit from below; this limiting step gives the weak inequality displayed here.
+
+Fix $Y\ge10^8$. Let $S_\ell=\sum_{p<Y,p\equiv1(\ell)}\log(1-1/p)$ and $T_\ell=\sum_{p\le Y,p\equiv1(\ell)}(\log p)/p$. We take $Y$ composite in all numerical applications. Define
+\begin{equation}\label{eq-opn-KD}
+ K_\ell=(\log Y)e^{(\ell-1)(S_\ell+\epsilon_\ell(Y))},\qquad
+ D_\ell=T_\ell-\frac{\log Y}{\ell-1}+\eta_\ell(Y).
+\end{equation}
+Lemma~\ref{lemma-opn-mertens} gives, for $x\ge Y$,
+\begin{equation}\label{eq-opn-endpoints}
+ \prod_{p<x\atop p\equiv1\ (\ell)}(1-1/p)^{\ell-1}\le\frac{K_\ell}{\log x},\qquad
+ \sum_{p<x\atop p\equiv1\ (\ell)}\frac{\log p}p\le\frac{\log x}{\ell-1}+D_\ell.
+\end{equation}
+The strict product prefix combines directly with the product over $[Y,x)$ in Lemma~\ref{lemma-opn-mertens}; the definition is valid even if $Y$ is prime. The non-strict weighted prefix gives a valid upper bound at $x=Y$ as well.
+
+\begin{lemma}[Moments with an endpoint upper bound]\label{lemma-opn-moments}
+Let $S(x)=\sum_{p\le x,p\in\mathcal C}(\log p)/p$, where $\mathcal C$ is a set of primes. Suppose
+\[
+ S(t)\ge d\log t-A\quad(t\ge2),\qquad
+ S(x-)\le d\log x+D\quad(x\ge Y),\qquad A\ge d\log2.
+\]
+Then, for every integer $j\ge1$ and $x\ge Y$,
+\begin{equation}\label{eq-opn-moments}
+ \sum_{p<x\atop p\in\mathcal C}\frac{\log^jp}{p}
+ \le\frac{d\log^jx}{j}+\max(A+D,0)\log^{j-1}x.
+\end{equation}
+For $z>y\ge Y$, the class $1\pmod k$ also satisfies
+\begin{equation}\label{eq-opn-tailmoments}
+ \sum_{y<p<z\atop p\equiv1\ (k)}\frac{\log^jp}{p}
+ \le\frac{\log^jz-\log^jy}{j\ph(k)}+2\eta_k(y)\log^{j-1}z.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j=1$, the endpoint upper bound implies \eqref{eq-opn-moments}, since $D\le\max(A+D,0)$. For $j\ge2$, Stieltjes integration by parts gives
+\[
+ (\log x)^{j-1}S(x-)-(j-1)\int_2^xS(t)\frac{\log^{j-2}t}{t}\,dt.
+\]
+Insert the two bounds and integrate. The result is
+\[
+ \frac{d\log^jx}{j}+(A+D)\log^{j-1}x
+ +\log^{j-1}2\left(\frac{d(j-1)}j\log2-A\right).
+\]
+The last term is nonpositive by the hypothesis on $A$; replacing $A+D$ by its positive part proves \eqref{eq-opn-moments}. For \eqref{eq-opn-tailmoments}, apply the same integration by parts to the sum over $(y,t]$, which differs from $\log(t/y)/\ph(k)$ by at most $\eta_k(y)$. The endpoint contributes at most $\eta_k(y)\log^{j-1}z$, and the integral at most $\eta_k(y)(\log^{j-1}z-\log^{j-1}y)$. The main term is exactly the first term on the right.
+\end{proof}
+
+\section{The explicit sieve criterion}\label{sec-opn-criterion}
+This section supplies a numerical criterion whose verification implies the least-prime bound.
+
+Assume $Y>L$. Choose $u>2$, $v>u$, and put $\lambda=v/u$. In addition to \eqref{eq-opn-endpoints}, choose constants $A_0,D_0,A_\ell,D_\ell$ such that
+\begin{align}\label{eq-opn-constantsconditions}
+ \log t-A_0&\le\sum_{p\le t}\frac{\log p}p&& (t\ge2),\notag\\
+ \sum_{p<x}\frac{\log p}p&\le\log x+D_0&& (x\ge Y),\notag\\
+ \frac{\log t}{\ell-1}-A_\ell&\le\sum_{p\le t\atop p\equiv1\ (\ell)}\frac{\log p}p&& (t\ge2),
+\end{align}
+with $A_0\ge\log2$ and $A_\ell\ge\log2/(\ell-1)$. Let $H<Y$ and put
+\[
+ J_\ell(H)=\prod_{r\le H\atop r\equiv1\ (\ell)}
+ \frac{1-\ell/r}{(1-1/r)^\ell},\qquad \widehat K_\ell=J_\ell(H)K_\ell.
+\]
+One may always take $J_\ell=1$. Write $e=\epsilon_B(Y^v)$, $H_B=\eta_B(Y^v)$, and
+\begin{align}\label{eq-opn-Cerror}
+ C_\ell&=A_0+D_0+(\ell-1)(A_\ell+D_\ell),\qquad
+ A_\ell^*=A_0+(\ell-1)A_\ell,\notag\\
+ Z_\ell(c)&=C_\ell(e^c-1)-A_\ell^*c
+ +\frac{\log Y}{\ell}\left(e^{c\log\ell/\log Y}-1\right),\notag\\
+ E_\ell(c,y)&=\frac{v\max(Z_\ell(c),0)}{\log y},\notag\\
+ \xi_\ell(y)&=1-\exp\{-c_\ell\lambda+2\Ein(c_\ell)+E_\ell(c_\ell,y)\},\notag\\
+ \Ein(c)&=\sum_{j=1}^\infty\frac{c^j}{j\,j!}\quad(c>0).
+\end{align}
+Here each $c_\ell>0$ is fixed, and we require $\xi_\ell(y)>0$. Define
+\begin{align}\label{eq-opn-U}
+ U_\ell(y)={}&\frac{y^{1/u-1}}{1-1/u}
+ +\frac{(1+y^{2/u-1})e^{-\gamma}\tau_\ell\widehat K_\ell}{\xi_\ell(y)\log y}
+ \left[
+ \left(1+\frac{v^2}{2\log^2y}\right)v(v-1)\right.\notag\\
+ &\hspace{32mm}\left.+\left(1+\frac1{2\log^2y}\right)
+ (1-1/y)^{-(\ell-1)}e^{(\ell-1)e}\frac v{\kappa_\ell}\right].
+\end{align}
+
+\begin{theorem}[Explicit criterion]\label{theorem-opn-criterion}
+Assume the constants satisfy \eqref{eq-opn-endpoints} and \eqref{eq-opn-constantsconditions}. If
+\[
+ g\ge v\log Y,\quad e^g>L,\quad\xi_\ell(e^g)>0\quad(\ell\in\Pset),
+ \qquad\sum_{\ell\in\Pset}U_\ell(e^g)\le T(e^g),
+\]
+then every $N\in\F(\Pset)$ has a prime factor below $e^g$. Different choices of $u,v,c_\ell$ may be made for different $\ell$, provided every corresponding hypothesis is satisfied.
+\end{theorem}
+
+\begin{proof}
+Suppose instead that the least prime $y$ of such an $N$ is at least $e^g$. Then $y>L$ implies $(N,B)=1$, so Proposition~\ref{proposition-opn-structure} applies. Fix $\ell$ and $t\ge y$, and put $w=t^{1/u}$, $z=t^{1/v}$.
+
+First we bound the denominator. For $\delta=c/\log z>0$, the elementary Rankin inequality and the Euler product over primes below $z$ give
+\begin{align*}
+ G_\ell(w)&\ge\sum_{d\mid\prod_{r<z}r}g_\ell(d)-
+ w^{-\delta}\sum_{d\mid\prod_{r<z}r}g_\ell(d)d^\delta\\
+ &\ge V_\ell(z)^{-1}\left[1-\exp\left\{-c\lambda+
+ \sum_{r<z}\frac{\rho_\ell(r)}r(r^\delta-1)\right\}\right].
+\end{align*}
+Indeed $(1+g(r)r^\delta)/(1+g(r))=1+\rho_\ell(r)(r^\delta-1)/r\le\exp\{\rho_\ell(r)(r^\delta-1)/r\}$.
+
+To bound the exponential moment more sharply than its individual powers, put
+\[
+ f(t)=\frac{t^\delta-1}{\log t},\qquad f(1)=\delta.
+\]
+The identity $f(t)=\int_0^\delta t^a\,da$ shows that $f'(t)\ge0$.
+For a prime set satisfying the hypotheses of Lemma~\ref{lemma-opn-moments}, extend
+$S(t)=0$ down to $1\le t<2$. The same lower bound holds there because
+$A\ge d\log2$. Integration by parts from $1$ gives
+\begin{align*}
+ \sum_{p<z\atop p\in\mathcal C}\frac{p^\delta-1}{p}
+ &=f(z)S(z-)-\int_1^z S(t)f'(t)\,dt\\
+ &\le d\Ein(c)+(A+D)\frac{e^c-1}{\log z}-\frac{Ac}{\log z}.
+\end{align*}
+Indeed the main term is $d\int_1^zf(t)\,dt/t=d\Ein(c)$, and the two
+constant terms are $Df(z)+A(f(z)-f(1))$.
+For every sieving prime, including those above $y$,
+\[
+ \rho_\ell(r)\le1+(\ell-1)\mathbf1_{r\equiv1\ (\ell)}+\mathbf1_{r=\ell},
+\]
+since $r\equiv1\pmod B$ implies $r\equiv1\pmod\ell$.
+Thus the all-prime and class-$\ell$ estimates give
+\[
+ \sum_{r<z}\frac{\rho_\ell(r)}r(r^\delta-1)
+ \le2\Ein(c)+\frac{C_\ell(e^c-1)-A_\ell^*c}{\log z}
+       +\frac{e^{c\log\ell/\log z}-1}{\ell}.
+\]
+For $a>0$, the function $s(e^{a/s}-1)$ decreases, because its derivative is
+$e^{a/s}(1-a/s)-1<0$. Since $\log z\ge\log Y$, the last two terms are at
+most $Z_\ell(c)/\log z$, hence at most
+$v\max(Z_\ell(c),0)/\log y$. Substitution proves
+\begin{equation}\label{eq-opn-Gsharp}
+ G_\ell(w)\ge V_\ell(z)^{-1}\xi_\ell(y).
+\end{equation}
+
+Next we bound the product. The factors at $r=\ell$ contribute the multiplier $\tau_\ell$ relative to the ordinary prime product. For $r\equiv1\pmod\ell$,
+\[
+ 1-\frac\ell r\le(1-1/r)^\ell,
+\]
+and the exact ratios for $r\le H$ contribute $J_\ell(H)$. All those primes are below $y$. Equations \eqref{eq-opn-endpoints} and \eqref{eq-opn-RS} therefore give
+\begin{equation}\label{eq-opn-Vlow}
+ V_\ell(z)\le\frac{e^{-\gamma}\tau_\ell\widehat K_\ell}{\log^2z}
+ \left(1+\frac1{2\log^2z}\right)\qquad(z\le y).
+\end{equation}
+For $z>y$, the same estimate up to $y$ is followed by the class $1\pmod B$. At most one prime, $q$, has to be removed from that class product. Its removal costs at most $(1-1/y)^{-1}$. Lemma~\ref{lemma-opn-mertens} gives
+\begin{equation}\label{eq-opn-Vhigh}
+ V_\ell(z)\le\frac{e^{-\gamma}\tau_\ell\widehat K_\ell}{\log y\log z}
+ \left(1+\frac1{2\log^2z}\right)
+ \left[(1-1/y)^{-1}\left(\frac{\log y}{\log z}\right)^{1/\ph(B)}e^e\right]^{\ell-1}.
+\end{equation}
+This includes the endpoint $r=y$ if it belongs to the class and removes it if it is the special prime, exactly as required.
+
+Insert \eqref{eq-opn-Gsharp} into \eqref{eq-opn-count}. The finite reciprocal sum is
+\[
+ \sum_{p\in Q_\ell}\frac1p=\int_y^\infty\frac{\pi_\ell(t)}{t^2}\,dt.
+\]
+The first term in \eqref{eq-opn-count} integrates to $y^{1/u-1}/(1-1/u)$. Since $u>2$, $1+t^{2/u-1}\le1+y^{2/u-1}$. The two remaining integrals are
+\[
+ \int_y^{y^v}\frac{v^2}{t\log^2t}\,dt=\frac{v(v-1)}{\log y},\qquad
+ \int_{y^v}^\infty\frac{v^{1+\kappa_\ell}(\log y)^{\kappa_\ell-1}}
+ {t\log^{1+\kappa_\ell}t}\,dt=\frac v{\kappa_\ell\log y}.
+\]
+Bounding the remaining decreasing factors at the appropriate endpoints proves $\sum_{p\in Q_\ell}1/p\le U_\ell(y)$.
+
+For fixed choices of the constants and parameters, $E_\ell(c,y)$ decreases with $y$, so $\xi_\ell(y)$ increases. Every positive factor in \eqref{eq-opn-U} is nonincreasing, while $T(y)$ increases. Thus the assumed inequality at $e^g$ also holds at $y$. Summing the reciprocal upper bounds contradicts \eqref{eq-opn-abundance}.
+\end{proof}
+
+\begin{proposition}[The elementary Rankin alternative]\label{proposition-opn-classical}
+Theorem~\ref{theorem-opn-criterion} also holds, without the moment assumptions \eqref{eq-opn-constantsconditions}, if $\xi_\ell$ is replaced by
+\[
+ 1-\exp\{-\lambda\log(\lambda/b_\ell(y))+\lambda-b_\ell(y)\},
+\]
+where $\lambda>b_\ell(y)$ and
+\[
+ b_\ell(y)=2+\frac v{\log y}\max\!\left\{0,(\ell-1)D_\ell+
+ (\ell-1)(H_B+\log y/y)+\frac{\log\ell}{\ell}\right\}.
+\]
+\end{proposition}
+\begin{proof}
+The first-moment bounds give $\sum_{r<z}\rho_\ell(r)\log r/r\le b_\ell(y)\log z$. By convexity, $r^\delta-1\le(\log r/\log z)(e^c-1)$. The Rankin bound in the preceding proof is therefore at least
+\[
+ V_\ell(z)^{-1}\{1-\exp[-c\lambda+b_\ell(y)(e^c-1)]\}.
+\]
+Take $c=\log(\lambda/b_\ell(y))>0$. The rest of that proof is unchanged. The expression added to two in $b_\ell$ is nonincreasing after taking its positive part and dividing by $\log y$; hence the required monotonicity also holds.
+\end{proof}
+
+\begin{corollary}[Integration of the negative endpoint term]\label{corollary-opn-integrated}
+Suppose that, for every $\ell\in\Pset$, $Z_\ell(c_\ell)<0$ and
+$\Lambda_\ell=c_\ell\lambda-2\Ein(c_\ell)>0$. Put
+$r_\ell=e^{-\Lambda_\ell}$, $\xi_\ell^0=1-r_\ell$, and $d_\ell=-vZ_\ell(c_\ell)>0$.
+For $a>0$, define
+\begin{align*}
+ \mathcal I_\ell(a)&=\frac{v^2}{d_\ell}
+ \log\frac{e^{\Lambda_\ell+d_\ell/a}-1}{e^{\Lambda_\ell+d_\ell/(va)}-1},\\
+ \mathcal H_\ell(a)&=\frac{v}{\kappa_\ell\xi_\ell^0a}
+ -\frac{r_\ell d_\ell}
+ {(\kappa_\ell+1)a^2\xi_\ell^0(\xi_\ell^0+d_\ell/(va))}.
+\end{align*}
+The criterion in Theorem~\ref{theorem-opn-criterion} remains valid with $U_\ell(y)$ replaced by
+\begin{align}\label{eq-opn-Uint}
+ \widetilde U_\ell(y)={}&\frac{y^{1/u-1}}{1-1/u}
+ +(1+y^{2/u-1})e^{-\gamma}\tau_\ell\widehat K_\ell
+ \left[\left(1+\frac{v^2}{2\log^2y}\right)\mathcal I_\ell(\log y)\right.\notag\\
+ &\left.\hspace{12mm}+\left(1+\frac1{2\log^2y}\right)
+ (1-1/y)^{-(\ell-1)}e^{(\ell-1)e}\mathcal H_\ell(\log y)\right].
+\end{align}
+\end{corollary}
+\begin{proof}
+Before replacing $Z_\ell$ by its positive part, the proof of Theorem~\ref{theorem-opn-criterion} gives, with $s=\log t$,
+\[
+ G_\ell(t^{1/u})\ge V_\ell(t^{1/v})^{-1}
+       (1-r_\ell e^{-d_\ell/s}).
+\]
+The low-range integral is exactly
+\[
+ \int_a^{va}\frac{v^2\,ds}{s^2(1-r_\ell e^{-d_\ell/s})}
+ =\mathcal I_\ell(a),
+\]
+by differentiating $\log(e^{\Lambda_\ell+d_\ell/s}-1)$. For $s\ge va$, use
+$e^{-x}\le(1+x)^{-1}$ and $d_\ell/s\le d_\ell/(va)$ to obtain
+\[
+ \frac1{1-r_\ell e^{-d_\ell/s}}
+ \le\frac1{\xi_\ell^0}
+ -\frac{r_\ell d_\ell}
+ {\xi_\ell^0(\xi_\ell^0+d_\ell/(va))s}.
+\]
+Integration against $v^{1+\kappa_\ell}a^{\kappa_\ell-1}s^{-1-\kappa_\ell}$ on $[va,\infty)$ gives precisely $\mathcal H_\ell(a)$. The other factors are bounded exactly as in that theorem.
+
+For completeness these bounds decrease with $a$, as required to pass from a proposed threshold to a larger least prime. In the low integral substitute $s=ax$. The derivative of $a(1-r e^{-d/(ax)})$ is $1-r e^{-z}(1+z)>0$, where $z=d/(ax)>0$ and $0<r<1$; hence $\mathcal I_\ell$ decreases. Write the high bound as $A/a-B/[a(\xi a+d/v)]$, with $A=v/(\kappa\xi)$ and $B=rd/((\kappa+1)\xi)$. Its derivative multiplied by $a^2$ is at most $-A+Bv/d<0$, since $(2x+b)/(x+b)^2\le1/b$ for $x,b>0$. It is positive, being an integral of the positive displayed majorant. Thus all the needed monotonicity and contradiction arguments remain valid.
+\end{proof}
+
+\section{A fixed-threshold integration criterion}
+\label{sec-opn-grid}
+A lower bound for the full dimension-two denominator below the least-prime
+threshold can be combined with the integrated Rankin estimate above it.
+The definitions in this section are used both by the Riesz estimate and in the large-range moment estimate.
+Put
+\[
+ \rho^*_\ell(p)=1+(\ell-1)\mathbf1_{p\equiv1\ (\ell)}
+ +\mathbf1_{p=\ell},\quad
+ g^*_\ell(p)=\frac{\rho^*_\ell(p)}{p-\rho^*_\ell(p)},\quad
+ F_\ell(s)=\prod_p(1+g^*_\ell(p)p^{-s})\quad(s>0).
+\]
+Extend $g^*_\ell$ multiplicatively on squarefree integers and set it to zero
+on other integers. The Euler product converges absolutely, since its logarithm
+is $O_\ell(\sum_p p^{-1-s})$. Write
+$G^*_\ell(w)=\sum_{d<w}g^*_\ell(d)$, with a strict endpoint.
+
+\begin{proposition}[A finite grid followed by the Rankin estimate]
+\label{proposition-opn-grid}
+Assume $Y>L$ and fix $y=e^g>L$. For each $\ell\in\Pset$, choose $u>2$, $v>u$, $c>0$,
+with $ug\ge v\log Y$, $Z_\ell(c)<0$ and $\Lambda_\ell>0$ as in
+Corollary~\ref{corollary-opn-integrated}. Choose a finite grid
+$a_0=g/u<a_1<\cdots<a_m=g$ and positive certified numbers
+$D_i\le G^*_\ell(e^{a_i})$ for $0\le i<m$. Put
+\begin{align*}
+ J_\ell^{\rm grid}&=\sum_{i=0}^{m-1}\frac1{D_i}
+ \left\{u(a_{i+1}-a_i)+
+ \frac{e^{(2-u)a_{i+1}}-e^{(2-u)a_i}}{2/u-1}\right\},\\
+ \mathcal I_\ell^{\rm rest}(g)&=\frac{v^2}{d_\ell}
+ \log\frac{e^{\Lambda_\ell+d_\ell/(ug)}-1}
+ {e^{\Lambda_\ell+d_\ell/(vg)}-1},\\
+ U_\ell^{\rm grid}(y)&=\frac{y^{1/u-1}}{1-1/u}+J_\ell^{\rm grid}
+ +(1+y^{2-u})e^{-\gamma}\tau_\ell\widehat K_\ell
+ \left\{\left(1+\frac{v^2}{2u^2g^2}\right)\mathcal I_\ell^{\rm rest}(g)\right.\\
+ &\hspace{25mm}\left.+\left(1+\frac1{2g^2}\right)
+ (1-y^{-1})^{-(\ell-1)}e^{(\ell-1)\epsilon_B(e^g)}\mathcal H_\ell(g)
+ \right\}.
+\end{align*}
+If $\sum_{\ell\in\Pset}U_\ell^{\rm grid}(e^g)\le T(e^g)$, every
+$N\in\F(\Pset)$ has a prime factor strictly below $e^g$.
+All parameters and grids may differ with $\ell$.
+\end{proposition}
+\begin{proof}
+Suppose all prime factors of $N$ are at least the fixed number $y=e^g$.
+The proof of Proposition~\ref{proposition-opn-structure} applies with this lower bound
+as a lower bound on the least prime: no prime below $y$ divides $N$, and
+all estimates in its abundancy argument remain valid. Use the corresponding
+set $R$ with its change at this fixed $y$.
+For $w\le y$, every prime factor of a squarefree $d<w$ is below $y$, so
+the sieve weights equal $g^*_\ell(d)$. Thus
+$G_\ell(w)\ge G^*_\ell(w)$. On
+$e^{ua_i}\le t\le e^{ua_{i+1}}$, monotonicity gives
+$G_\ell(t^{1/u})\ge D_i$. Integration of
+$(t+t^{2/u})/t^2$ over that interval gives exactly the corresponding term
+in $J_\ell^{\rm grid}$.
+
+For $t\ge y^u$, use the proof of Corollary~\ref{corollary-opn-integrated}.
+Its endpoint condition is now $t^{1/v}\ge Y$, which follows from $ug\ge v\log Y$.
+The low integral runs from $ug$ to $vg$ after $s=\log t$ and is exactly
+$\mathcal I_\ell^{\rm rest}(g)$. Its Rosser--Schoenfeld multiplier is at most
+$1+v^2/(2u^2g^2)$. The factor $1+t^{2/u-1}$ is at most $1+y^{2-u}$.
+The high integral is unchanged. Its progression-product error is bounded by $\epsilon_B(y)$; the weaker grid hypothesis does not require $y\ge Y^v$. The first term of
+\eqref{eq-opn-count} is integrated over the whole range $[y,\infty)$, once.
+This proves the upper bound $U_\ell^{\rm grid}$ for the reciprocal sum.
+Summing contradicts \eqref{eq-opn-abundance}. This is an exclusion at a fixed
+threshold; no monotonicity assertion about the finite grid is needed.
+\end{proof}
+
+\subsection{The common progression above the transition}
+The full residue class modulo $\ell$ dominates every moment, but above
+$y$ the extra classes occur only at primes $1\pmod B$.
+The following refinement retains that smaller density. It leaves the
+Riesz denominator below $y$ unchanged.
+
+\begin{proposition}[A high-range moment and integral]\label{proposition-opn-high-density}
+Assume the hypotheses of Proposition~\ref{proposition-opn-grid}, with $y\ge10^8$. For each $\ell$ also
+assume $A_0+D_0\ge0$ and $A_\ell+D_\ell\ge0$, and put
+\begin{align*}
+ \widehat Z_\ell={}&Z_\ell(c)
+ +2(\ell-1)\eta_B(y)(e^c-1)
+ +g(\ell-1)(e^c-1)y^{-1},\\
+ \mathcal M_\ell(x)={}&(1+\kappa_\ell)\Ein(c)
+       +(1-\kappa_\ell)\Ein(cx)+\widehat Z_\ell x/g,\\
+ \Xi_\ell(x)={}&1-\exp\{-cv/u+\mathcal M_\ell(x)\}
+ \qquad(0\le x\le1),
+\end{align*}
+with $\Ein(0)=0$. Suppose
+\begin{equation}\label{eq-opn-high-density-tests}
+ (1-\kappa_\ell)c+\widehat Z_\ell/g\ge0,\qquad
+ cv/u>\mathcal M_\ell(1).
+\end{equation}
+For any rational partition $0=x_0<x_1<\cdots<x_m=1$, the conclusion of
+Proposition~\ref{proposition-opn-grid} remains valid on replacing
+$\mathcal H_\ell(g)$ in its formula by
+\begin{equation}\label{eq-opn-high-density-grid}
+ \mathcal H_\ell^{\rm dens}(g)
+ =\frac{v}{\kappa_\ell g}
+ \sum_{j=0}^{m-1}
+ \frac{x_{j+1}^{\kappa_\ell}-x_j^{\kappa_\ell}}
+      {\Xi_\ell(x_{j+1})}.
+\end{equation}
+Here $0^{\kappa_\ell}=0$, and all other terms and prefactors remain as
+in Proposition~\ref{proposition-opn-grid}.
+\end{proposition}
+\begin{proof}
+Take $s\ge vg$, $z=e^{s/v}$, $\delta=cv/s$, and $x=vg/s$.
+Then $\log z=g/x$, $\delta=cx/g$ and $0<x\le1$.
+The sieve weight is bounded by
+\[
+ \rho_\ell(p)\le1
+ +(\ell-1)\mathbf1_{p<y,\ p\equiv1\ (\ell)}
+ +(\ell-1)\mathbf1_{p\ge y,\ p\equiv1\ (B)}
+ +\mathbf1_{p=\ell}.
+\]
+The possible deletion of the special prime decreases this weight.
+
+For any set $\mathcal C$ of primes whose weighted sum has density $\alpha$, global lower constant
+$A$ and endpoint upper constant $D$, the integration-by-parts argument
+in Theorem~\ref{theorem-opn-criterion} gives
+\[
+ \sum_{\substack{p<t\\p\in\mathcal C}}\frac{p^\delta-1}{p}
+ \le\alpha\Ein(\delta\log t)
+ +(A+D)\frac{t^\delta-1}{\log t}-A\delta
+ \qquad(t\ge Y).
+\]
+Apply it to all primes up to $z$ and to the class $1\pmod\ell$ below $y$.
+For the latter error term use
+$e^{cx}-1\le x(e^c-1)$, valid for $0\le x\le1$, and the assumed
+nonnegativity of $A_\ell+D_\ell$. The combined errors from these two
+applications are at most
+\[
+ \frac{x}{g}\{C_\ell(e^c-1)-A_\ell^*c\}.
+\]
+For the primes $y<p<z$ in the class $1\pmod B$, expand $p^\delta-1$
+in its positive power series and apply \eqref{eq-opn-tailmoments}
+term by term. This gives
+\[
+ \sum_{\substack{y<p<z\\p\equiv1\ (B)}}
+       \frac{p^\delta-1}{p}
+ \le\frac{\Ein(c)-\Ein(cx)}{\ph(B)}
+        +\frac{2\eta_B(y)x(e^c-1)}g.
+\]
+If $y$ itself is prime, its omitted contribution to the extra classes
+is at most $(\ell-1)(e^{cx}-1)/y$, hence at most
+$(\ell-1)x(e^c-1)/y$. This bound is harmless also when $y$ is not prime.
+Finally, since $\log z\ge\log Y$,
+\[
+ \frac{\ell^\delta-1}{\ell}
+ \le\frac{x\log Y}{g\ell}
+             \left(e^{c\log\ell/\log Y}-1\right)
+\]
+by the same convexity inequality. Adding the density terms and all
+errors proves the explicit moment bound
+\begin{equation}\label{eq-opn-high-density-moment}
+ \sum_{p<z}\frac{\rho_\ell(p)}p(p^\delta-1)
+ \le (1+\kappa_\ell)\Ein(c)
+       +(1-\kappa_\ell)\Ein(cx)+\widehat Z_\ell x/g
+ =\mathcal M_\ell(x).
+\end{equation}
+The formula also bounds the endpoint $z=y$, where the high interval
+is empty.
+
+Since $\ph(B)\ge\ell-1$, we have $0<\kappa_\ell\le1$.
+Differentiation gives
+\[
+ \mathcal M_\ell'(x)
+ =(1-\kappa_\ell)\frac{e^{cx}-1}{x}+\widehat Z_\ell/g,
+\]
+with continuous value $(1-\kappa_\ell)c+\widehat Z_\ell/g$ at zero.
+The quotient increases, as its positive power series shows.
+Thus \eqref{eq-opn-high-density-tests} makes $\mathcal M_\ell$ nondecreasing
+and $\Xi_\ell$ positive and nonincreasing throughout $[0,1]$.
+The Rankin argument now gives
+\[
+ G_\ell(t^{1/u})\ge V_\ell(t^{1/v})^{-1}
+                         \Xi_\ell(vg/\log t)
+ \qquad(t\ge y^v).
+\]
+
+After the common product prefactors have been bounded as in
+Proposition~\ref{proposition-opn-grid}, the remaining high integral is
+\[
+ v^{1+\kappa_\ell}g^{\kappa_\ell-1}
+ \int_{vg}^\infty\frac{s^{-1-\kappa_\ell}}
+                         {\Xi_\ell(vg/s)}\,ds
+ =\frac vg\int_0^1\frac{x^{\kappa_\ell-1}}{\Xi_\ell(x)}\,dx.
+\]
+On $[x_j,x_{j+1}]$ the reciprocal denominator is at most
+$1/\Xi_\ell(x_{j+1})$. Integrating the power exactly yields
+\eqref{eq-opn-high-density-grid}. The integral converges at zero because
+$\kappa_\ell>0$ and $\Xi_\ell(0)>0$. This proves the stated replacement.
+\end{proof}
+
+\begin{corollary}[Convex endpoint bounds]\label{corollary-opn-high-convex}
+Retain the hypotheses of Proposition~\ref{proposition-opn-grid} and the nonnegative
+endpoint constants in Proposition~\ref{proposition-opn-high-density}. Define
+$\widehat Z_\ell$ and $\mathcal M_\ell$ as there. For a rational partition
+of $[0,1]$, the same high-integral replacement remains valid with
+$\Xi_\ell(x_{j+1})$ replaced by
+\[
+ 1-\exp\{-cv/u+
+       \max(\mathcal M_\ell(x_j),\mathcal M_\ell(x_{j+1}))\},
+\]
+provided all these denominators are positive. No monotonicity hypothesis
+on $\mathcal M_\ell$ is needed.
+\end{corollary}
+\begin{proof}
+The derivative formula in the preceding proof gives
+$\mathcal M_\ell''(x)\ge0$. Hence its value on each partition interval
+is at most the larger of its endpoint values. Bound the reciprocal
+denominator by the corresponding constant and integrate
+$x^{\kappa_\ell-1}$ exactly as before.
+\end{proof}
+The convex form also permits different parameters on successive ranges.
+
+\begin{corollary}[Separate parameters on finitely many high ranges]
+\label{corollary-opn-high-pieces}
+Retain the hypotheses of Proposition~\ref{proposition-opn-grid}, the nonnegative
+endpoint constants of Proposition~\ref{proposition-opn-high-density}, and $y\ge10^8$.
+Choose
+\[
+ S_0=v<S_1<\cdots<S_r<S_{r+1}=\infty.
+\]
+For each $0\le j\le r$ choose $u<\nu_j\le S_j$ and $\zeta_j>0$.
+Let $\mathcal M_{\ell,\zeta_j}$ denote the preceding majorant with
+$c=\zeta_j$. Choose a finite partition $\mathcal T_j$ of
+$[\nu_j/S_{j+1},\nu_j/S_j]$, with $\nu_j/\infty=0$.
+For every interval $[a,b]$ in this partition suppose
+\[
+ X_j(a,b)=1-\exp\left\{-\zeta_j\nu_j/u+
+ \max\bigl(\mathcal M_{\ell,\zeta_j}(a),
+           \mathcal M_{\ell,\zeta_j}(b)\bigr)\right\}>0.
+\]
+Then Proposition~\ref{proposition-opn-grid} remains valid with its high integral
+replaced by
+\begin{equation}\label{eq-opn-high-pieces}
+ \mathcal H_\ell^{\rm pieces}(g)=
+ \sum_{j=0}^r\frac{\nu_j}{\kappa_\ell g}
+ \sum_{[a,b]\in\mathcal T_j}
+       \frac{b^{\kappa_\ell}-a^{\kappa_\ell}}{X_j(a,b)}.
+\end{equation}
+All other terms and prefactors use the original low-range parameters
+$v,c$. No sign condition on $Z_\ell(\zeta_j)$ or on
+$\zeta_j\nu_j/u-2\Ein(\zeta_j)$ is required.
+\end{corollary}
+\begin{proof}
+On the block $S_jg\le s=\log t\le S_{j+1}g$ put
+$z=e^{s/\nu_j}$ and $\delta=\zeta_j\nu_j/s$.
+Since $\nu_j\le S_j$, we have $z\ge y\ge Y$.
+The moment calculation \eqref{eq-opn-high-density-moment} therefore applies
+throughout this block, independently of the signs needed for the
+separate low-range integral. After the common product factors have been
+bounded, the block contribution is at most
+\[
+ \nu_j^{1+\kappa_\ell}g^{\kappa_\ell-1}
+ \int_{S_jg}^{S_{j+1}g}
+ \frac{s^{-1-\kappa_\ell}}
+ {1-\exp\{-\zeta_j\nu_j/u+
+       \mathcal M_{\ell,\zeta_j}(\nu_jg/s)\}}\,ds.
+\]
+The change of variable $x=\nu_jg/s$ gives $\nu_j/g$ times the
+integral of $x^{\kappa_\ell-1}$ divided by the same denominator on
+$[\nu_j/S_{j+1},\nu_j/S_j]$.
+Convexity, followed by exact integration of the power on each interval,
+gives the $j$-th summand in \eqref{eq-opn-high-pieces}.
+The Rosser--Schoenfeld multiplier is at most $1+1/(2g^2)$ because
+$z\ge y$; the progression error and possible deleted-prime factors are
+the same as before. The count multiplier is at most $1+y^{2-u}$.
+Thus every common factor remains valid for every block. Summing the
+finitely many blocks proves the replacement. The low integral still
+runs from $ug$ to $vg$ with its original parameters.
+\end{proof}
+Real partitions are allowed in the analytic statement; the certificates
+below use exact rational endpoints throughout.
+
+\section{A Riesz estimate with the full dimension-two coefficient}
+\label{sec-opn-riesz}
+The asymptotic dimension-two denominator discussed by
+\citet[Section~11]{FNO} suggests retaining its full leading coefficient.
+Here an elementary contour argument gives a lower bound with a uniform
+explicit remainder. It concerns the full weights $g_\ell^*$ below the
+transition at $y$; Proposition~\ref{proposition-opn-grid} supplies the remaining range.
+
+For $p\ne\ell$ let $f_p=\operatorname{ord}_\ell(p)$, put $\varphi=\ell-1$,
+and define
+\[
+ H_{\ell,p}(s)=(1+g_\ell^*(p)p^{-s})(1-p^{-1-s})
+                   (1-p^{-f_p(1+s)})^{\varphi/f_p}.
+\]
+At $p=\ell$ omit the final factor. Write $H_\ell(s)=\prod_pH_{\ell,p}(s)$.
+
+\begin{lemma}[Continuation and explicit vertical bounds]\label{lemma-opn-riesz-continuation}
+The product $H_\ell$ is holomorphic for $\Re s>-1/2$, and
+\[
+ F_\ell(s)=\zeta(1+s)^2 A_\ell^{\rm R}(s),\qquad
+ A_\ell^{\rm R}(s)=(1-\ell^{-1-s})
+       \prod_{\chi\ne\chi_0}L(1+s,\chi)H_\ell(s).
+\]
+Suppose $H_\ell^\star$ bounds $|H_\ell(-1/4+it)|$ for all real $t$. Then
+\[
+ |F_\ell(-1/4+it)|\le
+ \begin{cases}M_{\ell,0},&|t|\le1,\\
+ M_{\ell,1}|t|^{\ell/4},&|t|\ge1,\end{cases}
+\]
+where
+\[
+ M_{\ell,0}=2H_\ell^\star(20/3)^2(5\ell/6)^{\ell-2},
+ \qquad M_{\ell,1}=128H_\ell^\star(5+4\ell/3)^{\ell-2}.
+\]
+On each fixed strip $-1/4\le\Re s\le c_0$, away from its pole,
+$F_\ell(\sigma+it)=O_{\ell,c_0}((1+|t|)^{\ell/4})$ uniformly in $\sigma$.
+\end{lemma}
+\begin{proof}
+The character values at $p\ne\ell$ comprise the $f_p$-th roots of unity,
+each repeated $\varphi/f_p$ times. Their local Euler product proves the
+factorization on $\Re s>0$. For $q=p^{-1-s}$ the linear coefficient in
+\[
+ (1+\rho_\ell^*(p)q/(1-\rho_\ell^*(p)/p))
+                      (1-q)(1-q^{f_p})^{\varphi/f_p}
+\]
+is $O_\ell(p^{-1})$: the coefficient from the last two factors is
+$-\rho_\ell^*(p)$. Consequently, locally uniformly for $\Re s>-1/2$,
+\[
+ H_{\ell,p}(s)-1
+ =O_\ell(p^{-2-\Re s}+p^{-2-2\Re s}).
+\]
+Both comparison sums converge. This proves local uniform convergence and
+holomorphy of $H_\ell$, and boundedness on every closed vertical strip
+inside that half-plane. Nonprincipal $L(1+s,\chi)$ continue holomorphically
+there by bounded character partial sums. Thus the factorization continues
+meromorphically, with no pole other than the double pole at $s=0$.
+No assertion about zeros of those functions is needed for the contour shift.
+
+Put $z=3/4+it$ and $T=|t|$. The partial sums
+$B_\chi(x)=\sum_{n\le x}\chi(n)$ satisfy $|B_\chi(x)|\le\ell/2$:
+complete periods vanish, and an incomplete period is bounded both by
+its length and by the length of its complement. For $T\le1$,
+partial summation gives
+\[
+ |L(z,\chi)|\le\frac{\ell|z|}{2\Re z}\le5\ell/6.
+\]
+The Euler summation identity
+\[
+ \zeta(z)=1+\frac1{z-1}-z\int_1^\infty\{x\}x^{-z-1}\,dx
+\]
+gives $|\zeta(z)|\le1+4+5/3=20/3$.
+
+For $T\ge1$ choose $N=\lceil T\rceil$. The initial sum of absolute
+values is at most $4N^{1/4}-3\le5T^{1/4}$.
+The character tail is at most
+\[
+ \frac\ell2N^{-3/4}\left(1+\frac{|z|}{3/4}\right)
+ \le\frac{4\ell}{3}T^{1/4}.
+\]
+The integer-endpoint Euler formula for $\zeta$ adds to the initial sum
+terms bounded by $(5/4)T^{1/4}$ and $(5/3)T^{1/4}$, so
+$|\zeta(z)|<8T^{1/4}$. Since $|1-\ell^{-z}|<2$ and there are $\ell-2$
+nonprincipal characters, the claimed $M_{\ell,0},M_{\ell,1}$ follow.
+The same truncation at $\lceil T\rceil$ bounds each zeta or character
+factor by $O_{\ell,c_0}(T^{1/4})$ uniformly when
+$3/4\le\Re z\le1+c_0$: the initial sum is bounded by the sum with
+exponent $3/4$, and the tails use $\Re z\ge3/4$.
+Together with the uniform bound for $H_\ell$, this proves the strip estimate.
+\end{proof}
+
+Write
+\[
+ F_\ell(s)=a_\ell s^{-2}+b_\ell s^{-1}+c_\ell+O(s).
+\]
+If $A_\ell^{\rm R}(s)=A_0+A_1s+A_2s^2+O(s^3)$, then
+\begin{equation}\label{eq-opn-riesz-laurent}
+ a_\ell=A_0,\quad b_\ell=A_1+2\gamma A_0,\quad
+ c_\ell=A_2+2\gamma A_1+(\gamma^2-2\gamma_1)A_0,
+\end{equation}
+where $\zeta(1+s)=s^{-1}+\gamma-\gamma_1s+O(s^2)$.
+
+\begin{theorem}[An explicit Riesz lower bound]\label{theorem-opn-riesz}
+Let $k\ge1$ be an integer with $k>\ell/4$ and write
+$h_k=\sum_{j=1}^k1/j$, $h_k^{(2)}=\sum_{j=1}^k1/j^2$. For every $w>1$,
+with $L_w=\log w$,
+\begin{align}
+ G_\ell^*(w)\ge{}&
+ a_\ell\left(\frac{L_w^2}{2}-h_kL_w+
+                   \frac{h_k^2+h_k^{(2)}}2\right)
+ +b_\ell(L_w-h_k)+c_\ell-\mathcal C_{\ell,k}w^{-1/4},
+ \label{eq-opn-riesz-lower}\\
+ \mathcal C_{\ell,k}={}&
+ \frac{k!}{\pi}\left\{
+ \frac{M_{\ell,0}}{(1/4)\prod_{j=1}^k(j-1/4)}
+ +\frac{M_{\ell,1}}{k-\ell/4}\right\}.
+ \notag
+\end{align}
+\end{theorem}
+\begin{proof}
+The nonnegative sum
+$R_k(w)=\sum_{d<w}g_\ell^*(d)(1-d/w)^k$ is at most $G_\ell^*(w)$.
+The Mellin transform of $(1-x)^k$ on $0<x<1$ is
+$k!/[s(s+1)\cdots(s+k)]$, by $k$ integrations by parts.
+Mellin inversion, or residue evaluation of this rational kernel, gives
+\[
+ R_k(w)=\frac1{2\pi i}\int_{c_0-i\infty}^{c_0+i\infty}
+ F_\ell(s)w^s\frac{k!}{s(s+1)\cdots(s+k)}\,ds
+ \qquad(c_0>0).
+\]
+Absolute convergence on the original line justifies summation under the
+integral. At $d=w$ the weight vanishes, agreeing with the strict cutoff.
+Shift to $\Re s=-1/4$. Lemma~\ref{lemma-opn-riesz-continuation} implies that
+the horizontal integrals tend to zero; their integrands are
+$O(T^{\ell/4-k-1})$ on a strip of fixed width. The new vertical integral
+is absolutely convergent because $k>\ell/4$.
+Only the pole at zero is crossed. The kernel expansion is
+\[
+ \frac{k!}{s(s+1)\cdots(s+k)}
+ =\frac1s-h_k+\frac{h_k^2+h_k^{(2)}}2s+O(s^2).
+\]
+Multiplying by $F_\ell(s)e^{sL_w}$ gives exactly the polynomial in
+\eqref{eq-opn-riesz-lower} as its residue.
+On the new line, the denominator modulus is at least
+$(1/4)\prod_{j=1}^k(j-1/4)$ for $|t|\le1$, and at least
+$|t|^{k+1}$ for $|t|\ge1$. Integrating the two absolute bounds and
+including both halves of the line gives $\mathcal C_{\ell,k}w^{-1/4}$.
+This proves the inequality.
+\end{proof}
+
+\begin{lemma}[Finite coefficient and norm certificates]\label{lemma-opn-riesz-tails}
+Let $R\ge16\ell^4$ be an integer. For $x=p^{1/4}$,
+$t=x/p$ and $\alpha=g_\ell^*(p)$, define
+\[
+ \mathcal N_{\ell,p}=
+ \begin{cases}
+ 1+(\alpha-1/p)x+\alpha x^2/p,&p=\ell,\\
+ 2+(\alpha x-1)(1+t)^\ell,&f_p=1,\\
+ (1+(x+x^2)/(p(p-1)))(1+t^{f_p})^{(\ell-1)/f_p},&f_p>1.
+ \end{cases}
+\]
+Then
+\[
+ H_\ell^\star=\left(\prod_{p\le R}\mathcal N_{\ell,p}\right)
+                 \exp(20\ell^2/\sqrt R)
+\]
+satisfies the hypothesis of Lemma~\ref{lemma-opn-riesz-continuation}.
+Let $h_p=\log H_{\ell,p}$ near zero, choosing the real value at zero.
+For $p\ne\ell$ its first three Taylor data are
+\begin{align*}
+ h_p(0)&=-\log(1-\rho/p)+\log(1-1/p)
+                  +\frac{\ell-1}{f_p}\log(1-p^{-f_p}),\\
+ h_p'(0)&=\log p\left(-\frac\rho p+\frac1{p-1}
+                           +\frac{\ell-1}{p^{f_p}-1}\right),\\
+ h_p''(0)&=(\log p)^2\left(\frac{\rho(p-\rho)}{p^2}
+             -\frac p{(p-1)^2}
+             -\frac{(\ell-1)f_pp^{f_p}}{(p^{f_p}-1)^2}\right),
+\end{align*}
+where $\rho=\rho_\ell^*(p)$. At $p=\ell$ omit the terms containing $f_p$.
+The omitted sums satisfy
+\begin{align}
+ \left|\sum_{p>R}h_p(0)\right|&\le\ell^2/R,\notag\\
+ 0\le\sum_{p>R}h_p'(0)&\le2\ell(\log R+1)/R,\label{eq-opn-riesz-tails}\\
+ -3\ell^2(\log^2R+2\log R+2)/R
+       \le\sum_{p>R}h_p''(0)&\le0.\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+For a polynomial in $z=p^{-s}$, the sum of the absolute coefficients
+times $x^j$ bounds its modulus on $|z|\le x$.
+At $p=\ell$ the polynomial is
+$1+(\alpha-1/p)z-\alpha z^2/p$, giving the first formula.
+For $f_p=1$ it is $(1+\alpha z)(1-z/p)^\ell$.
+For $1\le j\le\ell$, the coefficient of degree $j$ has sign $(-1)^{j+1}$, because
+\[
+ \frac{\alpha p\binom\ell{j-1}}{\binom\ell j}
+ =\frac{\ell p}{p-\ell}\frac j{\ell-j+1}>1.
+\]
+The coefficient of degree $\ell+1$ is $\alpha(-1/p)^\ell$ and has the same sign rule. The norm is therefore $2+(\alpha x-1)(1+t)^\ell$.
+For $f_p>1$ the polynomial is
+\[
+ (1+z/[p(p-1)]-z^2/[p(p-1)])
+                       (1-z^{f_p}/p^{f_p})^{(\ell-1)/f_p}.
+\]
+If $f_p\ge3$, the three residue classes of degrees are disjoint.
+If $f_p=2$, overlapping even coefficients have the same sign.
+Thus multiplying the two coefficient norms gives exactly the third formula.
+
+For $p>R$, put $r=\ell/p$ and $u=\ell p^{-3/4}$; both are below $1/2$.
+At a split prime, $B=(1+t)^\ell$ satisfies
+$u\le B-1\le2u$ and $\alpha x=u/(1-r)\le2u$. Hence
+\[
+ \mathcal N_{\ell,p}-1
+ =\alpha x-(B-1)+\alpha x(B-1)
+ \le2ur+4u^2\le6\ell^2p^{-3/2}.
+\]
+At a nonsplit prime,
+\[
+ \log\mathcal N_{\ell,p}
+ \le\frac{x+x^2}{p(p-1)}+\frac{\ell-1}{f_p}t^{f_p}
+ \le(4+\ell/2)p^{-3/2}\le6\ell^2p^{-3/2}.
+\]
+The integer tail is at most $2/\sqrt R$. The resulting exponent
+$12\ell^2/\sqrt R$ is no larger than the stated $20\ell^2/\sqrt R$.
+
+Differentiation gives the three displayed data. For $f_p=1$,
+\[
+ 0\le h_p(0)=\sum_{j\ge2}\frac{\ell^j-\ell}{jp^j}\le\ell^2/p^2,
+ \qquad h_p'(0)=\ell\log p/[p(p-1)].
+\]
+For $f_p>1$, the first two logarithms in $h_p(0)$ cancel, so its
+absolute value is at most
+$2(\ell-1)/(3p^2)\le\ell^2/p^2$; also
+\[
+ h_p'(0)=\log p\left(\frac1{p(p-1)}
+                  +\frac{\ell-1}{p^{f_p}-1}\right).
+\]
+Thus $0\le h_p'(0)\le2\ell(\log p)/p^2$ in both cases.
+For a split prime direct simplification gives
+\[
+ -h_p''(0)/(\log p)^2
+ =\ell^2/p^2+\ell(2p-1)/[p(p-1)^2]\le3\ell^2/p^2.
+\]
+For a nonsplit prime the same expression is
+\[
+ \frac1{p^2}+\frac{2p-1}{p(p-1)^2}
+       +\frac{(\ell-1)f_pp^{f_p}}{(p^{f_p}-1)^2}
+ \le\frac{7+4(\ell-1)}{p^2}\le\frac{3\ell^2}{p^2}.
+\]
+Here $f_pp^{2-f_p}\le2$ and $(1-p^{-f_p})^{-2}\le16/9$.
+All these expressions are nonnegative.
+Integrating the decreasing functions $t^{-2}$,
+$(\log t)t^{-2}$ and $(\log t)^2t^{-2}$ over $t\ge R$
+proves \eqref{eq-opn-riesz-tails}.
+\end{proof}
+
+For the table below take $R=10^6$ and $k=\lfloor\ell/4\rfloor+1$. For $a>0$ the following polynomial and remainder bound is convenient:
+\begin{equation}\label{eq-opn-riesz-published}
+ G_\ell^*(e^a)\ge\mathsf A_\ell a^2+\mathsf B_\ell a+\mathsf C_\ell-\mathsf E_\ell e^{-a/4}.
+\end{equation}
+\begin{center}\scriptsize\begin{tabular}{rrrrrr}\toprule
+$\ell$&$k$&$\mathsf A_\ell$&$\mathsf B_\ell$&$\mathsf C_\ell$&$\mathsf E_\ell$\\\midrule
+3 & 1 & 0.32857008 & 1.53892484 & -0.94521962 & 263704\\
+5 & 2 & 0.19446359 & 0.80646992 & -0.83744524 & 19120487\\
+7 & 2 & 0.11657652 & 0.64248243 & -0.21171057 & 18427112357\\
+11 & 3 & 0.14418518 & 0.60829226 & -0.83717420 & 328122404483517674\\
+13 & 4 & 0.09746644 & 0.48053947 & -0.41115337 & 896298044919342999205\\\bottomrule\end{tabular}\end{center}
+To evaluate the residue polynomial, let $A_0=A_\ell^{\rm R}(0)$, and let $b_1,b_2$ denote the first two logarithmic derivatives of $A_\ell^{\rm R}$ at zero (the derivatives of its logarithm). The coefficients of its Taylor polynomial are $A_0$, $A_0b_1$, $A_0(b_1^2+b_2)/2$. Lemma~\ref{lemma-opn-riesz-tails} bounds the three prime sums in these formulas. The Dirichlet factors and their derivatives are evaluated below. Substitution in \eqref{eq-opn-riesz-laurent} gives the first three entries, rounded down; the remainder bound of Theorem~\ref{theorem-opn-riesz} is rounded up. Each decimal in this paper denotes an exact rational.
+
+\section{Evaluation of the six bounds}\label{sec-opn-numerics}
+We give the inputs and finite arithmetic for Theorem~\ref{theorem-opn-numeric}. The limiting constants and their exact tails are proved in Appendix~\ref{sec-opn-progression-limits}. The only external analytic input for the tail of the prime progressions is \eqref{eq-opn-EHP}.
+
+\paragraph{Prime sums.} Use the odd primes $\ell=3,5,7,11,13$. Enumerate all primes below $10^6$ by Eratosthenes' sieve. For the remaining primes up to $10^{10}$ sieve intervals of length $10^6$, crossing out multiples beginning at the larger of $p^2$ and the first multiple in the interval for each prime $p\le10^5$. In each interval $[a,b]$ from $10^6$ to $10^9-1$ of width $10^4$, and then up to $10^{10}$ of width $10^5$ (with the final singleton), count all primes and those congruent to one for each $\ell$. The total number is $455\,052\,511$. Within each block of count $n$, bound its contribution to $\sum(\log p)/p$ below by $n(\log b)/b$. If $S_a$ is the previous lower prefix then $d\log b-S_a$ bounds the deviation $d\log t-S(t)$ throughout the block, including an empty block. Below $10^6$ use the left limit at each prime, including the first one. For $t>10^{10}$ apply the one-ended estimate in Appendix~\ref{sec-opn-progression-limits} to the limiting constant from below. Taking the maximum over these three estimates gives $A$. For the all-prime sum use both reduced classes modulo three in the tail. For the upper endpoint $D$, use the same one-ended estimate from above at $Y$. It is essential that this last estimate is asserted only for $t\ge Y$: at $t=2$ the class $1\pmod3$ gives $S_3(2)-(\log2)/2>-.347$.
+
+At $H=10^7$ there are $664\,579$ primes. Sum their terms in \eqref{eq-opn-ap-C-infinity}--\eqref{eq-opn-ap-K-infinity}, then apply Lemma~\ref{lemma-opn-ap-constant-truncation} to the omitted primes. For $J_\ell$ take all primes below $10^4$. For the error integrals change variables to $s=\log t$. For an integer $j\le0$, bound $\int_s^\infty e^{-av}v^j\,dv$ by $e^{-as}s^j/a$. For $j=1,2$ use integration by parts to evaluate the integral exactly. The following entries are rounded upwards.
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+$\log_{10}Y$&class modulus&$A$&$D$&$\widehat K_\ell$\\\midrule
+14 & all & 1.35771351 & -1.33226752 & --\\
+17 & all & 1.35771351 & -1.33257050 & --\\
+14 & 3 & 1.20031369 & -1.18758983 & 1.70882280\\
+17 & 3 & 1.20031369 & -1.18774132 & 1.70880676\\
+14 & 5 & 0.65336021 & -0.64058336 & 1.92484997\\
+17 & 5 & 0.65336021 & -0.64073390 & 1.92481405\\
+17 & 7 & 0.56121598 & -0.53352425 & 2.88969880\\
+17 & 11 & 0.31354943 & -0.28285434 & 2.16319602\\
+17 & 13 & 0.33085766 & -0.28448714 & 3.14179243\\\bottomrule\end{tabular}\end{center}
+\paragraph{Dirichlet factors.} The following explicit evaluation of $L(1,\chi)$ and its first two derivatives fixes the necessary precision and does not use a table of special values. For $1\le a\le\ell$, let $u=a+1024\ell$. Sum the first $1024$ terms of $\sum_{j\ge0}(a+j\ell)^{-s}$. Its remaining tail equals
+\[
+ \frac{u^{1-s}}{\ell(s-1)}+\frac{u^{-s}}2+
+ \sum_{j=1}^4\frac{B_{2j}}{(2j)!}\ell^{2j-1}(s)_{2j-1}u^{1-s-2j}
+ +R(s),
+\]
+where $(s)_k=s(s+1)\cdots(s+k-1)$ and the Bernoulli numbers used are $1/6,-1/30,1/42,-1/30$. To see the error bound, integrate the Euler summation formula by parts eight times, using $B_m'=mB_{m-1}$ for the periodic Bernoulli polynomials between successive integers. The remaining integral has absolute value at most
+\[
+ \frac{\|B_8\|_\infty}{8!}\ell^7 |(s)_8|\frac{u^{-\Re s-7}}{\Re s+7}
+ \le 4\cdot 9!\,\ell^7u^{-7.75}\quad (|s-1|\le1/4).
+\]
+Here $\|B_8\|_\infty/8!<4$, for example by its Fourier series, and $|(s)_8|\le9!$. Cauchy's estimate multiplies this bound by $4^j$ for the coefficient of $(s-1)^j$. Expand through degree two after subtracting $1/[\ell(s-1)]$. Multiply the resulting coefficients by $\chi(a)$ and sum over the reduced classes. The removed pole cancels for each nonprincipal character. Pair conjugate characters in the product and take real parts of the logarithmic derivatives. With $a=\ell=1$ the same formula gives the linear Laurent coefficient $-\gamma_1$ of $\zeta(s)$. This proves the enclosures used in the two numerical tables.
+
+\paragraph{Integration.} Use a uniform mesh of $1000$ intervals from $g/u$ to $g$ in Proposition~\ref{proposition-opn-grid}. Substitute \eqref{eq-opn-riesz-published} at the left endpoint of each. For the two high blocks, let $(v_0,c_0)$ and $(v_1,c_1)$ be the parameters below and split at $Sg$. Use $300$ equal intervals from $v_0/S$ to $1$ in the first block and the nodes $(v_1/S)(j/1000)^2$ in the other. On each interval take the larger endpoint value of the convex moment in Corollary~\ref{corollary-opn-high-pieces}. For $0\le c<2$ compute $\Ein(c)$ by its positive power series through degree $24$ with remainder at most $c^{25}/[25\cdot25!(1-2/26)]$.
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+$\Pset$&$g$&$\ell$&$u$&$v_0$&$c_0$&$v_1$&$c_1$&$S$\\\midrule
+$\{3,5\}$&123.61&3&2.046345&7.568603&1.168267&6.212905&1.502515&12.892619\\
+&&5&2.046628&7.563870&1.161654&6.810932&1.354621&12.056324\\
+$\{3,7\}$&179.90&3&2.034190&7.561744&1.171040&5.946342&1.564612&13.254087\\
+&&7&2.034668&7.543905&1.161201&6.774714&1.354153&11.937543\\
+$\{5,7\}$&247.63&5&2.026421&7.551935&1.170845&5.924614&1.564416&13.193932\\
+&&7&2.026607&7.540867&1.167658&6.156466&1.501889&12.733685\\
+$\{3,5,7\}$&486.56&3&2.014655&7.542577&1.175751&5.509534&1.676817&14.083479\\
+&&5&2.014926&7.541368&1.173945&5.642442&1.636324&13.712608\\
+&&7&2.015091&7.535802&1.172098&5.770152&1.598905&13.391308\\
+$\{3,5,7,11\}$&3760.16&3&2.002401&7.524090&1.177288&5.353850&1.716233&14.381102\\
+&&5&2.002426&7.523901&1.177085&5.367709&1.711692&14.335269\\
+&&7&2.002449&7.523179&1.176863&5.381516&1.707191&14.290519\\
+&&11&2.002489&7.523747&1.176419&5.408988&1.698302&14.202980\\
+$\{3,5,7,11,13\}$&49601.77&3&2.000233&7.519674&1.177461&5.335382&1.720430&14.417326\\
+&&5&2.000233&7.519672&1.177433&5.336537&1.720047&14.408219\\
+&&7&2.000234&7.519621&1.177412&5.337692&1.719664&14.402622\\
+&&11&2.000235&7.519662&1.177372&5.340001&1.718899&14.393506\\
+&&13&2.000235&7.519616&1.177347&5.341155&1.718517&14.389356\\
+\bottomrule\end{tabular}\end{center}
+For these rational inputs all the required inequalities hold. In particular $ug>v_0\log Y$, $Z_\ell(c_0)<0$ and $c_0v_0/u-2\Ein(c_0)>0$. All $18\,000$ low denominators are positive; the $23\,400$ high denominators exceed $0.619$. In the order of increasing $g$ the sums of the upper bounds for the reciprocal primes are strictly below
+\[
+ .692978207,\quad .693035519,\quad .693063635,\quad
+ .693116280,\quad .693142672,\quad .693146401.
+\]
+For each threshold $T(e^g)>.6931471805$. Equations~\eqref{eq-opn-abundance} and \eqref{eq-opn-high-pieces} now exclude an odd perfect number with every prime at least $e^g$. This proves Theorem~\ref{theorem-opn-numeric}. For comparison, with $g=123$ and the first family's parameters the same expression exceeds $.69644$ and the test fails. All elementary operations on the prime sums use directed bounds, and the final integrals use interval arithmetic. The \emph{Exponent-family sieve certificate}, available in the \href{\workbenchurl}{workbench}, implements the finite sums just described.
+
+\section{An effective bound for every finite set}
+This section proves Theorem~\ref{theorem-opn-general} by deliberately generous estimates, so that its dependence on $\Pset$ is transparent.
+\begin{proof}[Proof of Theorem~\ref{theorem-opn-general}]
+If $h=1$, Theorem~1 of \citet{KanoldY} gives $L^5\mid N$, and the result follows. Suppose $h\ge2$. Write $W=W(\Pset)$, so $W\ge h$ and $W\ge L-1$ by the second expression in Theorem~\ref{theorem-opn-general}. Put $w=1+\log L$, $Y=(eL)^{40}$ and $g=25000W\log Y$. Take $u=3$, $v=24$, $J_\ell=1$, and use Proposition~\ref{proposition-opn-classical}. We record explicitly the uniform error estimates used below. With $s\ge10$, inspection of \eqref{eq-opn-EHP} and the three cases for $R_1$ gives
+\[
+ \frac{E_\theta(e^s,k)}{e^s}
+ \le10^4(1+\log k)^3(s+1)^2e^{-s/2}.
+\]
+For example, each coefficient in \eqref{eq-opn-EHP} is bounded by $10^3(1+\log k)^3$, the terms $e^{-s}$ and $e^{-2s/3}$ are at most $e^{-s/2}$, and the displayed factor $(s+1)^2$ absorbs $s^2,s,1,s^{-1}$. The first range of $R_1$ has $k<4\cdot10^5$ and is bounded by the same coefficient; the other two ranges are bounded using $\log\log k\le1+\log k$. Integration gives
+\begin{equation}\label{eq-opn-crudeerror}
+ \epsilon_k(e^s)\le\eta_k(e^s)
+ \le10^5(1+\log k)^3(s+5)^2e^{-s/2}.
+\end{equation}
+The first inequality follows termwise from \eqref{eq-opn-tails}, since $(1+s)/s^2\le1$ and $1/s\le1$.
+
+Since $h\le L$, $\log B\le L\log L$. For $k=\ell\le L$ and $s=40w$, \eqref{eq-opn-crudeerror} gives $L\eta_\ell(Y)<1$. To check this without an asymptotic convention, the upper bound is
+\[
+ 10^5w^3(40w+5)^2e^{-19w-1}<1\quad(w\ge1+\log3).
+\]
+Its logarithmic derivative is $3/w+80/(40w+5)-19<0$, and its value at $1+\log3$ is less than $10^{-7}$. Similarly, using $1+\log B\le2Lw$ and $s=960w$ gives $L\eta_B(Y^{24})<1$; the same derivative test, now with the term $-476w$, verifies the endpoint with a still larger margin. Thus
+\[
+ (\ell-1)\epsilon_\ell(Y)<1,\quad \eta_\ell(Y)<1,
+ \quad(\ell-1)\epsilon_B(Y^{24})<1,\quad(\ell-1)\eta_B(Y^{24})<1.
+\]
+Discarding the product below $Y$ yields $K_\ell\le e\log Y<3\log Y$. By \eqref{eq-opn-RS}, one may take
+\[
+ D_\ell=\left(1-\frac1{\ell-1}\right)\log Y+\eta_\ell(Y).
+\]
+Since $W\ge L-1$, $g\ge24\log Y$. The numerator inside the positive part in Proposition~\ref{proposition-opn-classical} is at most $ (\ell-1)\log Y+2(\ell-1)+2$ by the displayed error estimates and $g e^{-g}<1$. Hence $b_\ell(e^g)<3$. Now $\lambda=8$ and $1-\exp(-8\log(8/3)+5)>1/2$.
+
+In \eqref{eq-opn-U} the count multiplier is less than two, both Rosser--Schoenfeld multipliers are less than two, the missing-prime factor is less than two and the common-progression error factor is less than three. Together $\tau_\ell\le1$, $e^{-\gamma}<1$, $K_\ell<3\log Y$ and $1/\xi_\ell<2$ therefore give a bound of
+\[
+ \frac{12\log Y}{g}\left(1104+288\frac{\ph(B)}{\ell-1}\right)
+\]
+for the second term of $U_\ell(e^g)$. The first term is $\tfrac32 e^{-2g/3}$, which sums to less than $.01$ because $g\ge25000h\log Y$. Summation of the displayed bound gives at most $16704/25000$, using $h\le W$. The sum is below $.679<T(e^g)$, and Proposition~\ref{proposition-opn-classical} proves the claim. Substitution of $\log Y=40(1+\log L)$ gives \eqref{eq-opn-generalC}.
+\end{proof}
+\appendix
+\section{The exact valuation system}
+This section retains the exponents that the sieve discards. For an odd prime $r$ and an integer $p>1$ prime to $r$, write $o=\operatorname{ord}_r(p)$ and $c=v_r(p^o-1)$.
+
+\begin{proposition}\label{proposition-opn-valuations}
+For $n\ge1$,
+\[
+ v_r(p^n-1)=\begin{cases}0&o\nmid n,\\c+v_r(n/o)&o\mid n,\end{cases}
+\]
+and
+\[
+ v_r(\Phi_n(p))=\begin{cases}c&n=o,\\1&n=or^j, j\ge1,\\0&\text{otherwise}.\end{cases}
+\]
+In particular, if $r\mid\Phi_n(p)$, either $n=o$ and $r\equiv1\pmod n$, or $n=or^j$ with $j\ge1$ and $r$ is the largest prime factor of $n$.
+\end{proposition}
+\begin{proof}
+If $X\equiv1\pmod r$, expansion of $(1+(X-1))^r$ shows that $(X^r-1)/(X-1)$ has valuation one: its first term is $r$, and every other term has valuation at least two for odd $r$. If $(m,r)=1$, the quotient $(X^m-1)/(X-1)$ is congruent to $m$ modulo $r$. Iteration gives $v_r(X^m-1)=v_r(X-1)+v_r(m)$. Apply this with $X=p^o$; if $o\nmid n$, the residue is not one.
+
+To obtain the cyclotomic statement, sum $v_r(\Phi_d(p))$ over $d\mid n$. The proposed right side sums, when $o\mid n$, to $c$ plus the number of positive $j$ for which $or^j\mid n$, namely $c+v_r(n/o)$, since $o\mid r-1$. When $o\nmid n$ it sums to zero. Uniqueness of divisor-sum inversion proves the formula. Finally every prime factor of $o$ is less than $r$, which proves the last assertion.
+\end{proof}
+
+\begin{theorem}\label{theorem-opn-balance}
+Let $N=\prod p^{a_p}$ be odd and of Euler form, with one special prime $q\equiv a_q\equiv1\pmod4$ and all other exponents even. For every odd prime $r$ and $p\mid N$, $p\ne r$, let $o=\operatorname{ord}_r(p)$. Then
+\[
+ v_r(\sig(p^{a_p}))=
+ \begin{cases}
+ 0&o\nmid a_p+1,\\
+ v_r(a_p+1)&o=1,\\
+ v_r(p^o-1)+v_r((a_p+1)/o)&o>1, o\mid a_p+1.
+ \end{cases}
+\]
+The integer $N$ is perfect if and only if, for every odd prime $r$,
+\[
+ v_r(N)=\sum_{p\mid N,\ p\ne r}v_r(\sig(p^{a_p})).
+\]
+Equivalently one may require these balances only for $r\mid N$, together with the assertion that no odd prime outside $N$ divides any $\sig(p^{a_p})$.
+\end{theorem}
+\begin{proof}
+Subtract the valuation of $p-1$ from that of $p^{a_p+1}-1$ and apply Proposition~\ref{proposition-opn-valuations}. When $p=r$, the divisor sum is one modulo $r$ and contributes zero. Necessity is obtained by taking valuations of $\sig(N)=2N$. For sufficiency, the balances give equality of all odd-prime valuations. Euler form gives $v_2(\sig(N))=1$: the unique even factor is $\sig(q^{a_q})$, and writing $a_q+1=2t$ with $t$ odd factors it into $q+1$ times an odd sum; $q+1\equiv2\pmod4$. Thus both sides have the same valuation at every prime, so they are equal. The last formulation is exactly the separation of the valuations at primes inside and outside the support.
+\end{proof}
+
+\begin{corollary}\label{corollary-opn-parents}
+Let $N$ be an odd perfect number. Every prime $r\mid N$ has a different prime $p\mid N$ with $r\mid\sig(p^{a_p})$. If $p$ is non-special, its order modulo $r$ is odd; writing $2^s\parallel r-1$, it lies in $(\mathbb F_r^\times)^{2^s}$. In particular it is a quadratic residue. If $p=q$, the order has 2-adic valuation at most one. If $3\nmid N$, then
+\[
+ q\equiv N\equiv1\pmod{12},\qquad a_q\equiv1\text{ or }9\pmod{12}.
+\]
+\end{corollary}
+\begin{proof}
+A positive left side in the balance requires a positive summand. The order divides $a_p+1$, which is odd for a non-special prime and has valuation one at 2 for $q$. In a cyclic group of order $2^sm$, $m$ odd, the elements of odd order form its subgroup of $2^s$th powers. If $3\nmid N$ and $q\equiv-1\pmod3$, then $3\mid q+1\mid\sig(q^{a_q})$, a contradiction. Thus $q\equiv1\pmod3$, and the valuation formula implies $3\nmid a_q+1$. Combined with the Euler congruences this leaves $a_q\equiv1,9\pmod{12}$. Every other factor occurs to an even exponent, so $N\equiv1\pmod3$ and $N\equiv1\pmod4$.
+\end{proof}
+The final assertion is also \citet[Theorem~1.4]{Florek}, proved there using plane triangulations. The elementary valuation derivation explains its exact relation to the exponent system.
+
+\section{The hypersurface and the role of primality}
+This section treats a fixed exponent vector $\mathbf a=(a_1,\ldots,a_k)$ with each $a_i\ge1$. Write $[x]_a=1+x+\cdots+x^a$. Over $\mathbb Z$ define
+\[
+ V_{\mathbf a}:\ \prod_i[x_i]_{a_i}=2\prod_i x_i^{a_i},\qquad
+ W_{\mathbf a}:\ \prod_i[y_i]_{a_i}=2.
+\]
+
+\begin{theorem}\label{theorem-opn-hypersurface}
+Perfect numbers with distinct ordered prime factors and exponent vector $\mathbf a$ correspond exactly to the points of $V_{\mathbf a}(\mathbb Z)$ whose coordinates are distinct primes. On the open torus the maps $y_i=x_i^{-1}$ identify $V_{\mathbf a}$ and $W_{\mathbf a}$. Every factor admits the norm expression
+\[
+ [x]_a=\prod_{d\mid a+1,\ d>1}\Phi_d(x),\qquad
+ \Phi_d(x)=N_{\mathbb Q(\zeta_d)/\mathbb Q}(x-\zeta_d).
+\]
+For a prime $r\nmid d$ and an integer $x$, $r\mid\Phi_d(x)$ if and only if $x$ has order exactly $d$ in $\mathbb F_r^\times$. In that case $r\equiv1\pmod d$.
+\end{theorem}
+\begin{proof}
+Multiplicativity proves the first assertion. The identity $[x^{-1}]_a=x^{-a}[x]_a$ proves the torus isomorphism over $\mathbb Z$. The conjugates of $\zeta_d$ are its primitive roots, whose product polynomial is $\Phi_d$. If $r\nmid d$, $X^d-1$ is separable in characteristic $r$, and the roots of its cyclotomic factor $\Phi_d$ are exactly the elements of order $d$. Such an element lies in $\mathbb F_r$ exactly when its order divides $r-1$. This is the elementary cyclotomic splitting condition used in the sieve.
+\end{proof}
+
+\begin{theorem}\label{theorem-opn-singular}
+Let $D_a(y)=\sum_{m=1}^a my^{m-1}$. The complex singular points of $W_{\mathbf a}$ are exactly the tuples satisfying
+\[
+ D_{a_i}(y_i)=0\ (1\le i\le k),\qquad \prod_i[y_i]_{a_i}=2.
+\]
+There are at most $\prod_i(a_i-1)$ such points. In particular the hypersurface is nonsingular if some $a_i=1$. Its positive real part is smooth and is the graph of a real-analytic function of the first $k-1$ coordinates on
+\[
+ \{(y_1,\ldots,y_{k-1})>0:\prod_{i<k}[y_i]_{a_i}<2\}.
+\]
+The same smoothness assertions hold for $V_{\mathbf a}$ on the torus. Off the torus,
+\[
+ V_{\mathbf a}\cap\{x_i=0\}
+ =\{x_i=0,\ \prod_{j\ne i}[x_j]_{a_j}=0\}.
+\]
+\end{theorem}
+\begin{proof}
+Every factor $[y_i]_{a_i}$ is nonzero on $W_{\mathbf a}$. The $i$th partial derivative of its defining polynomial is $D_{a_i}(y_i)\prod_{j\ne i}[y_j]_{a_j}$; hence it vanishes exactly when $D_{a_i}(y_i)=0$. This gives the singularity criterion and degree bound. On the positive axis each $D_a$ is positive and $[y]_a$ increases analytically from $1$ to infinity. There is exactly one last coordinate with the required value whenever the product of the first factors is less than $2$; the implicit function theorem proves analyticity. The torus isomorphism preserves smoothness. Setting $x_i=0$ directly gives the last formula.
+\end{proof}
+
+
+\begin{proposition}[A divisibility obstruction to a singular point]\label{proposition-opn-unit}
+If $W_{\mathbf a}$ has a complex singular point, then $m=\tfrac12\prod_i(a_i+1)$ is an integer and $\gcd(a_i,m)>1$ for every $i$. In particular $W_{\mathbf a}$ is smooth when all exponents are even. It is also smooth for every Euler-shaped exponent vector having at least one even exponent which is a power of two.
+\end{proposition}
+\begin{proof}
+For $a=1$ the derivative is constant and there is no singular point. At a critical point $y$ of $P(y)=[y]_a$, differentiating $(y-1)P(y)=y^{a+1}-1$ gives $P(y)=(a+1)y^a$. Since $P'(0)=1$, the number $z=1/y$ exists. It solves the monic polynomial $z^{a-1}+2z^{a-2}+\cdots+a=0$. In a splitting field its ring of integers therefore contains $z$, and $z$ divides $a$. Moreover every conjugate of $y$ lies strictly inside the unit circle. Indeed, outside or on it, apart from the simple roots of $P$, the real part of $yP'(y)/P(y)=\sum_{P(\zeta)=0}(1-\zeta/y)^{-1}$ is positive, since $|\zeta/y|\le1$ and $\zeta/y\ne1$. Thus the absolute norm of $z$ is greater than one and $z$ is a nonunit. At a singular point the product identity becomes $\prod_i z_i^{a_i}=m$. A rational algebraic integer is an integer. Choose a prime ideal dividing $z_i$ in a common number field. Its underlying rational prime divides both $a_i$ and $m$, as required. The all-even case makes $m$ nonintegral. For an Euler-shaped vector the unique odd exponent is one modulo four, so $m$ is odd and an even power-of-two exponent is coprime to $m$.
+\end{proof}
+\begin{proposition}[A certified finite nonsingularity statement]\label{proposition-opn-finite}
+For every vector of length at most four with entries in
+$\{1,2,4,5,6,8,9,10,12\}$, $W_{\mathbf a}(\mathbb C)$ is nonsingular. The smallest distance from $2$ of a product of at most four associated critical values belongs to
+\[
+ (0.00918989199914793968,\ 0.00918989199914793969).
+\]
+It occurs for exponents $(6,12,12)$.
+\end{proposition}
+\begin{proof}
+For $a=1$ there is no critical point. For each of the other eight exponents the polynomial $D_a$ has $a-1$ roots. They are simple: after multiplication by $(y-1)^2$, it becomes $ay^{a+1}-(a+1)y^a+1$, whose derivative is $a(a+1)y^{a-1}(y-1)$; neither $0$ nor $1$ is a root of $D_a$. For each root take a rational complex centre $s$ and radius $r=10^{-31}$. For $b_j=D_a^{(j)}(s)/j!$, direct rational operations give $\max(|\Re b_1|,|\Im b_1|)r>|\Re b_0|+|\Im b_0|+\sum_{j\ge2}(|\Re b_j|+|\Im b_j|)r^j$. Rouch\'e's theorem gives one root in each disc. The discs for a fixed degree are disjoint and their number is its degree. This accounts for 48 roots. Polynomial evaluation gives balls for the 48 critical values. Commutativity reduces all products of lengths one through four to the $270724$ combinations with repetition of those 48 balls. Multiplying each and evaluating its distance from 2 produces a positive lower endpoint in every case. The smallest lower endpoint and smallest upper endpoint enclose the minimum in the rational interval displayed above. More explicitly, round each $[s]_a$ to a Gaussian rational of denominator $10^{30}$. Its error in modulus is at most $2\cdot10^{-30}+r\sum_{j=1}^a j(|\Re s|+|\Im s|+r)^{j-1}<10^{-26}$. The rounded values have modulus less than four. Each product of length at most four is consequently within $500\cdot10^{-26}$ of its Gaussian-rational approximation. Comparison of the squared distances, with this allowance, proves the asserted interval and excludes all other exponent patterns from that interval. The singularity criterion of Theorem~\ref{theorem-opn-singular} completes the finite proof.
+\end{proof}
+
+\begin{proposition}[The composite-coordinate obstruction]\label{proposition-opn-descartes}
+The point $(3,7,11,13,22021)$ lies in $V_{(2,2,2,2,1)}(\mathbb Z)$. Its coordinates are odd and pairwise coprime, but $22021=19^2\cdot61$ is composite. Thus replacing prime coordinates by odd pairwise coprime coordinates invalidates a proposed nonexistence statement.
+\end{proposition}
+\begin{proof}
+The factors on the left are $13,57,133,183,22022$. Their product is $397171152378$, which is also $2\cdot3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021$. The factorization of the last coordinate proves pairwise coprimality and compositeness. This is Descartes' classical example; its numerical verification supplies the precise obstruction here.
+\end{proof}
+
+% Original integration fragment.  Independent derivation is recorded in
+% MERTENS_LIMITS_BLIND_REPROOF.md.  Citation keys: LZ2010 and LM2026.
+\section{Limiting constants and one-ended progression estimates}
+\label{sec-opn-progression-limits}
+
+Let \(\ell\) be an odd prime and put \(\varphi=\ell-1\).
+For \(p\ne\ell\), write \(f_p=\operatorname{ord}_{\ell}(p)\).
+All character sums below run over the characters modulo \(\ell\), and
+\(\chi_0\) denotes the principal character.  Define
+\[
+ \mathcal S_\ell(x)=\sum_{\substack{p\le x\\p\equiv1\pmod\ell}}\frac{\log p}{p},
+ \qquad
+ \mathcal A_\ell(x)=\sum_{\substack{p\le x\\p\equiv1\pmod\ell}}\frac1p.
+\]
+The product constant used here is \(C(\ell,1)^\varphi\) in the
+normalization of \citep[pp.~19--20, equations (3), (4), (8)]{LZ2010}.
+The weighted constants can also be expressed through the
+prime-progression Euler constants of
+\citep[arXiv version~2, Theorem~1]{LM2026}.
+We give the derivation, including the endpoint conventions needed below.
+
+For a reduced residue class \(a\), put
+\[
+ \theta_a(x)=\sum_{\substack{p\le x\\p\equiv a\pmod\ell}}\log p,
+ \qquad \Delta_a(x)=\theta_a(x)-x/\varphi.
+\]
+Take $E_\ell^\theta(x)=E_\theta(x,\ell)$ from \eqref{eq-opn-EHP} and its prime-power correction. More generally, the quantitative estimates in this section assume a nonnegative envelope
+\(E_\ell^\theta(x)\), valid for every sufficiently large real \(x\), with
+\begin{equation}\label{eq-opn-theta-integrable-hypothesis}
+ |\Delta_a(x)|\le E_\ell^\theta(x),\qquad
+ \frac{E_\ell^\theta(x)}x\longrightarrow0,\qquad
+ \int_{Y_0}^{\infty}\frac{E_\ell^\theta(t)}{t^2}\,dt<\infty.
+\end{equation}
+Only the required residue class is needed, except when both reduced
+classes modulo three are explicitly used.  Nonvanishing of
+\(L(1,\chi)\) for nonprincipal characters is understood.  The limiting
+constants are classical unconditional constants; the numerical
+endpoint enclosures use the quantitative input
+\eqref{eq-opn-theta-integrable-hypothesis}.
+
+\begin{proposition}\label{proposition-opn-ap-limiting-constants}
+The following limits and formulas hold:
+\begin{align}
+ \mathfrak c_\ell
+ &=\lim_{x\to\infty}\left(\mathcal S_\ell(x)-\frac{\log x}{\varphi}\right)\notag\\
+ &=\frac{-\gamma-\log\ell/(\ell-1)
+       -\displaystyle\sum_{\chi\ne\chi_0}(L'/L)(1,\chi)}
+       {\varphi}
+       -\sum_{p\ne\ell}R_p,\label{eq-opn-ap-C-infinity}\\
+ R_p&=
+ \begin{cases}
+ \log p/[p(p-1)],&f_p=1,\\
+ \log p/(p^{f_p}-1),&f_p>1,
+ \end{cases}\notag\\
+ \mathfrak c_0
+ &=\lim_{x\to\infty}\left(\sum_{p\le x}\frac{\log p}{p}-\log x\right)
+ =-\gamma-\sum_p\frac{\log p}{p(p-1)},\label{eq-opn-all-C-infinity}\\
+ K_{\infty,\ell}
+ &=\lim_{x\to\infty}(\log x)
+       \prod_{\substack{p<x\\p\equiv1\pmod\ell}}(1-1/p)^\varphi
+       \notag\\
+ &=e^{-\gamma}(1-1/\ell)^{-1}
+       \prod_{\chi\ne\chi_0}L(1,\chi)^{-1}
+       \prod_{\substack{p\ne\ell\\f_p>1}}
+          (1-p^{-f_p})^{-\varphi/f_p}.
+       \label{eq-opn-ap-K-infinity}
+\end{align}
+The sums and the final product converge absolutely.  The character
+products are positive real numbers, with nonreal characters paired
+with their conjugates.
+\end{proposition}
+
+\begin{proof}
+Partial summation and
+\eqref{eq-opn-theta-integrable-hypothesis} first establish the ordinary
+limits \(\mathfrak c_\ell\) and
+\(M_\ell=\lim_{x\to\infty}(\mathcal A_\ell(x)-\varphi^{-1}\log\log x)\).
+More precisely,
+\begin{align}
+ \mathcal S_\ell(x)-\frac{\log x}{\varphi}-\mathfrak c_\ell
+ &=\frac{\Delta_1(x)}x-
+       \int_x^\infty\frac{\Delta_1(t)}{t^2}\,dt,
+       \label{eq-opn-weighted-exact-remainder}\\
+ \mathcal A_\ell(x)-\frac{\log\log x}{\varphi}-M_\ell
+ &=\frac{\Delta_1(x)}{x\log x}-
+       \int_x^\infty
+       \frac{\Delta_1(t)(\log t+1)}{t^2\log^2t}\,dt.
+       \label{eq-opn-reciprocal-exact-remainder}
+\end{align}
+Thus an Abelian limit is not being used to infer an ordinary limit.
+
+For \(\Re s>1\), the values \(\chi(p)\), as \(\chi\) varies, comprise
+the \(f_p\)-th roots of unity, each repeated \(\varphi/f_p\) times.
+Consequently
+\begin{equation}\label{eq-opn-character-product-by-orders}
+ \prod_\chi L(s,\chi)
+ =\prod_{p\ne\ell}(1-p^{-f_ps})^{-\varphi/f_p}.
+\end{equation}
+Taking logarithmic derivatives gives
+\[
+ -\frac1\varphi\sum_\chi\frac{L'}L(s,\chi)
+ =\sum_{\substack{p\equiv1\pmod\ell}}\frac{\log p}{p^s}
+  +\sum_{p\ne\ell}R_p(s),
+\]
+where \(R_p(s)=\log p/[p^s(p^s-1)]\) if \(f_p=1\), and
+\(R_p(s)=\log p/(p^{f_ps}-1)\) otherwise.  For real \(s\ge1\),
+these remainders are bounded by \(\log p/[p(p-1)]\).
+Since
+\[
+ L(s,\chi_0)=(1-\ell^{-s})\zeta(s),\qquad
+ \frac{L'}L(s,\chi_0)=\frac{\zeta'}\zeta(s)
+                         +\frac{\log\ell}{\ell^s-1},
+\]
+the constant term at \(s=1+t\), \(t\downarrow0\), of the left-hand
+side after subtracting \(1/(\varphi t)\) is the first term on the
+right of \eqref{eq-opn-ap-C-infinity}.  On the other hand,
+\[
+ \sum_{p\equiv1\pmod\ell}\frac{\log p}{p^{1+t}}
+   =t\int_1^\infty \mathcal S_\ell(x)x^{-t-1}\,dx
+   =\frac1{\varphi t}+\mathfrak c_\ell+o(1).
+\]
+Splitting the integral at a fixed large endpoint justifies the last
+error term.  This proves \eqref{eq-opn-ap-C-infinity}.
+The same argument applied to \(-\zeta'/\zeta\) proves
+\eqref{eq-opn-all-C-infinity}; existence of its ordinary limit follows
+also by combining the two reduced classes modulo three.
+
+For the product formula put
+\[
+ Q_\ell(s)=\prod_{\substack{p\ne\ell\\f_p>1}}
+            (1-p^{-f_ps})^{-\varphi/f_p},
+ \qquad
+ T_\ell=\sum_{p\equiv1\pmod\ell}\sum_{j\ge2}\frac1{jp^j}.
+\]
+Both converge absolutely at \(s=1\), and
+\eqref{eq-opn-character-product-by-orders} implies
+\[
+ \prod_{p\equiv1\pmod\ell}(1-p^{-s})^{-\varphi}
+  =\frac{(1-\ell^{-s})\zeta(s)
+         \prod_{\chi\ne\chi_0}L(s,\chi)}{Q_\ell(s)}.
+\]
+The reciprocal-prime limit gives
+\[
+ \sum_{p\equiv1\pmod\ell}p^{-1-t}
+  =\frac{\log(1/t)}{\varphi}+M_\ell-\frac\gamma\varphi+o(1).
+\]
+Indeed, its partial-summation integral reduces, after \(u=\log x\),
+to the identity
+\[
+ t\int_0^\infty e^{-tu}\log u\,du=\log(1/t)-\gamma;
+\]
+the finite initial interval and the limiting error contribute \(o(1)\).
+Taking real logarithms of the preceding product identity and comparing
+constant terms now yields
+\[
+ \varphi(M_\ell+T_\ell)
+ =\gamma+\log(1-1/\ell)
+      +\sum_{\chi\ne\chi_0}\log L(1,\chi)-\log Q_\ell(1).
+\]
+Here the sum of character logarithms denotes the real logarithm of
+their positive product.  The logarithm of the limit defining
+\(K_{\infty,\ell}\) equals \(-\varphi(M_\ell+T_\ell)\), proving
+\eqref{eq-opn-ap-K-infinity}.  Strict and non-strict prime cutoffs have
+the same limit.
+\end{proof}
+
+\begin{lemma}\label{lemma-opn-ap-constant-truncation}
+For every integer \(H\ge2\),
+\begin{align}
+ 0\le\sum_{\substack{p>H\\p\ne\ell}}R_p
+ &\le\frac{\log H+1}{H-1},\label{eq-opn-weighted-constant-tail}\\
+ 0\le\sum_{\substack{p>H\\f_p>1}}
+       \frac{\varphi}{f_p}\bigl[-\log(1-p^{-f_p})\bigr]
+ &\le\frac{\varphi}{4}\left(\frac1H+\frac1{H+1}\right).
+       \label{eq-opn-product-constant-tail}
+\end{align}
+The first bound also applies to the correction sum in
+\eqref{eq-opn-all-C-infinity}.  Truncating the positive correction sum
+in \(\mathfrak c_\ell\) or \(\mathfrak c_0\) gives an upper approximation; truncating the
+positive correction to \(\log K_{\infty,\ell}\) gives a lower
+approximation.
+\end{lemma}
+
+\begin{proof}
+The function \(\log t/[t(t-1)]\) decreases for \(t>1\), so
+\[
+ \sum_{p>H} \frac{\log p}{p(p-1)}
+ \le\int_H^\infty\frac{\log t}{t(t-1)}\,dt
+ \le\int_H^\infty\frac{\log t}{(t-1)^2}\,dt
+ =\frac{\log H}{H-1}+\log\frac H{H-1}
+ \le\frac{\log H+1}{H-1}.
+\]
+For the second bound, \(f_p\ge2\) and
+\(-\log(1-z)\le z/(1-z)\) give an upper bound
+\[
+ \frac{\varphi}{2}\sum_{n>H}\frac1{n^2-1}
+  =\frac{\varphi}{4}\left(\frac1H+\frac1{H+1}\right).
+\]
+\end{proof}
+
+Define the one-ended errors
+\begin{align*}
+ \eta_{\infty,\ell}(x)&=\frac{E_\ell^\theta(x)}x+
+                        \int_x^\infty\frac{E_\ell^\theta(t)}{t^2}\,dt,\\
+ \epsilon_{\infty,\ell}(x)&=\frac{E_\ell^\theta(x)}{x\log x}+
+           \int_x^\infty
+           \frac{E_\ell^\theta(t)(\log t+1)}{t^2\log^2t}\,dt.
+\end{align*}
+Equations \eqref{eq-opn-weighted-exact-remainder} and
+\eqref{eq-opn-reciprocal-exact-remainder} bound their respective
+remainders by these quantities.
+Assume these errors are nonincreasing on \([Y,\infty)\).  Otherwise,
+replace their values at \(Y\) below by the corresponding suprema.
+Then, for \(x\ge Y\),
+\begin{equation}\label{eq-opn-one-ended-weighted-bound}
+ \mathcal S_\ell(x)\le\frac{\log x}{\varphi}+D_\ell,\qquad
+ D_\ell=\mathfrak c_\ell+\eta_{\infty,\ell}(Y).
+\end{equation}
+If \(E_3^\theta\) applies to both reduced classes modulo three, then for
+\(x\ge\max(Y,3)\),
+\begin{equation}\label{eq-opn-one-ended-all-prime-bound}
+ \sum_{p\le x}\frac{\log p}{p}\le\log x+D_0,\qquad
+ D_0=\mathfrak c_0+2\eta_{\infty,3}(Y).
+\end{equation}
+The fixed contribution \(\log3/3\) cancels when subtracting the
+limiting constant; there is no additional endpoint term for \(p=3\).
+
+For a product over \(p<x\), assume also that the theta-error envelope
+bounds the left limit at every relevant endpoint.  A continuous
+envelope valid for all real \(x\) in a left neighborhood supplies
+this condition.  If \(\mathcal A_\ell^-(x)\) denotes the strict reciprocal sum,
+then \eqref{eq-opn-reciprocal-exact-remainder} holds with the left boundary
+value, and
+\begin{align*}
+ &\log\left((\log x)
+       \prod_{\substack{p<x\\p\equiv1\pmod\ell}}(1-1/p)^\varphi\right)
+        -\log K_{\infty,\ell}\\
+ &\qquad=-\varphi\left(\mathcal A_\ell^-(x)-\frac{\log\log x}{\varphi}
+                    -M_\ell\right)
+       +\varphi\sum_{\substack{p\ge x\\p\equiv1\pmod\ell}}
+                    \sum_{j\ge2}\frac1{jp^j}.
+\end{align*}
+The last double sum is at most
+\[
+ \sum_{n\ge\lceil x\rceil}\frac1{2n(n-1)}
+ =\frac1{2(\lceil x\rceil-1)}\le\frac1{2(x-1)}.
+\]
+Consequently, for \(x\ge Y>1\),
+\begin{equation}\label{eq-opn-one-ended-product-bound}
+ \prod_{\substack{p<x\\p\equiv1\pmod\ell}}(1-1/p)^\varphi
+ \le\frac{K_\ell(Y)}{\log x},\qquad
+ K_\ell(Y)=K_{\infty,\ell}
+ \exp\left(\varphi\left[
+       \epsilon_{\infty,\ell}(Y)+\frac1{2(Y-1)}\right]\right).
+\end{equation}
+
+For the explicit theta envelope used in this paper,
+\(W_\ell(s)=E_\ell^\theta(e^s)e^{-s}\) is a positive sum of terms
+\(c_{a,j}e^{-as}s^j\), with
+\[
+ (a,j)\in\{(1/2,2),(1/2,1),(1/2,0),(1/2,-1),
+                    (1,1),(1,0),(2/3,1)\}.
+\]
+Every term, and every term divided by \(s\), is nonincreasing for
+\(s\ge4\).  Changing variables gives
+\[
+ \eta_{\infty,\ell}(e^s)=W_\ell(s)+\int_s^\infty W_\ell(u)\,du,
+ \qquad
+ \epsilon_{\infty,\ell}(e^s)=\frac{W_\ell(s)}s+
+              \int_s^\infty W_\ell(u)\frac{u+1}{u^2}\,du.
+\]
+Their positive tail integrals are nonincreasing as well.  Hence
+the uniform endpoint estimates above apply for every \(Y\ge e^4\),
+provided the continuous real-variable theta bounds are available
+there and immediately to the left of \(Y\).
+
+\section*{What remains open}
+Every odd perfect number would belong to $\F(\Pset)$ for some finite $\Pset$, by Proposition~\ref{proposition-opn-structure}. The exponent primes are not uniformly bounded and even for $\{3,5\}$ the interval from $10^8$ to $e^{58}$ remains. A bound on the least prime alone leaves open every admissible factor chain in that interval. Fixing the number $k$ of prime factors does give a finite search by Nielsen's inequality $10^{12}P^2N<2^{4^k}$, where $P$ is the largest prime factor. Neither $k$ nor $\Pset$ is fixed in the full problem.
+
+There is also an obstruction to the argument from superabundant multiples in Vega's 2022 preprint \citep[p.~7, final estimate]{Vega22}. Put $f(n)=\sigma(n)/n$. The subtracted term in that argument is $f(p^a)-f(p^{a+b})/f(p^b)$. For fixed $p,a$ one has $f(p^b)\to p/(p-1)$, and the same limit holds with $a+b$ in place of $b$. The subtracted term therefore tends to $f(p^a)-1=(1-p^{-a})/(p-1)>0$. The claimed limit zero, which would give a product close to two, fails already for $p=3$, $a=1$. Independently, smoothness of the complex hypersurface describes its local geometry. Its integral points can include a composite coordinate, as the example above shows.
+
+\paragraph{Method and credit.} Claude Opus~5.5 (Anthropic, maximum effort, 29 November 2026) developed the exponent-family reduction. GPT-6 Astra (OpenAI, ChatGPT Pro mode, 30 November 2026) developed the Riesz and high-range estimates. GPT-6 Astra (OpenAI, ChatGPT Pro mode, 2 December 2026) produced this text, checked the deductions, recomputed the six bounds from the prime enumeration and evaluated the critical products by rational disc tests. Separate same-model derivations recovered the individual-progression sieve and its first-crossing argument, checked the polynomial dependence, and numerically tested all six cutoffs. The first family was separately bounded by $e^{60}$ using a three-range calculation. The six stronger thresholds above use forty ranges and were checked by interval arithmetic. A separate check verified the algebraic obstruction. The Dirichlet zero theorem enters as a published input. No human has checked this work. The authors dedicate this text and their programs to the public domain under CC0~1.0. The \href{\recordurl}{permanent records index} identifies the version of the \href{\workbenchurl}{workbench}.
+\begin{thebibliography}{30}
+\bibitem[Alp\"oge(2026)]{Alpoge} Alp\"oge, L. (2026). \emph{A remark on the Riemann hypothesis}, 20 November. \url{https://alpo.ge/remark.pdf}. Formal statements: \url{https://github.com/leanprover-community/riemann-hypothesis}, theorem \texttt{LFunction\_eq\_zero\_re}.
+\bibitem[Ernvall-Hyt\"onen and Paloj\"arvi(2022)]{EHP} Ernvall-Hyt\"onen, A.-M., \& Paloj\"arvi, N. (2022). Explicit bound for the number of primes in arithmetic progressions assuming the generalized Riemann hypothesis. \emph{Mathematics of Computation, 91}, 1317--1365. \url{https://doi.org/10.1090/mcom/3691}. arXiv:2003.01925v4, Theorem~3, pp.~2--3.
+
+\bibitem[Fletcher et~al.(2012)]{FNO} Fletcher, S.~A., Nielsen, P.~P., \& Ochem, P. (2012). Sieve methods for odd perfect numbers. \emph{Mathematics of Computation, 81}, 1753--1776. \url{https://doi.org/10.1090/S0025-5718-2011-02576-7}.
+\bibitem[Florek(2025)]{Florek}
+Florek, J. (2025). \emph{The enumeration of plane (3,6)-triangulations and the form of odd perfect numbers}. \url{https://arxiv.org/abs/2504.13316}. Theorem~1.4.
+
+\bibitem[Languasco and Moree(2026)]{LM2026}
+Languasco, A., \& Moree, P. (2026). Euler constants from primes in arithmetic progression. \emph{Mathematics of Computation, 95}, 363--387. \url{https://doi.org/10.1090/mcom/4057}. Exact locators used here refer to arXiv:2406.16547v2, Theorem~1 and equations (4)--(6), p.~2, and Section~2.2, p.~5.
+
+\bibitem[Languasco and Zaccagnini(2010)]{LZ2010}
+Languasco, A., \& Zaccagnini, A. (2010). On the constant in the Mertens product for arithmetic progressions. I. Identities. \emph{Functiones et Approximatio Commentarii Mathematici, 42}(1), 17--27. \url{https://doi.org/10.7169/facm/1269437065}. Equations (3), (4), (8), pp.~19--20; author version arXiv:0706.2807.
+\bibitem[Ramar\'e and Rumely(1996)]{RR} O.~Ramar\'e and R.~Rumely. Primes in arithmetic progressions. \emph{Mathematics of Computation} 65 (1996), 397--425. Theorem~1, Tables~1 and~2. \url{https://doi.org/10.1090/S0025-5718-96-00669-2}.
+\bibitem[Rosser and Schoenfeld(1962)]{RS} Rosser, J.~B., \& Schoenfeld, L. (1962). Approximate formulas for some functions of prime numbers. \emph{Illinois Journal of Mathematics, 6}, 64--94. \url{https://doi.org/10.1215/ijm/1255631807}.
+\bibitem[Yamada(2020)]{Yamada} Yamada, T. (2020). On the divisibility of odd perfect numbers, quasiperfect numbers and amicable numbers by a high power of a prime. \emph{Integers, 20}, A91. \url{https://math.colgate.edu/~integers/u91/u91.pdf}. Author source: arXiv:1609.08795v6.
+
+\bibitem[Yamada(2024)]{KanoldY} T.~Yamada. On a theorem of Kanold on odd perfect numbers. Author's final version, arXiv:2312.17059v2, Theorem~1. \url{https://doi.org/10.1007/s13226-023-00530-y}.
+\bibitem[Ochem and Zelinsky(2026)]{OZ} P.~Ochem and J.~Zelinsky. On odd perfect numbers with exactly one even exponent greater than 2. arXiv:2607.19746, Theorem~1. \url{https://arxiv.org/abs/2607.19746}.
+\bibitem[Ochem and Rao(2012)]{OR} P.~Ochem and M.~Rao. Odd perfect numbers are greater than $10^{1500}$. Math. Comp. 81 (2012), 1869--1877. \url{https://doi.org/10.1090/S0025-5718-2012-02563-4}.
+\bibitem[Nielsen(2015)]{Nielsen} P.~P.~Nielsen. Odd perfect numbers, Diophantine equations, and upper bounds. Math. Comp. 84 (2015), 2549--2567. \url{https://mathdept.byu.edu/~pace/BestBound_web.pdf}.
+\bibitem[Vega(2026)]{Vega26} F.~Vega. Explicit bounds for odd perfect and quasiperfect numbers. Hexagon 2611.00332v2, Corollary~9.4. \url{https://hexagonmath.org/2611.00332v2}.
+\bibitem[Vega(2022)]{Vega22} F.~Vega. Note on the odd perfect numbers. Version at Zenodo 6615527, p.~7. \url{https://zenodo.org/records/6615527}.
+\bibitem[Mantovanelli(2026)]{Mant} M.~Mantovanelli. Certified minimal-prime branch closures for odd perfect numbers. arXiv:2607.04365, withdrawn 13 November 2026. \href{https://github.com/Mantovanelli1110/opn-small-prime-closure-certificates}{Author's withdrawal notice}.
+\end{thebibliography}\end{document}
