@@ -1,0 +1,46 @@
+group	program	arguments
+forest-strategies	test.py	321289
+range	newbound.py	322000
+range	newbound.py	323000
+range	newbound.py	325000
+range	newbound.py	330000
+forest	forest.py	321289
+forest	forest.py	350000
+forest	forest.py	370000
+forest	forest.py	385000
+forest	forest.py	400000
+digits	digits.py	500000 40748 270000
+digits	digits.py	500000 40748 320000
+digits	digits.py	500000 40748 350000
+digits	digits.py	500000 43000 270000
+digits	digits.py	500000 43000 320000
+digits	digits.py	500000 43000 350000
+digits	digits.py	500000 45000 270000
+digits	digits.py	500000 45000 320000
+digits	digits.py	500000 45000 350000
+digits2	digits.py	320000 40748 315000
+digits2	digits.py	320000 42500 315000
+digits2	digits.py	340000 40748 315000
+digits2	digits.py	340000 42500 315000
+digits2	digits.py	370000 40748 315000
+digits2	digits.py	370000 42500 315000
+opt	opt.py	420000
+opt	opt.py	425000
+opt	opt.py	430000
+opt	opt.py	450000
+opt2	opt.py	405000
+opt2	opt.py	410000
+opt2	opt.py	415000
+digitflow	digitflow.py	410000 40748 315000
+digitflow	digitflow.py	410000 41800 315000
+digitflow	digitflow.py	410000 42500 315000
+digitflow2	digitflow.py	420000 43500 315000
+digitflow2	digitflow.py	420000 44000 315000
+digitflow2	digitflow.py	420000 44500 315000
+primeflow	primeflow.py	430000
+primeflow	primeflow.py	450000
+primeflow	primeflow.py	470000
+primeflow2	primeflow2.py	460000
+primeflow2	primeflow2.py	480000
+primeflow2	primeflow2.py	500000
+tune	tune.py	

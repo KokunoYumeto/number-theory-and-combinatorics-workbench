@@ -1,0 +1,18 @@
+C H K 420000 43500 315000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 1544 i 4 bits 132679 spare 3510
+C H K 420000 44000 315000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 1656 i 4 bits 132679 spare -6663
+C H K 420000 44500 315000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 1767 i 4 bits 132679 spare -16760

@@ -1,0 +1,4 @@
+limit 300000 weak Giuga composites [30, 858, 1722, 66198]
+positive sign composites [6, 42, 1806, 47058]
+prime prefixes with verified dense divisors 30
+false controls: arbitrary 3-prime sets need not be 3-dense; lambda(15) does not divide 29

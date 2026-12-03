@@ -1,0 +1,54 @@
+C H K 500000 40748 270000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 1544 i 7 bits 114435 spare -23836
+C H K 500000 40748 320000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 2047 i 6 bits 134891 spare -21152
+C H K 500000 40748 350000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 2429 i 5 bits 147353 spare -25260
+C H K 500000 43000 270000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 1795 i 8 bits 114435 spare -50393
+C H K 500000 43000 320000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 2359 i 7 bits 134891 spare -52345
+C H K 500000 43000 350000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 2759 i 6 bits 147353 spare -57821
+C H K 500000 45000 270000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 2006 i 9 bits 114435 spare -73073
+C H K 500000 45000 320000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 2609 i 7 bits 134891 spare -77989
+C H K 500000 45000 350000
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+[5, 7, 13] d 3034 i 7 bits 147353 spare -85365

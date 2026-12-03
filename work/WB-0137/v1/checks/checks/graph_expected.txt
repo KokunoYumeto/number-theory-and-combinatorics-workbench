@@ -1,0 +1,12 @@
+prime cap 475000 baseline 475000 multiplier 0 budget 0
+ row 1 twice-slack -93980115969426
+ row 2 twice-slack -56038817351892
+ row 3 twice-slack -100680152330178
+ row 4 twice-slack -49685146830832
+ row 5 twice-slack 17372430814450 baseline_count 11546 distance_or_omissions 3719 omissions 3439
+size cap 420000 baseline 315000 multiplier 497899 budget 145335
+ row 1 twice-slack -95251738648286
+ row 2 twice-slack -74213383643736
+ row 3 twice-slack -118229505786206
+ row 4 twice-slack -64888594620100
+ row 5 twice-slack 4138255697792 baseline_count 7991 distance_or_omissions 1600 omissions 1600

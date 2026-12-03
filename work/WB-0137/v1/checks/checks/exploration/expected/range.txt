@@ -1,0 +1,36 @@
+322000 [3] slack -107090587004 forced 13902
+322000 [] slack -74673871206 forced 27764
+322000 [5] slack -119548290606 forced 20840
+322000 [5, 7] slack -67604246266 forced 17354
+322000 [5, 7, 13] slack 120075032 forced 513
+bonus 1552795 D 38 Mbits 6187 lattice 3093 3092 excluded True
+bonus 1035196 D 57 Mbits 6187 lattice 3093 3092 excluded True
+bonus 776397 D 77 Mbits 6187 lattice 3093 3092 excluded True
+bonus 3105589 D 140 Mbits 6187 lattice 3093 3092 excluded True
+323000 [3] slack -106954133092 forced 13943
+323000 [] slack -74481615686 forced 27845
+323000 [5] slack -119368408434 forced 20903
+323000 [5, 7] slack -67442956800 forced 17410
+323000 [5, 7, 13] slack 281382224 forced 237
+bonus 1547987 D 90 Mbits 2556 lattice 1277 1277 excluded False
+bonus 1031991 D 136 Mbits 2556 lattice 1277 1277 excluded False
+bonus 773993 D 181 Mbits 2556 lattice 1277 1277 excluded False
+bonus 3095974 D 170 Mbits 2556 lattice 1277 1277 excluded False
+325000 [3] slack -106719656554 forced 14027
+325000 [] slack -74179315894 forced 28003
+325000 [5] slack -119022854872 forced 21020
+325000 [5, 7] slack -67128240506 forced 17509
+325000 [5, 7, 13] slack 583721634 forced 124
+bonus 1538461 D 189 Mbits 1216 lattice 608 607 excluded False
+bonus 1025641 D 284 Mbits 1216 lattice 608 607 excluded False
+bonus 769230 D 379 Mbits 1216 lattice 608 607 excluded False
+bonus 3076922 D 218 Mbits 1216 lattice 608 607 excluded False
+330000 [3] slack -106279909456 forced 14221
+330000 [] slack -73409401772 forced 28401
+330000 [5] slack -118350612498 forced 21318
+330000 [5, 7] slack -66492988492 forced 17761
+330000 [5, 7, 13] slack 1200749216 forced 64
+bonus 1515151 D 396 Mbits 567 lattice 282 281 excluded False
+bonus 1010101 D 594 Mbits 567 lattice 282 281 excluded False
+bonus 757575 D 792 Mbits 567 lattice 282 281 excluded False
+bonus 3030302 D 325 Mbits 567 lattice 282 281 excluded False

@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sh}{\operatorname{Sha}}
+\setlength{\emergencystretch}{1em}
+\title{Size and counting bounds for Giuga--Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski\thanks{AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI), ChatGPT Pro
+mode and checked before posting by Claude Opus~5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0~1.0.}}
+\author{}\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Borwein and his coauthors used incompatible pairs of primes to bound the size of a counterexample to Giuga's primality conjecture, and Hughes obtained bounds of 8,138 prime divisors and 40,748 decimal digits. By imposing the cofactor congruences on a weighted prime set, we prove that a counterexample exceeds $10^{43750}$ and has a prime divisor greater than $475000$.
+The finite calculation uses integer flows and Euclidean division. We also improve the counting estimate of Luca, Pomerance and Shparlinski by a factor exceeding every power of the logarithm, using Pollack's distribution theorem for Carmichael's function.
+For the weaker reciprocal congruence we bound the count up to $x$ by a constant times $\sqrt{x}$. We also describe how closely Carmichael numbers can satisfy the local conditions. GPT-6 Astra (OpenAI), ChatGPT Pro mode produced the mathematics and text and checked the proofs and computations. No human has reviewed this paper.
+\end{abstract}
+
+\section{Giuga's question}
+For a prime $n$, Fermat's theorem gives $\sum_{j=1}^{n-1}j^{n-1}\equiv-1\pmod n$. Giuga asked in 1950 whether the converse holds \cite{giuga}.
+Let $\mathcal C$ be the set of composite integers satisfying this congruence, let $P(n)$ be the largest prime factor of $n$, and let $C(x)=\#\{n\in\mathcal C:n\le x\}$.
+Agoh's formulation \cite{agoh} requires $nB_{n-1}\equiv-1\pmod n$, where $B_j$ is defined by $t/(e^t-1)=\sum B_jt^j/j!$. For the equivalence, see Kellner \cite[Theorems 1.2 and 2.3]{kellner}.
+
+\begin{theorem}\label{thm-giuga-size}
+Every $n\in\mathcal C$ has $n>10^{43750}$ and $P(n)>475000$.
+\end{theorem}
+In particular it has at least 43,751 digits. Bedocchi raised Giuga's earlier bound to $10^{1700}$. Borwein, Borwein, Borwein and Girgensohn developed the computation by normal sets \cite[Sections 1--2]{bbbg}. Borwein, Maitland and Skerritt proved the earlier bounds of 4,771 factors and 19,908 digits \cite[Theorem 12]{bms}. Hughes raised these to 8,138 factors and 40,748 digits \cite[Theorems 2--3]{hughes}. Barmase and Neon report 8,138 factors, 40,731 digits and $P(n)>265000$ \cite[Theorem 1.1]{bn}. Hughes's edition 6 is dated 29 November 2026. The project's public results page on 2 December lists all seven headline claims in Lean. We cite the numerical statements by their paper edition. Both groups report the count of 8,138, which we quote. Our improvement concerns the size and the largest prime. It uses the equations $n/p\equiv1\pmod p$ across a large collection of primes. The artifact accompanying Barmase and Neon forms a decimal logarithm interval by changing the decimal rounding mode. In Python, \texttt{Decimal.log10} uses round-to-nearest at both settings, so the two endpoints computed for $\log_{10}2$ coincide although this logarithm is irrational. Our product certificate instead compares integer powers of two and ten. This observation concerns the interval step in that artifact. Hughes's examples \cite[Theorems 4--6]{hughes} already illustrate the limitations of reciprocal-sum and cardinality tests without those cofactor equations.
+
+\begin{theorem}\label{thm-giuga-count}
+Write $F(x)=\log x\,\log_3x/\log_2x$, where $\log_j$ denotes the $j$-fold iterated natural logarithm. For every fixed $0<c<1/2$ and all sufficiently large $x$,
+\[
+ C(x)\ll_c \sqrt{x}\exp\{-cF(x)\}.
+\]
+\end{theorem}
+Luca, Pomerance and Shparlinski proved $C(x)\ll\sqrt{x}/(\log x)^2$ \cite[Theorem 1.1]{lps}. They counted a single progression associated with a divisor of each counterexample. Their progression determines at most one candidate as soon as its modulus exceeds $x$. We find a divisor near a prescribed size by using the density of the divisors of each prime prefix. Pollack's upper estimate for small values of Carmichael's function \cite[Theorem 1.1]{pollack} limits the number of choices. The size and counting theorems are unconditional.
+
+\begin{theorem}\label{thm-giuga-weak}
+For either fixed sign $\sigma\in\{-1,1\}$, the number of composite $n\le x$ for which
+\[
+ \sum_{p\mid n}\frac1p+\frac{\sigma}{n}\quad\hbox{is an integer}
+\]
+is $O(\sqrt{x})$.
+\end{theorem}
+The minus sign gives the weak Giuga numbers, for which Luca, Pomerance and Shparlinski give $O(x^{2/3})$ \cite[Section 1.2]{lps}. The plus sign includes the primary pseudoperfect numbers, where the integer equals one \cite[Theorem 1]{bjm}. Here no Carmichael exponent divides $n-1$ by hypothesis. The proof uses the progression modulo the square of each balanced divisor. A large gap between consecutive divisors forces two distinct large prime divisors into a reciprocal sum, which bounds the number of such exceptional divisors.
+
+\begin{theorem}\label{thm-giuga-local}
+Let $S$ be a finite set of odd primes with $p\nmid q-1$ for distinct $p,q\in S$. Fix any $B>0$ and for each $p\in S$ a unit $b_p\bmod p^{a_p}$ with $a_p\ge1$. For each $\varepsilon>0$ and all sufficiently large $X$, more than $X^{1/168-\varepsilon}$ Carmichael numbers $n\le X$ have $S\subseteq\supp(n)$, all other prime factors larger than $\max(\{B,1\}\cup S)$, and $n/p\equiv b_p\pmod{p^{a_p}}$ for all $p\in S$. Here $\supp(n)$ denotes the set of prime divisors.
+\end{theorem}
+This is a specialization of Larsen's progression theorem \cite[Theorem 1]{larsen}. Taking $b_p=1$ enforces the local equations to any prescribed precision at the fixed primes, while the equations at the newly introduced primes remain open.
+
+\section{Proof overview}
+The cofactor equations constrain the support, its divisors and its possible completions.
+The support first gives an independent set in a graph together with a reciprocal sum exceeding one. We compare this set with a reference set formed by taking admissible primes in ascending order. A small change in the vertex weights bounds the number of primes by which the two sets can differ. If $G$ is the reference product and $n/G=A/B$ in lowest terms, the cofactor equations give a congruence modulo $G$ even at primes that divide $G$ and do not divide $n$. The resulting lattice in the plane has no point in the rectangle permitted by the size bounds. This use of missing prime factors is related to error-tolerant rational reconstruction \cite[Section 4]{bdfp}.
+
+For the counting theorem, each increasing prime prefix has a divisor within a factor equal to the number of prime factors of any prescribed size up to that prefix. This lets us choose the size of a divisor while forcing it to contain one entire block with large Carmichael exponent. When every block has small exponent the whole number has small exponent, the range controlled by Pollack's theorem. For the two signed reciprocal equations, a large ratio of the next prime to the preceding product concentrates reciprocal mass in the remaining primes. Counting distinct pairs of these primes offsets the larger range of possible divisors. A final use of the criterion fixes an entire progression in advance. Larsen's theorem applies precisely because incompatibilities among the prescribed primes have been excluded.
+
+\section{The cofactor equations}
+\begin{proposition}[Giuga]\label{prop-giuga-criterion}
+The exact prime-divisor criterion for $n\in\mathcal C$ is $p^2(p-1)\mid n-p$ for every $p\mid n$ \cite[Theorem 1]{bbbg}.
+\end{proposition}
+Indeed, summing complete blocks modulo $p\mid n$ gives zero unless $p-1\mid n-1$, and otherwise gives $-n/p\pmod p$. Thus the congruence forces $n/p\equiv1\pmod p$ and squarefreeness. Conversely, these two local tests imply the original congruence modulo every $p\mid n$ and hence modulo $n$. A composite solution is odd, since the even number $q-1$ at an odd prime factor $q$ could not divide an odd $n-1$. The simultaneous conditions forbid $p\mid q-1$ among distinct factors. We call a prime set with this property \emph{normal}. The cofactor congruences are equivalently
+\[
+ v=\sum_{p\mid n}\frac1p-\frac1n\in\Z_{>0}.
+\]
+In fact after multiplication by $n$, divisibility by each $p$ is precisely its cofactor equation. In particular $\sum_{p\mid n}1/p>1$.
+For odd $n$ the identity also follows from von Staudt--Clausen:
+\[
+ n B_{n-1}\equiv-\sum_{p\mid n,\;p-1\mid n-1}n/p\pmod{n\Z_{(n)}}.
+\]
+Here $\Z_{(n)}$ denotes rationals with denominator coprime to $n$. The sign in the power sum has a character interpretation. On $\mathbb F_p^\times$ the character $x\mapsto x^{n-1}$ sums to zero unless trivial, by multiplication by a unit outside its kernel. In the trivial case the cardinality $p-1$ is $-1$ modulo $p$. Over $\mathbb C$, for a nontrivial additive character $\psi$, the trivial-multiplicative-character Gauss sum is $\sum_{x\ne0}\psi(x)=-1$. These calculations use different coefficient fields. Dropping the additive character from a nontrivial complex Gauss sum changes it to the zero complete character sum.
+
+For odd squarefree $n$ with integral $v$, put $k=\omega(n)$. The identity $nv=\sum n/p-1$, with $p^2\equiv n^2\equiv1\pmod8$, gives $v\equiv\sum p-n\pmod8$. If $t$ primes are $3\pmod4$, the latter residue modulo four is $k-2t-(-1)^t=k-1\pmod4$. In fact $k\equiv v+1\pmod8$ for an odd weak Giuga number. Multiply the symbols $(n/p\mid p)=1$ over its primes. Quadratic reciprocity on unordered pairs yields $(-1)^{\binom t2}=1$, so $t\equiv0,1\pmod4$. Writing $p_i=1+2a_i$ gives $n\equiv1+2\sum a_i+4\sum_{i<j}a_i a_j\pmod8$; the last sum has the parity of $\binom t2$, hence $\sum p_i-n\equiv k-1\pmod8$. This is the congruence used by Hughes. If $n\in\mathcal C$ and $3\mid n$, all other primes are $-1\pmod3$, and $n/3\equiv1\pmod3$ makes $k$ odd and $v$ even. When $v\ge2$, take the first increasing prefix of reciprocal sum exceeding one. Hughes's normal-set minimum gives at least $8,135$ primes, with largest $q$. The overshoot is at most $1/q$, so the remaining reciprocals sum to more than $1-1/q$. Since each is less than $1/q$, there are at least $q$ further primes. Thus $k\ge8135+q$, giving Hughes's crossing bound $k\ge91476$, since the $8,135$th odd prime is $83,341$. If $v=1$ then $k\equiv2\pmod8$, $3\nmid n$ and $n\equiv1\pmod{12}$. Indeed $n\equiv3\pmod4$ would force all factors to be $3\pmod4$ by Korselt, contradicting even $k$. The same argument modulo three excludes $n\equiv2\pmod3$. Consequently the counts of factors $3\pmod4$ and $2\pmod3$ are even. In fact $t$ is a multiple of four by the reciprocity calculation. Writing $a,b$ for the counts in the two reduced classes modulo three gives $a-b\equiv2\pmod3$ by reduction of the reciprocal identity.
+
+For a complex interpretation of the sign, the compactly supported cohomology of $\mathbb G_m$ has Frobenius traces $1$ and $p$ in degrees one and two, by excision at $0$ in $\mathbb A^1$. For a nontrivial Kummer character both groups vanish: the covering $x\mapsto x^{p-1}$ decomposes its direct image into Kummer eigensheaves, and the two total cohomology groups are already accounted for by the trivial eigensheaf. Thus the trace of the constant sheaf is $p-1$. After an additive twist the degree-one Frobenius trace is the negative of the Gauss sum, by the trace formula (the nontrivial additive twist has no invariant sections at the top degree). A lift of the power sum to roots of unity must be reduced at a fixed prime above $p$ to recover the original residues.
+
+The number $30$ has $v=1$, but its factors include $2,3$ with $2\mid3-1$. Thus the reciprocal identity alone allows additional composites. L\'opez \cite[Section 5]{lopez} expresses the cofactor test by idempotence of $n/p\bmod n$ and distinguishes it from semi-Carmichael congruences.
+
+\begin{lemma}\label{lem-giuga-lattice}
+Let $n$ be squarefree with $n/p\equiv1\pmod p$ for all $p\mid n$.
+Let $G>1$ be squarefree, $g=\sum_{p\mid G}G/p$, and write $n/G=A/B$ with $\gcd(A,B)=1$. Then $gAB\equiv B^2\pmod G$.
+Put $u=g^{-1}\bmod G$ in $[1,G)$. Given $1\le X<G$ and $Y\ge1$, start with $(a,h)=(G,0)$ and $(b,k)=(u,1)$. While $b>X$, replace the two pairs by $(b,k),(a-qb,h-qk)$, where $q=\lfloor a/b\rfloor$. If the final $|k|>Y$, then either $AB>X$ or $B^2>Y$.
+\end{lemma}
+\begin{proof}
+For $p\mid G$, $g\equiv G/p\not\equiv0\pmod p$. If $p\nmid B$, the congruence $n/p\equiv1$ gives $gA\equiv B\pmod p$. If $p\mid B$, both $gAB$ and $B^2$ vanish modulo $p$. Multiplication over the squarefree modulus proves the first statement. The points $(x,y)$ with $x\equiv uy\pmod G$ form the lattice generated by the initial two pairs. Each Euclidean step preserves the basis and makes the signs of the two second coordinates opposite, allowing a zero. At termination $a>X\ge b\ge0$. Write a lattice vector as $i(a,h)+j(b,k)$. If $i=0$ and the vector is nonzero, its second coordinate has absolute value at least $|k|$. If $j=0$ and $i\ne0$ its first has absolute value at least $a$. When $i,j$ have the same nonzero sign the latter bound still holds. When they have opposite signs the second coordinate has absolute value at least $|k|$. Apply this to $(AB,B^2)$.
+\end{proof}
+For instance $n=30$, $G=70$ give $A=3,B=7,g=59$. Here $59\cdot3\cdot7-49=1190$ is divisible by $70$, whereas $59\cdot3-7=170$ is not. The factor $B$ accounts for the discarded prime $7$.
+
+\section{Two finite size certificates}
+We give the entire finite calculation as recurrences on integers. The program \emph{Giuga bounds} in the workbench implements them. No certificate obtained by a numerical optimizer is an input.
+
+For integers $l<C$ and a fixed prefix $S$ containing only primes smaller than $l$, use the vertices
+\[
+ V=\{p\text{ prime}:l\le p<C,\quad p\not\equiv1\pmod q\ (q\in S)\}.
+\]
+Join $p<q$ if $p\mid q-1$. Every normal odd support belongs to exactly one of the five cases
+\[
+ (S,l)=(\{3\},5),(\varnothing,7),(\{5\},13),(\{5,7\},17),
+ (\{5,7,13\},17).
+\]
+Indeed, branch first on $3$, then $5$, then $7$, then $13$; the presence of $5$ forbids $11$. Given a cutoff $K\le C$, scan $V\cap[1,K)$ in increasing order, adding each prime compatible with all preceding choices. Call the resulting tail $J$, and set $G=\prod_{p\in S\cup J}p$ when this product exceeds one.
+
+\begin{lemma}\label{lem-giuga-flow}
+For real vertex weights $w_p$, write $c_p=\max(0,w_p)$. Place $c_p$ units of capacity on each of two copies of $p$. Send any nonnegative quantities $f_{pq}$ from left $p$ to right $q$ along oriented conflict edges (each conflict edge in both orientations), with row and column sums at most their capacities. For any independent set $I$,
+\[
+ 2\sum_{p\in I}w_p\le U(w):=2\sum_p c_p-\sum_{p,q}f_{pq}.
+\]
+\end{lemma}
+\begin{proof}
+No unit of flow has both endpoints in the two copies of $I$. Every flow unit meets the complement at least once, so the two copies of the complement have total capacity at least the flow. Subtract from twice the total capacity.
+\end{proof}
+
+All integer flows below can be generated by attaching a source to each left copy and each right copy to a sink, with capacities $c_p$, and giving each oriented conflict edge capacity $\sum c_p$. Start with zero flow. Repeatedly augment along a shortest residual source-to-sink path by the least residual capacity on the path, including reverse edges, until none remains. This terminates because the total flow is an increasing bounded integer. Its value is independent of tie choices: at termination the set of vertices reachable from the source defines a cut with forward arcs saturated and reverse flow zero. Its capacity equals the flow and bounds every flow. Only feasibility is needed for Lemma~\ref{lem-giuga-flow}. In the following formulas $U$ uses this terminal flow.
+
+Put $Q=10^{15}$ and $c(p)=\lceil Q/p\rceil$. A prime cap $P(n)<C$ gives $Q<\sum_{p\mid n}c(p)$.
+For a size cap $n\le10^H$ use instead the exact integers
+\[
+ E=256,\quad L(p)=\lfloor\log_2(p^E)\rfloor,\quad
+ h=1+\lfloor\log_2(10^H)\rfloor,\quad m=1+\lfloor c(C)/L(C)\rfloor .
+\]
+Define the ordinary score $w(p)=c(p)$ in the prime case, and $w(p)=c(p)-mL(p)$ in the size case. Set $m h=0$ in the prime case. The second score is nonpositive for all $p\ge C$, by monotonicity of $c$ and $L$. In both cases, if $I=V\cap\supp(n)$, then
+\[
+ 0<K_0+\sum_{p\in I}w(p),\qquad K_0=\sum_{p\in S}w(p)-Q+Emh .
+\]
+Indeed $\sum_{p\mid n}L(p)\le E\log_2 n<Eh$ in the size case.
+Thus $U(w)+2K_0\le0$ rules out the case. For positive integer $z$ add a vertex bonus $-z$ on $J$ and $ez$ on $V\setminus J$, with $e=0$ or $1$. The same inequality bounds
+\[
+ |J\setminus I|+e|I\setminus J|
+ \ \le\ \left\lfloor
+ \frac{U(w-z1_J+ez1_{V\setminus J})+2K_0+2z|J|-1}{2z}
+ \right\rfloor .
+\]
+This also holds when some bonus-adjusted vertex scores are negative, by the definition of $U$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm-giuga-size}]
+For the prime bound take $C=K=475000$. For the size bound take $H=43750$, $C=420000$ and $K=315000$. The five successive values of $U(w)+2K_0$ are as follows.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Prefix & Prime cap & Size cap\\\midrule
+$\{3\}$ & $-93980115969426$ & $-95251738648286$\\
+$\varnothing$ & $-56038817351892$ & $-74213383643736$\\
+$\{5\}$ & $-100680152330178$ & $-118229505786206$\\
+$\{5,7\}$ & $-49685146830832$ & $-64888594620100$\\
+$\{5,7,13\}$ & $17372430814450$ & $4138255697792$\\\bottomrule
+\end{tabular}
+\end{center}
+For the last row of the prime column take first $(e,z)=(1,\lfloor28Q/(20C)\rfloor)$ and then $(0,\lfloor30Q/(20C)\rfloor)$. The resulting bounds are $d=3719$ on the total number of changes and $r=3439$ on omissions. For the last row of the size column take $(e,z)=(0,\lfloor4Q/(5C)\rfloor)$. This gives $r=1600$.
+
+In both columns put $Y$ equal to the square of the product of the largest $r$ members of $J$. Since $B$ is exactly the product of the omissions, $B^2\le Y$. In the prime column take $X=C^d$, since the factors of $AB$ are the distinct changed primes. In the size column take $X=\lfloor 10^H Y/G\rfloor$, since $AB=nB^2/G$. For the last Euclidean comparison the following are exact bit lengths $1+\lfloor\log_2 j\rfloor$ of positive integers:
+\begin{center}
+\begin{tabular}{lrr}\toprule
+ & Prime cap & Size cap\\\midrule
+Number of reference primes & 11546 & 7991\\
+Bit length of $G$ & 198730 & 132679\\
+Bit length of $X$ & 70132 & 70532\\
+Bit length of $Y$ & 127862 & 57877\\
+Bit length of last $|k|$ & 128598 & 62146\\\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the bit lengths are obtained directly from integer powers, without logarithmic approximation. Generate primes by crossing out multiples of each prime through $\sqrt C$, form edges with $q=2jp+1<C$, and form the product and derivative recursively by $(a,s),(b,t)\mapsto(ab,at+bs)$ starting at $(p,1)$ for each reference prime. Compute the inverse $u\bmod G$ and apply the divisions of Lemma~\ref{lem-giuga-lattice}. In both columns $|k|>Y$, which excludes the last prefix. Finally $475000$ itself is composite, giving the strict prime bound.
+\end{proof}
+\section{Counting by the modulus of a divisor}
+We now prove Theorem~\ref{thm-giuga-count}. Write $H=\exp F(x)$. Let $\lambda$ denote Carmichael's function, with $\lambda(1)=1$. If $d\mid n\in\mathcal C$, then $d$ is squarefree and $\lambda(d)=\lcm_{p\mid d}(p-1)$ is coprime to $d$. The conditions $n\equiv p\pmod{p^2}$ for $p\mid d$ and $n\equiv1\pmod{\lambda(d)}$ put $n$ in one residue class modulo
+\[
+ M(d)=d^2\lambda(d).
+\]
+This is the modulus of Luca, Pomerance and Shparlinski \cite[Section 2.2]{lps}. In particular $d$ accounts for at most $1+x/M(d)$ possible values of $n\le x$.
+
+\begin{lemma}\label{lem-giuga-prefix}
+Write the prime factors of $n\in\mathcal C$ in increasing order as $q_1,\ldots,q_k$, and put $P_j=q_1\cdots q_j$, $P_0=1$. Then $P_{j+1}<(k-j)P_j^2$ for $0\le j<k$. In particular
+\[
+ n<\prod_{r=1}^k r^{2^{r-1}}.
+\]
+For $1<D<n$ there is a divisor $d\mid n$ with $D\le d<kD^2$.
+\end{lemma}
+\begin{proof}
+The positive rational $v-\sum_{i\le j}1/q_i$, with $v$ the reciprocal integer above, has denominator dividing $P_j$. The reciprocal tail minus $1/n$ is therefore at least $1/P_j$ and strictly less than $(k-j)/q_{j+1}$. Multiply by $P_jq_{j+1}$. Iteration gives the displayed product, and the first prefix reaching $D$ gives the divisor.
+\end{proof}
+The proof of the lemma also applies to squarefree composite weak Giuga numbers, since it uses only the cofactor congruences.
+
+
+\begin{lemma}\label{lem-giuga-dense}
+Every prefix $s$ in Lemma~\ref{lem-giuga-prefix} has a divisor in $[t/k,t]$ for each real $1\le t\le s$. Any product obtained from $s$ by adjoining unused prime factors of $n$ of size at most $s$ has the same property.
+\end{lemma}
+\begin{proof}
+The integer $1$ has the property. If an integer $a$ has it and a new prime $p\le ka$ is adjoined, it persists up to $a$. For $a<t<p$ use $a$ itself, while for $p\le t\le pa$ apply the property at $t/p$ and multiply the resulting divisor by $p$. These ranges also cover the case $p\le a$. The increasing primes of each prefix satisfy $p<ka$ by Lemma~\ref{lem-giuga-prefix}. Each later factor bounded by the initial $s$ also satisfies this inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-giuga-count}]
+Count $n\in\mathcal C$ in $(x/2,x]$; thus $k=\omega(n)\le\log x/\log3$. Set $U=\sqrt x/H$ and $Y=H^3$. Since $F(x)=o(\log x)$ and $F(x)/\log_2x\to\infty$, we have $H=x^{o(1)}$ and $(U/k)^2(Y-1)>x$ for all sufficiently large $x$.
+
+First suppose $\lambda(n)>H^{21}$. We choose $a\mid n$ with $a\le U$, $\lambda(a)\ge Y-1$ and with the divisor property of Lemma~\ref{lem-giuga-dense} on $n/a$. If the largest prime $p$ is at least $Y$, take $a=p$ and use the remaining prefix. The positive integer $n-p$ is a multiple of $p^2(p-1)$, so $p\le(2x)^{1/3}<U$.
+
+Otherwise all primes are smaller than $Y$. Take the first increasing prefix $s$ to reach $Y$, so $Y\le s<Y^2$. Greedily split the remaining prime factors into blocks of product at most $x^{1/4}$, closing a block when the next factor would exceed that bound. Each closed block other than the final block exceeds $x^{1/4}/Y\ge x^{1/5}$. Five nonfinal blocks would already have product exceeding $x$, so there are at most five blocks. If all their Carmichael exponents were at most $Y$, the lcm formula would give $\lambda(n)\le sY^5<Y^7=H^{21}$. Choose a block $a$ with $\lambda(a)>Y$. It satisfies $a\le x^{1/4}<U$ and $n/a$ contains the prefix $s$ and only additional primes below $s$. Lemma~\ref{lem-giuga-dense} applies.
+
+In either case $1\le U/a\le n/a$. Choose a divisor of $n/a$ in $[U/(ka),U/a]$ and multiply it by $a$. The resulting divisor $d$ satisfies $U/k\le d\le U$, so
+\[
+ M(d)=d^2\lambda(d)\ge (U/k)^2(Y-1)>x.
+\]
+Each possible $d$ now accounts for at most one $n$, by the progression at the start of this section. There are at most $U$ such $d$.
+
+For $\lambda(n)\le H^{21}$, apply Lemma~\ref{lem-giuga-dense} to $n$ itself with $t=\sqrt x$. The divisor $d$ satisfies $\sqrt x/k\le d\le\sqrt x$ and $\lambda(d)\le H^{21}$. Its progression modulo $d^2$ allows $O((\log x)^2)$ possible $n$. Apply the unconditional upper bound in Pollack's Theorem~1.1 \cite{pollack}, with $X=\sqrt x$, $y=H^{21}$. Here $y\ge\exp(2F(X))$ eventually because $F(X)\sim F(x)/2$. For every fixed $\eta>0$ we have $\exp((\log_2 X)^{1+\eta})\le y\le X\exp(-(\log_2 X)^{1+\eta})$ eventually. These are the required range conditions. The number of possible $d$ is at most
+\[
+ X\exp\{-(1+o(1))F(X/y)\}
+   =\sqrt{x}\exp\{-(1/2+o(1))F(x)\},
+\]
+since $\log(X/y)\sim(\log x)/2$. The polylogarithmic factor is absorbed in the $o(1)$ in the exponent. The large-$\lambda$ cost $U$ is smaller. For $0<c<1/2$, the function $f(x)=\sqrt x\exp(-cF(x))$ has logarithmic derivative $d\log f/d\log x=1/2-o(1)\ge1/3$ eventually. Summing successive dyadic intervals by the resulting geometric majorant proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-giuga-weak}]
+Consider $x/2<n\le x$. Multiplication of the signed sum by $n$ shows
+that $n/p\equiv-\sigma\pmod p$ for every $p\mid n$. In particular $n$
+is squarefree, and each divisor $m\mid n$ specifies a single residue class
+for $n$ modulo $m^2$. We shall choose a divisor close to $\sqrt x$.
+A large multiplicative gap in the divisor sequence requires many
+reciprocals of relatively large primes. The rarity of this second event
+compensates for the width of the interval in which the divisor must be sought.
+
+Write $p_1<\cdots<p_k$ for the primes of $n$, $s_i=\prod_{j<i}p_j$,
+and $r=\max_i p_i/s_i$. The elementary gluing argument in
+Lemma~\ref{lem-giuga-dense} shows that for $1\le t\le n$ some
+$d\mid n$ belongs to $[t/r,t]$. At any proper prefix $s=s_i$, the
+integer value of the signed sum minus the reciprocal prefix is a
+positive rational of denominator dividing $s$. Positivity for the
+minus sign uses compositeness, which gives $1/n<1/p_i$. Thus
+\[
+ 1\le s\sum_{j\ge i}p_j^{-1}+\sigma s/n\le (k+1)s/p_i .
+\]
+In particular $r\le k+1\ll\log x$. When $r<32$ take
+$t=\sqrt x$. All possible $d$ lie between $\sqrt x/32$ and
+$\sqrt x$. Summing $1+x/d^2$ over this range costs $O(\sqrt x)$.
+
+For the other integers let $R$ be a power of two with $R\le r<2R$,
+$R\ge32$. At a maximizing index the prefix $s$ is followed only by
+primes $p\ge Rs$. Since $n/s\ge Rs\ge32$, the preceding reciprocal
+identity gives $s\sum_{p\mid n,\,p\ge Rs}1/p\ge1-s/n\ge1/2$.
+Take $t=\sqrt{Rx}$, which is below $n$ for large $x$. Choose $d$
+by the divisor property and put $e=n/d$. Each of $d,e$ lies in
+\[
+ \tfrac12\sqrt{x/R}\ \le d,e\le\ 2\sqrt{Rx}.
+\]
+At least one of these two divisors, call it $m$, contains enough of
+the tail to satisfy $s\sum_{p\mid m,\,p\ge Rs}1/p\ge1/4$.
+Choose $L=2^j$ with $L\le s<2L$. Then
+$S_L(m)=L\sum_{p\mid m,\,p\ge RL}1/p\ge1/8$.
+Every summand is at most $1/R$. Hence the sum of the products of
+distinct ordered summands is at least
+$S_L(m)(S_L(m)-1/R)\ge3/256$.
+
+For fixed $R,L$, sum these ordered pairs over $m\le z$. Each pair
+of distinct primes $p,q$ divides at most $z/(pq)$ such integers, so
+the number of eligible $m$ is
+\[
+ \ll zL^2\bigg(\sum_{p\ge RL}p^{-2}\bigg)^2
+ \ll \frac{z}{R^2\log^2(RL)} .
+\]
+For the last inequality, the central binomial coefficient is divisible
+by every prime $v<p\le2v$ for integer $v$, and is at most $4^v$.
+Thus the number of such primes is $O(v/\log v)$. Summing the
+reciprocal squares on successive dyadic intervals gives
+$\sum_{p\ge u}p^{-2}\ll1/(u\log u)$ for $u\ge 3$.
+Summing over $L=2^j$, $j\ge0$, gives at most $O(z/R^2)$ eligible
+$m\le z$. The constant is independent of $R$.
+
+Split the balanced range for $m$ into dyadic intervals $[z,2z)$.
+An eligible $m$ accounts for at most $1+x/z^2$ integers $n$ in
+its class. Summing these costs for fixed $R$ gives
+\[
+ \ll\frac1{R^2}\sum_z(z+x/z)
+ \ll\frac{\sqrt{Rx}}{R^2}.
+\]
+The sum over the powers of two $R\ge32$ converges. We have proved
+$O(\sqrt x)$ on each dyadic interval for $n$; summing the corresponding
+geometric series proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor-giuga-weak-largeprime}
+In either signed family of Theorem~\ref{thm-giuga-weak}, the count of $n\le x$
+with largest prime at least $\sqrt{x}/K$ is $O(K\sqrt{x}/\log x)$,
+uniformly for $1\le K\le x^{1/4}$.
+\end{corollary}
+\begin{proof}
+Write $n=ph$ for such a prime. Then $h\equiv-\sigma\pmod p$ and $h>1$,
+so $h\ge p-1$ and $p\le\sqrt{x}+1$. For each $p$ there are at most
+$1+x/p^2$ choices. Put $y=\sqrt{x}/K\ge x^{1/4}$. The prime-counting
+estimate and reciprocal-square tail established in the preceding proof give
+\[
+ \pi(\sqrt{x}+1)+x\sum_{p\ge y}p^{-2}
+ \ll \sqrt{x}/\log x+x/(y\log y)\ll K\sqrt{x}/\log x.
+\]
+\end{proof}
+
+\begin{corollary}\label{cor-giuga-weak-omega}
+Write $w=\log\log x$. For either sign in Theorem~\ref{thm-giuga-weak},
+\[
+ \#\{n\le x: |\omega(n)-2w|>B\sqrt w\}
+   \ll \sqrt{x}\,B^{-3/2}\qquad (1\le B\le2\log x),
+\]
+where the count is restricted to the composite integers in that signed family.
+\end{corollary}
+\begin{proof}
+We first recall an elementary second moment. For integers $m\le z$,
+retain in $\omega(m)$ only primes $p\le z^{1/4}$, and put
+$A=\sum_{p\le z^{1/4}}1/p$. At most four prime divisors are discarded.
+The mean of the truncated sum is $A+O(z^{-3/4})$. Expanding its square,
+using $\lfloor z/(pq)\rfloor/z=1/(pq)+O(1/z)$ for $p\ne q$, gives
+mean squared deviation about $A$ at most $A+O(1)$. Here the number of
+ordered pairs of retained primes is at most $z^{1/2}$.
+Moreover $A=\log\log z+O(1)$. Indeed $\prod_{p\le u}(1-1/p)^{-1}$
+is at least $\sum_{n\le u}1/n$. It is at most a constant times
+$\zeta(1+1/\log u)\ll\log u$: the log of the ratio of the partial
+products at $1$ and $1+1/\log u$ is at most
+$O(1)+(\log u)^{-1}\sum_{p\le u}(\log p)/p=O(1)$ by the dyadic
+prime bound in the proof of Theorem~\ref{thm-giuga-weak}.
+Taking logarithms gives the assertion since $\sum_p p^{-2}<\infty$.
+Thus the mean squared deviation of $\omega(m)$ from $\log\log z$ is
+$O(\log\log z)$.
+
+First restrict to $y/2<n\le y$, with $\sqrt{x}\le y\le x$. For bounded
+$B$ the result follows from Theorem~\ref{thm-giuga-weak}. Otherwise set
+$R_0=B$. The part with divisor-gap ratio $r>R_0$ contributes
+$O(\sqrt y\,R_0^{-3/2})$ by summing the dyadic estimates in that proof.
+For $r\le R_0$, apply the divisor property at $t=\sqrt{R_0y}$.
+Both a divisor $d$ and its complement $e=n/d$ then lie between
+$\tfrac12\sqrt{y/R_0}$ and $2\sqrt{yR_0}$. Since $n$ is squarefree,
+$\omega(n)=\omega(d)+\omega(e)$, so one of these divisors, say $m$,
+satisfies $|\omega(m)-w|>B\sqrt w/2$. On any dyadic block $[z,2z)$
+meeting this range, $\log\log(2z)=w+O(1)$ uniformly. The second moment
+therefore bounds the number of eligible $m$ in the block by $O(z/B^2)$.
+Multiplying by $1+y/z^2$ for the single residue class modulo $m^2$ and
+summing the two geometric progressions gives $O(\sqrt{yR_0}/B^2)$.
+The two estimates coincide at $R_0=B$. Sum over these dyadic $y$. For
+$n\le\sqrt x$ the general bound is $O(x^{1/4})$, which is absorbed
+uniformly in the stated range of $B$.
+\end{proof}
+
+\begin{example}\label{ex-giuga-weak-central}
+There are squarefree integers $n$ with bounded consecutive divisor ratios,
+$\omega(n)=2\log\log n+O(1)$ and
+$P(n)=n^{(e-1)/(2e)+o(1)}$ for which, for every fixed $C>1$, the number
+of divisors in $[\sqrt n/C,C\sqrt n]$ is bounded in terms of $C$.
+Every divisor in this window has $\log\log n+O_C(1)$ prime factors.
+\end{example}
+\begin{proof}
+For $1\le j\le J$ choose two distinct primes whose logarithms are
+$e^j+O(1)$. Take $17,37$ in the first block. In subsequent blocks, two successive
+doublings from $\lceil\exp(e^j)\rceil$ suffice by the prime bounds
+of Rosser and Schoenfeld \cite[Corollary 1, (3.5)--(3.6)]{rs};
+the blocks are disjoint.
+Let $D$ contain both primes in blocks of the same parity as $J$, and
+let $E$ contain all other blocks. Adjoin a prime $q$ in $[D/E,2D/E]$
+and put $n=DEq$. For large $J$ the same bounds give a prime in this interval.
+Then $D\le\sqrt n\le\sqrt2D$.
+The sums of the two geometric progressions give
+\[
+ \log D=(2/(1-e^{-2})+o(1))e^J,\qquad
+ \log E=(2e^{-1}/(1-e^{-2})+o(1))e^J.
+\]
+Thus $q$ is eventually larger than the last block, $\log n=2\log D+O(1)$,
+and $\log q/\log n\to(1-e^{-1})/2$. There are $2J+1$ distinct primes
+and $\log\log n=J+O(1)$. Before block $j$, the product already has
+logarithm $(2/(e-1)+o(1))e^j>e^j+O(1)$ for all large $j$. The same
+comparison holds before $q$, since $\log(DE)>\log q$. The gluing
+argument in Lemma~\ref{lem-giuga-dense} now bounds all divisor ratios
+by a constant determined by the initial blocks.
+
+By taking the complement it suffices to consider a central divisor
+$d$ omitting $q$. Compare its blocks with those in $D$. In the largest
+changed block $j$, the logarithmic difference has magnitude at least
+$e^j-O(1)$. Only earlier blocks of opposite parity can cancel it, by at
+most $[2e/(e^2-1)]e^j+O(j)$. The coefficient is strictly below one.
+Since $|\log(d/D)|\le\log(C\sqrt2)$, it follows that $j=O_C(1)$.
+Every central divisor is therefore obtained from $D$ or its complement
+by modifying boundedly many initial blocks. This proves both conclusions.
+\end{proof}
+
+
+
+
+\begin{corollary}\label{cor-giuga-moments}
+For each nonnegative integer $r$, $\sum_{n\in\mathcal C}n^{-1/2}(\log n)^r<\infty$. The Dirichlet series of $\mathcal C$ and all its termwise derivatives converge uniformly on $\Re s\ge1/2$.
+\end{corollary}
+\begin{proof}
+On $e^j\le n<e^{j+1}$, Theorem~\ref{thm-giuga-count} bounds the weighted sum by
+\[O_r((j+1)^r\exp(-cF(e^{j+1}))).\] Since $F(e^j)/\log j\to\infty$, this is summable. Absolute convergence at the boundary dominates each derivative throughout the half-plane.
+\end{proof}
+
+\begin{corollary}\label{cor-giuga-unique}
+The boundary function $t\mapsto\sum_{n\in\mathcal C}n^{-1/2-it}$ belongs to a quasianalytic Denjoy--Carleman class. The measure $\sum_{n\in\mathcal C}n^{-1/2}\delta_{\log n}$ is determined by its moments.
+\end{corollary}
+\begin{proof}
+The empty set is immediate. Let $M_r$ be the moment of order $r$. For all large $u$, Theorem~\ref{thm-giuga-count} gives $C(e^u)\ll e^{u/2-u/\log u}$. Partial summation of $u^re^{-u/2}$ bounds $M_r$ by $O(U^r+J_r+rJ_{r-1})$ with $U$ fixed and $J_r=\int_U^\infty u^r e^{-u/\log u}\,du$. Set $u=v\log v$, so $u/\log u\ge v/2$ for large $v$ and $du\le2\log v\,dv$. With $R=r+1$, concavity gives $\log v\le\log R+v/R$, hence $(\log v)^R\le(\log R)^R e^{v/\log R}$. For $R\ge e^4$ integration against $v^r e^{-v/4}$ gives $J_r\le2(\log R)^R4^{r+1}r!$. Thus $M_r^{1/r}=O(r\log(r+2))$. Cauchy--Schwarz makes $M_r$ log-convex. Both $\sum M_r^{-1/r}$ and $\sum M_{2r}^{-1/(2r)}$ diverge, while $M_r$ bounds the absolute boundary derivative of order $r$. The stated conclusions follow respectively by Denjoy--Carleman and the Carleman uniqueness criterion \cite[Section 2]{sodin}.
+\end{proof}
+This regularity alone permits a real boundary singularity. The increasing integers $n_j=6\lceil j^2 e^{2F(j)}/6\rceil$ for all sufficiently large $j$ satisfy $F(n_j)\sim2F(j)$ and $\log(\sqrt{n_j}/j)\sim F(j)$. They obey the same counting bound for every $c<1/2$ yet have abscissa $1/2$ since $n_j=j^{2+o(1)}$. Any holomorphic continuation across the real abscissa would permit Taylor expansion from $s_0>1/2$ to a nearby real $s<1/2$. Interchanging the nonnegative terms of this expansion would give $\sum n_j^{-s}<\infty$, a contradiction.
+
+For the actual series, finite support is equivalent to an entire extension. In fact infinite support with coefficients one gives an abscissa at least zero; positivity gives a singularity at that real abscissa by the same Taylor argument. The series is identically zero exactly when $\mathcal C$ is empty.
+\section{Realizing prescribed cofactor residues}
+We first impose all Korselt conditions and then consider what can be achieved with only a few additional prime factors.
+\begin{proof}[Proof of Theorem~\ref{thm-giuga-local}]
+Set $D=\prod_{p\in S}p$. Take $R$ to be the product of all primes up to $\max(\{B,1\}\cup S)$ outside $S$, and $L=\lcm(4,\lambda(D),R)$. Normality and oddness imply $\gcd(D,L)=1$. In the modulus $M=L\prod_{p\in S}p^{a_p+1}$ choose $r\equiv1\pmod L$ and $r\equiv pb_p\pmod{p^{a_p+1}}$. The CRT gives this class and $\gcd(r,M)=D$. In Larsen's compatibility criterion \cite[definition preceding Theorem 1]{larsen}, $\gcd(D,2\varphi(D))=1$, and $\gcd(\lambda(D),M)=\lambda(D)\mid r-1$. The exceptional condition requiring $r\equiv3\pmod{12}$ cannot hold since $r\equiv1\pmod4$. Thus his theorem applies to the fixed progression. The congruences exclude every small prime outside $S$ and give the desired cofactor digits after division by $p$. Removing the possible $n=D$ costs one value, absorbed by using $\varepsilon/2$ in Larsen's result.
+\end{proof}
+An additional unit residue class modulo a number coprime to $M$ may be combined by CRT. The enlarged modulus still has gcd $D$ with its target residue, and $r\equiv1\pmod4$ continues to exclude Larsen's exceptional case. An arbitrary nonunit class need not work: a class divisible by a prime square contains no squarefree Carmichael number. An obstruction expressed using a fixed number of primes chosen \emph{after} seeing $n$ is also outside the quantifiers in Theorem~\ref{thm-giuga-local}.
+
+
+\begin{proposition}\label{prop-giuga-exception}
+Fix a finite nonempty normal set $S$ of odd primes and a size threshold $B$. For each odd prime prescribe $a_p\ge1$ and $b_p\equiv1\pmod p$. One can add at most three primes greater than $B$ and $\max S$, in infinitely many ways, so that the resulting normal product $n$ has $n/p\equiv b_p\pmod{p^{a_p}}$ and $n\equiv1\pmod{p-1}$ at every prime except its largest prime $Q$. Both ordinary divisibilities fail at $Q$. Two additions suffice if $3\notin S$ or $|S|$ is odd.
+\end{proposition}
+\begin{proof}
+Write $N=\prod_{p\in S}p$. First prepare a normal product $D$ with $D/p\not\equiv1\pmod p$ for all its prime divisors.
+If $3\in S$ and $|S|$ is even, add a prime $s>\max(B,N)$ congruent to $-1\pmod N$ by Dirichlet's theorem, and replace $S,N$ by the enlarged set and product. For each $p\mid N$ a unit distinct from both $1$ and $(N/p)^{-1}$ now exists modulo $p$. This is immediate for $p\ge5$. At $3$, all other primes are $-1\pmod3$ by normality and their number is even. Thus the two forbidden residues coincide. Choose by CRT and Dirichlet a prime $r>\max(B,N)$ in these unit classes. Then $D=Nr$ works at each old prime and at $r$ because $1<N<r$. Its support remains normal.
+
+Choose a final prime $Q>\max(B,D)$ by Dirichlet in the class
+\[
+ Q\equiv b_p(D/p)^{-1}\pmod{p^{a_p}}\ (p\mid D),\qquad
+ Q\equiv D^{-1}\pmod{\lambda(D)}.
+\]
+The displayed moduli are pairwise coprime and every target is a unit. The preparation gives $Q\not\equiv1\pmod p$ at all old primes. For $n=DQ$ the cofactor and Korselt equations follow at these primes, while $0<D-1<Q-1<Q$ proves both failures at $Q$. Infinitely many such $Q$ exist.
+\end{proof}
+For example $n=5\cdot7\cdot563$ works at $5,7$, whereas the last cofactor is $35$. More generally if $n=DQ$ works at all primes of $D$, then
+\[
+ \sum_{p\mid n}\frac1p-\frac1n=\frac{u}{Q},\qquad
+ u=\frac{Q\sum_{p\mid D}D/p+D-1}{D}\in\Z .
+\]
+Checking modulo $p\mid D$ proves integrality. As $Du\equiv D-1\pmod Q$, the reduced denominator is $Q$ exactly when $Q\nmid D-1$.
+
+\begin{corollary}\label{cor-giuga-near}
+For every integer $v\ge1$, every $\delta>0$ and every $B>0$, infinitely many such one-exception products, with all prime factors greater than $B$, satisfy $v<\sum_{p\mid n}1/p-1/n<v+\delta$.
+\end{corollary}
+\begin{proof}
+Larsen proves $\liminf\varphi(N)/N=0$ along Carmichael numbers \cite[final theorem]{larsen}. Since $0\le-\log(1-t)-t\le t^2/(1-t)$ for $0<t<1$, the sum $\sum_{p\mid N}1/p$ is unbounded on their normal supports. More precisely, the difference between $\log(N/\varphi(N))$ and this sum is at most $\sum_{j\ge3}1/[j(j-1)]=1/2$. Their factor counts are also unbounded because $\sum 1/p\le\omega(N)/3$. Thus requiring an arbitrarily large fixed number of prime factors cannot impose a universal upper bound on this sum. Removing primes at most $\max(3,B,4/\delta)$ changes it by a bounded amount. From a remaining large support take primes until their reciprocal sum first exceeds $v$. The overshoot is less than $\delta/4$. Apply Proposition~\ref{prop-giuga-exception} with all additional primes larger than $8/\delta$. At most two are needed. Their reciprocal contribution minus $1/n$ is positive and less than $\delta/4$. This gives the asserted interval.
+\end{proof}
+
+A finite list of integers $d_i>1$ with integral $\sum1/d_i-1/\prod d_i$ must be pairwise coprime: a prime dividing two terms would divide every cofactor, contradicting the constant $1$. Nonexistence of such all-odd lists would imply Giuga's conjecture, as would the assertion that every such list contains $d_i\mid d_j-1$ for $i\ne j$. The first premise is false: Phillips gives a 26-term odd list of value one, containing $3,7,961=31^2$ \cite{phillips}. The latter two features prevent this example from being a normal set of primes. The third proposed premise, a fixed upper bound on reciprocal sums for Carmichael numbers with sufficiently many factors, fails by Larsen's final theorem and the preceding proof. The statement that every Carmichael number fails some cofactor congruence is equivalent to the conjecture by Proposition~\ref{prop-giuga-criterion}.
+
+\begin{proposition}\label{prop-giuga-witness}
+Every $n\in\mathcal C$ has a prime $r\nmid n$ with
+\[
+ r\le(\log n+2(\log\log n)^2)^2,\qquad
+ r^{(n-1)/2}\not\equiv(r/n)\pmod n,
+\]
+where $(r/n)$ is the Jacobi symbol. If $p\mid n$ and $p\ge20000$, there is also a prime $r\equiv1\pmod p$, $r\nmid n$, satisfying
+\[
+ r\le\max\{10^9,((p-2)\log p+3p+\tfrac52(\log\log p)^2)^2\}.
+\]
+\end{proposition}
+\begin{proof}
+We use the Dirichlet zero theorem of Alp\"oge \cite{alpoge} in the results of Lamzouri, Li and Soundararajan \cite[Theorems 1.1 and 1.4]{lls}. For the first assertion the units obeying Euler's Jacobi congruence form a proper subgroup. Choose a quadratic nonresidue at one prime divisor of $n$ and the unit $1$ at all others. Its Jacobi symbol is $-1$, whereas the left side is $1$ at every other prime. Writing $L=\log n$, $z=\log L$, Theorem 1.1 gives a prime outside the subgroup below $(L+B(n))^2$, with $B(n)\le2z+3+2\omega(n)z^2/L$. Since there are at least four distinct odd prime divisors, their geometric mean exceeds $5$ (use $3\cdot5\cdot7\cdot11>5^4$). Hence $\omega(n)\le L/\log5$. The size theorem gives $z>10$, so $2z+3+(2/\log5)z^2<2z^2$. Theorem 1.4 for the identity subgroup modulo $p$, of index $p-1$, gives the second bound, while normality excludes this prime from $n$.
+\end{proof}
+A prime satisfies Euler's congruence for every invertible base. Thus, for any odd integer exceeding $10^{43750}$, the original power-sum test together with Euler's tests at the primes up to the displayed bound characterizes primes. Smaller composites cannot pass the original power-sum test by Theorem~\ref{thm-giuga-size}. This consequence uses the analytic input for the witness only.
+
+\section{Higher local digits}
+Bernoulli residues at higher powers of $p$ require a correction even at a prime satisfying Korselt's condition. We record this correction since dropping it would give an erroneous interpolation identity. Write $v_p$ for the normalized $p$-adic valuation.
+
+\begin{proposition}\label{prop-giuga-tower}
+For odd $p$, positive even $m$ and $a\ge1$, put $U_a=\sum_{0\le j<p^a,\ p\nmid j}j^m$. The quotient $U_a/p^{a-1}$ is integral and congruent to $p(1-p^{m-1})B_m$ modulo $p^{2a-1}$, or modulo $p^{2a}$ when $p\ge5$.
+\end{proposition}
+\begin{proof}
+Faulhaber's formula gives the sum for all $j<p^a$. Subtract $p^m$ times the sum at $p^{a-1}$ and divide by $p^{a-1}$. With $d=m-j$ the resulting terms are
+\[
+ {m\choose j} B_j\,p^{1+ad}(1-p^{j-1})/(d+1),\qquad 0\le j\le m .
+\]
+The $j=m$ term is the stated residue; $j=1$ is zero, and other odd indices vanish. Von Staudt--Clausen gives $v_p(B_j)\ge-1$; for $j=0$ use $B_0=1$ and $v_p(1-p^{-1})=-1$. Every term with $d\ge2$ therefore has valuation at least $ad-v_p(d+1)$. For $d=2$ this is $2a-v_p(3)$; for even $d\ge4$, $v_p(d+1)\le d-2$ since $3^{d-1}>d+1$. All terms are integral at $p$ and the only possible denominator of the original quotient was a power of $p$.
+\end{proof}
+
+\begin{proposition}\label{prop-giuga-target}
+For every odd $p$ there is a unique $u_p\in1+p\Z_p$ with the following construction. Let $H$ be the continuous function on $\Z_p$ interpolating $H(1-m)=p(1-p^{m-1})B_m$ for positive even $m$ divisible by $p-1$. Then $u_pH(2-pu_p)=-1$. If $p\mid n$, $n\ge3$ is odd and $p-1\mid n-1$, then for $1\le r\le n-2$,
+\[
+ nB_{n-1}\equiv-1\pmod{p^r}\quad\Longleftrightarrow\quad n/p\equiv u_p\pmod{p^r}.
+\]
+Indeed the map $u\mapsto uH(2-pu)$ induces a bijection modulo each $p^r$.
+\end{proposition}
+\begin{proof}
+Write an integer $1\le a<p$ as $\omega(a)\langle a\rangle$, where $\omega(a)^{p-1}=1$ and $\langle a\rangle\in1+p\Z_p$. Define
+\[
+ H(s)=\sum_{a=1}^{p-1}\langle a\rangle^{1-s}
+   \sum_{j\ge0}{1-s\choose j}(p/a)^j B_j .
+\]
+The inner series belongs to $1+p\Z_p\langle s\rangle$, with brackets denoting integral power series whose coefficients tend to zero. For $j=1$ use $B_1=-1/2$. For $j\ge2$ the coefficients have valuation at least $j-1-v_p(j!)\ge1$, tending to infinity by Legendre's formula. The exponential series defining $\langle a\rangle^{1-s}$ also belongs to $1+p\Z_p\langle s\rangle$ since $\log\langle a\rangle\in p\Z_p$. Thus $H\in-1+p\Z_p\langle s\rangle$ and $H(s)-H(t)\in p(s-t)\Z_p$.
+At $s=1-m$ the series terminates. The Bernoulli distribution identity $\sum_{a=0}^{p-1} B_m(a/p)=p^{1-m}B_m$, obtained by summing the geometric progression in the generating function, gives the interpolation after removing $a=0$ and multiplying by $p^m$. The interpolation points are dense by CRT, giving uniqueness.
+
+For $F_p(u)=uH(2-pu)$, the difference $F_p(u)-F_p(v)$ is $(u-v)$ times a unit, plus a multiple of $p^2(u-v)$. Hence $v_p(F_p(u)-F_p(v))=v_p(u-v)$. Each finite reduction is injective, thus bijective, and their compatible inverses give a unique $u_p$ over $-1$. Modulo $p$ this is $1$. Equivalently, iteration of $u\mapsto-1/H(2-pu)$ from $1$ gains two digits per step by the difference bound, so after $j$ steps it agrees with $u_p$ modulo $p^{2j+1}$. Finally
+\[
+ F_p(n/p)=(1-p^{n-2})nB_{n-1}.
+\]
+The Euler factor is congruent to $1\pmod{p^r}$ in the asserted range.
+\end{proof}
+With the usual Kubota--Leopoldt normalization the continuous function $p(s-1)\zeta_p(s)$ has the same interpolation values as $H$, so it equals $H$ everywhere. Its values are units. Hence the trivial branch has a simple pole at $1$ and no zeros on $\Z_p$.
+Combining Propositions~\ref{prop-giuga-tower} and \ref{prop-giuga-target} with Theorem~\ref{thm-giuga-local} also realizes prescribed values $nB_{n-1}\equiv c_p\pmod{p^{a_p}}$ at every old prime when $c_p\equiv-1\pmod p$: take the corresponding inverse unit class for each $p$ and discard finitely many $n$ with $n-2<\max a_p$.
+\begin{corollary}\label{cor-giuga-wilson}
+For $p\ge5$ the first two digits can also be read without interpolation. Let $W_p=((p-1)!+1)/p$. If $p^2(p-1)\mid n-p$, put $t=(n/p-1)/p$. Then
+\[
+ nB_{n-1}\equiv -1+p(1+W_p-t)\pmod{p^2}.
+\]
+\end{corollary}
+Indeed Proposition~\ref{prop-giuga-tower} with $a=1$ identifies $pB_{n-1}$ modulo $p^2$ with the sum of $(n-1)$st powers of the nonzero residues, since $n\ge p\ge5$. Euler's theorem allows exponent $p-1$ instead. Write $j^{p-1}=1+pq_p(j)$. Multiplication gives $\sum q_p(j)\equiv q_p((p-1)!)\equiv W_p\pmod p$ by binomial expansion of $(-1+pW_p)^{p-1}$. Multiply the resulting sum by $1+pt$. For example $5B_4=-1/6\equiv4\pmod{25}$. The next digit is an extra condition even at a prime.
+
+\section{The strict groups in the Bernoulli quotient}
+The special value at weight $m=n-1$ locates the remaining cofactor condition inside the integral quotient of two finite groups. We give the local calculation because a bound on the numerator alone loses that condition.
+For even $m\ge2$ write $|B_m|/(2m)=c_m/w_m$ in lowest terms. Let $G_{\Q,S}$ be the Galois group of the maximal extension of $\Q$ unramified away from $S$, put $S=\{\ell,\infty\}$, and define
+\[
+ A_\ell=\Q_\ell/\Z_\ell(1-m),\qquad
+ \sh_\ell(m)=\ker(H^1(G_{\Q,S},A_\ell)\longrightarrow H^1(\Q_\ell,A_\ell)).
+\]
+\begin{proposition}\label{prop-giuga-strict}
+The strict group at $2$ vanishes. At odd $\ell$ it is dual to the $\ell$-primary subgroup of $K_{2m-2}(\Z)$. In particular
+\[
+ \prod_\ell|\sh_\ell(m)|=c_m,\qquad
+ w_m=|H^0(\Q,\Q/\Z(m))|,qquad
+ \zeta(1-m)=(-1)^{m/2}\,2\,\frac{\prod_\ell|\sh_\ell(m)|}{w_m}.
+\]
+Here $K_i$ denotes Quillen $K$-theory. The denominator is
+\[
+ w_m=2^{2+v_2(m)}\!
+ \prod_{\substack{p\ \mathrm{odd}\\ p-1\mid m}}p^{1+v_p(m)}.
+\]
+\end{proposition}
+\begin{proof}
+The displayed denominator is the reduced Bernoulli denominator in Weibel \cite[VI, Lemma 2.4]{weibel}. Its factors also follow from the exponent of the unit group modulo each prime power, since the cyclotomic character is surjective. Weibel's all-prime order formula and odd $K$-group calculation \cite[VI, Theorems 8.8 and 9.5]{weibel} give $|K_{2m-2}(\Z)|=\delta c_m$ and $|K_{2m-1}(\Z)|=\delta w_m$, where $\delta=2$ if $m\equiv2\pmod4$ and $1$ otherwise.
+
+For odd $\ell$, take $T=\Z_\ell(m)$. The local and global cyclotomic characters have the same image, so $H^0(\Q,A_\ell)\to H^0(\Q_\ell,A_\ell)$ is an isomorphism. In the Poitou--Tate sequence the localization map out of $H^2(G_{\Q,S},T)$ consequently vanishes, by local duality and exactness at the dual of $H^0(\Q_\ell,A_\ell)$. Its full domain is dual to the strict kernel on $A_\ell$ \cite[I, Corollary 2.3 and Theorem 4.10]{milne}; these statements for lattices follow by inverse limits on finite coefficients, whose finite groups satisfy the Mittag--Leffler condition. The odd-primary comparison identifies that $H^2$ with $K_{2m-2}(\Z)\{\ell\}$ \cite[VI, Theorem 8.2]{weibel}.
+
+At $2$, local and global invariants both equal $A_2[2]$, since the twist is odd. The sequence for multiplication by $2$ identifies $H^1(A_2)[2]$ with $H^1(A_2[2])$ modulo the image of $H^0(A_2)/2$. The latter subgroups correspond isomorphically in the global and local sequences. Restriction on $H^1(A_2[2])$ is injective: the quadratic characters unramified outside $2,\infty$ come from $-1,2,-2$, each nonsquare in $\Q_2$. Restriction on $H^1(A_2)[2]$ is therefore injective. Continuous cocycles on the profinite group with discrete coefficients have finite image, so every class is killed by a power of two. Its kernel must vanish. At the real place $H^1=A_2/2A_2=0$. Finally $c_m$ is odd by von Staudt--Clausen. Multiplying the odd-primary orders and using $\zeta(1-m)=-B_m/m$ proves all three identities.
+\end{proof}
+\begin{corollary}\label{cor-giuga-residue}
+If $p\mid n$, $n$ is odd, and $p-1\mid n-1$, take $m=n-1$. Then $v_p(w_m)=1$ and $\sh_p(m)=0$, whether or not $n/p\equiv1\pmod p$. \end{corollary}
+More generally, at a nonzero twist $d$, the groups of invariants of $\Q_p/\Z_p(d)$ over $\Q$ and $\Q_p$ agree. For odd $p$ their length is zero when $p-1\nmid d$, and $1+v_p(d)$ otherwise, by the unit-group exponent. At $d=0$ the invariant groups are both infinite. For nonzero $d$, local and global $H^0$ terms thus cancel in any finite Poitou--Tate length identity with these coefficients. Taking $d=n-p$ at a Korselt prime gives the common length $1+v_p(n-p)$, at least three precisely when $p\mid n/p-1$. At weight $m=n-1$ the $H^2$ and strict $H^1$ groups at $p$ are already zero by Proposition~\ref{prop-giuga-strict}. For squarefree odd composite $n$, $n\mid w_{n-1}$ holds exactly when $n$ is Carmichael. In particular for odd composite $n$ the full local condition is equivalent to $p^3\mid w_{n-p}$ for all $p\mid n$. Equivalently, the mod-$p^3$ cyclotomic character raised to $n-p$ is trivial: its image before taking the power has order $p^2(p-1)$. Since $n-p$ is positive and even, the odd part of $|K_{2(n-p)-1}(\Z)|$ equals that of $w_{n-p}$, which also gives the equivalent divisibility $p^3\mid|K_{2(n-p)-1}(\Z)|$.
+
+For odd composite $n$ and $p\mid n$ with $p-1\mid n-1$, von Staudt--Clausen gives $pB_{n-1}\equiv-1\pmod p$. Thus $p\zeta(2-n)\equiv-1\pmod p$, and $n\zeta(2-n)\equiv-1$ holds at $p$ exactly when $n/p\equiv1$. At a positive even twist $m$, Weibel's rank formula also gives $K_{2m-1}(\Q)\otimes\Q=0$. For odd $\ell$, comparison gives $H^1(\Z[1/\ell],\Q_\ell(m))=0$. Allowing ramification at a further prime $q\ne\ell$ adds at most the invariants of $\Q_\ell(m-1)$ at $q$, which vanish since $q^{m-1}\ne1$. Thus a rational global extension in this weight offers no additional cofactor constraint.
+
+\begin{theorem}[Burns--Flach and Flach]\label{thm-giuga-etnc}
+The integral extension over an absolutely abelian field is a theorem of Burns and Flach \cite[Corollary 1.2 and Section 3.1]{bf}, with the proof at $2$ completed by Flach \cite[Theorem 1.2 and the consequence in the introduction]{flach}. For $H/\Q$ finite abelian, $K$ intermediate, $G=\mathrm{Gal}(H/K)$, and integer $r$, it gives $T\Omega(h^0(\mathrm{Spec}\,H)(r),\Z[G])=0$ in $K_0(\Z[G],\mathbb R)$. \end{theorem}
+The normalization includes leading coefficients, regulators and archimedean periods. At a character with valuation ring $\mathcal O$ above $\ell$, base change of a bounded projective representative by $\mathcal O\otimes^{\mathbf L}_{\Z_\ell[G]}(-)$ preserves perfection and takes an integral determinant basis to an integral basis. Consequently this known result at all primes concerns a normalized determinant. A characterwise equality of ordinary Fitting ideals would additionally require controlling the higher Tor groups in a nonflat specialization and the trivializations at zeros of individual $L$-functions. We use derived specialization only. The equality of orders in Proposition~\ref{prop-giuga-strict} over $\Q$ does not require an ordinary character specialization.
+\section{What remains open}
+For the signed count, Corollary~\ref{cor-giuga-weak-largeprime} gives a saving over $\sqrt x$ unless the largest prime is below $\sqrt{x}/K$, for any fixed $K$ or even $K=o(\log x)$. Example~\ref{ex-giuga-weak-central} shows that even the central prime-factor count, small largest prime and bounded divisor gaps together need not force many central divisors. The example tests these structural hypotheses alone. Corollary~\ref{cor-giuga-weak-omega} also saves a factor $B^{3/2}$ away from the $B\sqrt{\log\log x}$ window about $2\log\log x$ prime factors. An improvement to $o(\sqrt{x})$ for the entire family still requires control of the small-largest-prime, central-window case.
+
+The congruences used to reconstruct a cofactor leave infinitely many possibilities once the numerator or denominator outgrows the certified rectangle. The estimate for $C(x)$ permits infinite support. A finite set of prescribed primes can satisfy arbitrary old cofactor targets even when every Korselt condition is imposed. What remains is to decide whether any composite satisfies the cofactor condition at \emph{all} its prime divisors, including those added by a completion.
+
+\section*{Method and records}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced the mathematics and text on 2 December 2026. A separate GPT-6 Astra (OpenAI), ChatGPT Pro mode reconstructed the missing-prime congruence from the statement, regenerated the graph by factoring $q-1$, and verified both rectangles using continued fractions. Small cases test the congruence, its failure on dropping the missing-prime multiplier, the local powers and the progression moduli. The unconditional distribution theorem and the all-prime determinant theorem are external results. A further GPT-6 Astra check from the statements yielded the dense-divisor proof and an independent construction of the prescribed Carmichael progression. The checks are recorded at \url{\recordurl}. Before posting, on 2 December 2026, Claude Opus~5.5 (Anthropic) at effort max proved by hand the cofactor lemma, the flow lemma, the score inequalities and the five-case split, and reproduced the finite certificate with its own program in exact integers (all ten values of the flow table, the caps $3439$ and $1600$, and the lattice reduction). No human has checked this paper. The original text is dedicated to the public domain under CC0 1.0. Programs and computational records are at \url{\workbenchurl}.
+\begin{thebibliography}{99}
+\bibitem{alpoge} L. Alp\"oge, \emph{A remark on the Riemann hypothesis}, 20 November 2026, p.~1. \url{https://alpo.ge/remark.pdf}. For all Dirichlet characters see \emph{Riemann hypothesis}, \texttt{LFunction\_eq\_zero\_re} and \texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}, \url{https://github.com/leanprover-community/riemann-hypothesis}.
+\bibitem{lls} Y. Lamzouri, X. Li and K. Soundararajan, \emph{Conditional bounds for the least quadratic non-residue and related problems}, Math. Comp. 84 (2015), 2391--2412, with corrected arXiv:1309.3595.
+\bibitem{agoh} T. Agoh, \emph{On Giuga's conjecture}, Manuscripta Math. 87 (1995), 501--510.
+\bibitem{giuga} G. Giuga, \emph{Su una presumibile proprietà caratteristica dei numeri primi}, Ist. Lombardo Rend. Sci. 83 (1950), 511--528.
+\bibitem{bbbg} D. Borwein, J. M. Borwein, P. B. Borwein and R. Girgensohn, \emph{Giuga's conjecture on primality}, Amer. Math. Monthly 103 (1996), 40--50. DOI 10.1080/00029890.1996.12004697.
+\bibitem{rs} J. B. Rosser and L. Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. 6 (1962), 64--94, Corollary 1, (3.5)--(3.6).
+\bibitem{sodin} S. Sodin, \emph{The classical moment problem}, Queen Mary University of London lecture notes, 5 March 2019, Theorem 2.8, Remark 2.10 and Corollary 2.12.
+\bibitem{bjm} W. Butske, L. M. Jaje and D. R. Mayernik, \emph{On the equation $\sum_{p\mid N}1/p+1/N=1$, pseudoperfect numbers, and perfectly weighted graphs}, Math. Comp. 69 (2000), 407--420.
+\bibitem{bn} S. Barmase and Gemini 4 Neon, \emph{Dual-LP certified lower bounds and spectral matrix invariants for Giuga's primality conjecture}, 25 Nov. 2026, Thm. 1.1, Section 3. DOI 10.5281/zenodo.24539270.
+\bibitem{bdfp} J. B\"ohm, W. Decker, C. Fieker and G. Pfister, \emph{The use of bad primes in rational reconstruction}, Math. Comp. 84 (2015), 3013--3027. DOI 10.1090/mcom/2951.
+\bibitem{bms} J. Borwein, C. Maitland and M. Skerritt, \emph{Computation of an improved lower bound to Giuga's primality conjecture}, Integers 13 (2013), A67.
+\bibitem{bf} D. Burns and M. Flach, \emph{On the equivariant Tamagawa number conjecture for Tate motives, Part II}, Doc. Math., Extra Volume (2006), 133--163.
+\bibitem{flach} M. Flach, \emph{On the cyclotomic main conjecture for the prime 2}, J. reine angew. Math. 661 (2011), 1--36.
+\bibitem{hughes} T. B. Hughes, \emph{How many prime factors could a counterexample to Giuga's conjecture have?}, edition 6, 29 Nov. 2026, Thms. 2--6. \url{https://mathdiscoveries.org/results/giuga}.
+\bibitem{kellner} B. C. Kellner, \emph{The equivalence of Giuga's and Agoh's conjectures}, arXiv:math/0409259, 2004.
+\bibitem{larsen} D. Larsen, \emph{Carmichael numbers in all possible arithmetic progressions}, arXiv:2504.09056v2, 2025.
+\bibitem{lopez} M. \'A. L\'opez, \emph{Idempotence in Carmichael and Giuga numbers and its application to the Agoh--Giuga conjecture}, arXiv:2610.09129, 2026.
+\bibitem{lps} F. Luca, C. Pomerance and I. Shparlinski, \emph{On Giuga numbers}, Int. J. Mod. Math. 4 (2009), 13--18.
+\bibitem{milne} J. S. Milne, \emph{Arithmetic Duality Theorems}, 2nd ed., BookSurge, 2006.
+\bibitem{phillips} D. Phillips, \emph{An odd Giuga sequence, the Brenton--Hill equation with $n_0=2$, and Borwein et al.'s Giuga problems}, 2026, formalization and explicit sequence. \url{https://github.com/duggiephresh/palomar-giuga-sequences}.
+\bibitem{pollack} P. Pollack, \emph{Small values of Carmichael's $\lambda$-function}, Int. Math. Res. Not. 2026, no. 19, rnag224.
+\bibitem{weibel} C. A. Weibel, \emph{The $K$-book: an introduction to algebraic $K$-theory}, Graduate Studies in Mathematics 145, AMS, 2013, Chapter VI.
+\end{thebibliography}
+\end{document}

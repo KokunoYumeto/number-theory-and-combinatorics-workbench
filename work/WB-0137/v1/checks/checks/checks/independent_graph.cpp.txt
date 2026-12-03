@@ -1,0 +1,108 @@
+// Reconstruct the compatibility graph by factoring p-1, and compute the
+// fractional cover bound by a maximum flow. GMP is used for exact log floors.
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <queue>
+#include <vector>
+#include <gmpxx.h>
+using i64=std::int64_t;
+using std::vector;
+struct Edge {int to, reverse; i64 room;};
+class Flow {
+    vector<vector<Edge>> adj;
+    vector<int> height, next;
+    i64 send(int here,int sink,i64 limit) {
+        if(here==sink) return limit;
+        for(int &k=next[here]; k<(int)adj[here].size(); ++k) {
+            Edge &e=adj[here][k];
+            if(!e.room || height[e.to]!=height[here]+1) continue;
+            i64 used=send(e.to,sink,std::min(limit,e.room));
+            if(used){e.room-=used;adj[e.to][e.reverse].room+=used;return used;}
+        }
+        return 0;
+    }
+public:
+    explicit Flow(int n):adj(n),height(n),next(n) {}
+    void edge(int from,int to,i64 cap) {
+        int f=(int)adj[from].size(),t=(int)adj[to].size();
+        adj[from].push_back({to,t,cap});
+        adj[to].push_back({from,f,0});
+    }
+    i64 solve(int start,int end){
+        i64 total=0;
+        for(;;){
+            std::fill(height.begin(),height.end(),-1);
+            std::queue<int> q;q.push(start);height[start]=0;
+            while(!q.empty()){
+                int i=q.front();q.pop();
+                for(const auto &e:adj[i]) if(e.room && height[e.to]<0){
+                    height[e.to]=height[i]+1;q.push(e.to);
+                }
+            }
+            if(height[end]<0) return total;
+            std::fill(next.begin(),next.end(),0);
+            while(i64 n=send(start,end,INT64_MAX)) total+=n;
+        }
+    }
+};
+int main(){
+    constexpr i64 Q=1000000000000000;
+    auto scaled_log=[](int p){mpz_class a;mpz_ui_pow_ui(a.get_mpz_t(),p,256);return i64(mpz_sizeinbase(a.get_mpz_t(),2)-1);};
+    vector<vector<int>> prefixes={{3},{},{5},{5,7},{5,7,13}};
+    vector<int> starts={5,7,13,17,17};
+    for(int mode=0;mode<2;mode++){
+        int cap=mode?420000:475000, reference=mode?315000:475000;
+        vector<int> spf(cap);
+        for(int p=2;p<cap;p++) if(!spf[p]) {
+            for(int n=p;n<cap;n+=p) if(!spf[n]) spf[n]=p;
+        }
+        auto recip=[&](int p){return (Q+p-1)/p;};
+        i64 price=mode?1+recip(cap)/scaled_log(cap):0;
+        mpz_class size=1;
+        if(mode) mpz_ui_pow_ui(size.get_mpz_t(),10,43750);
+        i64 budget=mode?mpz_sizeinbase(size.get_mpz_t(),2):0;
+        auto weight=[&](int p){return recip(p)-(price?price*scaled_log(p):0);};
+        std::cout<<(mode?"size":"prime")<<" cap "<<cap<<" baseline "<<reference<<" multiplier "<<price<<" budget "<<budget<<"\n";
+        for(int row=0;row<5;row++){
+            auto P=prefixes[row];vector<int> idx(cap,-1),greedy;vector<i64> weights;
+            vector<std::pair<int,int>> links;
+            for(int p=starts[row];p<cap;p++) if(spf[p]==p){
+                if(std::any_of(P.begin(),P.end(),[&](int q){return (p-1)%q==0;}))continue;
+                idx[p]=weights.size();weights.push_back(weight(p));
+                bool take=p<reference;
+                for(int rest=p-1;rest>1;){
+                    int d=spf[rest];
+                    if(idx[d]>=0){links.emplace_back(idx[d],idx[p]);if(greedy[idx[d]])take=false;}
+                    while(rest%d==0)rest/=d;
+                }
+                greedy.push_back(take);
+            }
+            i64 constant=price*256*budget-Q;
+            for(int p:P)constant+=weight(p);
+            i64 gsize=std::count(greedy.begin(),greedy.end(),1);
+            auto bound=[&](i64 z,bool additions){
+                int n=weights.size(),source=2*n,sink=source+1;Flow flow(sink+1);
+                i64 mass=0;
+                for(int i=0;i<n;i++){
+                    i64 v=std::max<i64>(0,weights[i]+(greedy[i]?-z:(additions?z:0)));
+                    flow.edge(source,i,v);flow.edge(i+n,sink,v);mass+=v;
+                }
+                for(auto [a,b]:links){flow.edge(a,b+n,mass+1);flow.edge(b,a+n,mass+1);}
+                return 2*(constant+z*gsize+mass)-flow.solve(source,sink);
+            };
+            i64 slack=bound(0,false);std::cout<<" row "<<row+1<<" twice-slack "<<slack;
+            if(row<4){assert(slack<=0);}
+            else{
+                i64 z=mode?4*Q/(5*cap):28*Q/(20*cap);
+                i64 allowance=(bound(z,!mode)-1)/(2*z);
+                i64 zr=mode?z:30*Q/(20*cap);
+                i64 drops=(bound(zr,false)-1)/(2*zr);
+                assert(allowance==(mode?1600:3719));assert(drops==(mode?1600:3439));
+                std::cout<<" baseline_count "<<gsize+P.size()<<" distance_or_omissions "<<allowance<<" omissions "<<drops;
+            }
+            std::cout<<"\n";
+        }
+    }
+}

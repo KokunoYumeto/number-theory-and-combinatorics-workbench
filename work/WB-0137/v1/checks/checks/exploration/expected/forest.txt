@@ -1,0 +1,30 @@
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+321289 [5, 7, 13] D 912 i 21 base 8138
+Mbits 135421 abits 16685 bbits 16683 hbits 118734 kbits 118737 bounds 16684 33368 solved True
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+350000 [5, 7, 13] D 1636 i 22 base 8788
+Mbits 147353 abits 30136 bbits 30129 hbits 117214 kbits 117218 bounds 30131 60261 solved True
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+370000 [5, 7, 13] D 2105 i 24 base 9208
+Mbits 155105 abits 38939 bbits 38936 hbits 116166 kbits 116167 bounds 38937 77874 solved True
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+385000 [5, 7, 13] D 2483 i 24 base 9552
+Mbits 161478 abits 46072 bbits 46070 hbits 115405 kbits 115406 bounds 46071 92142 solved True
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+400000 [5, 7, 13] D 2878 i 24 base 9896
+Mbits 167870 abits 53561 bbits 53558 hbits 114309 kbits 114309 bounds 53559 107118 solved True

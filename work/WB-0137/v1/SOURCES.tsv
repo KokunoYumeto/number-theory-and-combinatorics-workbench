@@ -1,0 +1,23 @@
+key	citation	address	used	how_read
+alpoge	L. Alp\"oge, A remark on the Riemann hypothesis, 20 November 2026, p. 1. https://alpo.ge/remark.pdf. For all Dirichlet characters see Riemann hypothesis, LFunction\_eq\_zero\_re and LFunction\_ne\_zero\_of\_half\_lt\_re, https://github.com/leanprover-community/riemann-hypothesis.	https://alpo.ge/remark.pdf	cited in the paper	see PROVENANCE.md, Citations
+lls	Y. Lamzouri, X. Li and K. Soundararajan, Conditional bounds for the least quadratic non-residue and related problems, Math. Comp. 84 (2015), 2391--2412, with corrected arXiv:1309.3595.	https://arxiv.org/abs/1309.3595	cited in the paper	see PROVENANCE.md, Citations
+agoh	T. Agoh, On Giuga's conjecture, Manuscripta Math. 87 (1995), 501--510.		cited in the paper	see PROVENANCE.md, Citations
+giuga	G. Giuga, Su una presumibile proprietà caratteristica dei numeri primi, Ist. Lombardo Rend. Sci. 83 (1950), 511--528.		cited in the paper	see PROVENANCE.md, Citations
+bbbg	D. Borwein, J. M. Borwein, P. B. Borwein and R. Girgensohn, Giuga's conjecture on primality, Amer. Math. Monthly 103 (1996), 40--50. DOI 10.1080/00029890.1996.12004697.		cited in the paper	see PROVENANCE.md, Citations
+rs	J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64--94, Corollary 1, (3.5)--(3.6).		cited in the paper	see PROVENANCE.md, Citations
+sodin	S. Sodin, The classical moment problem, Queen Mary University of London lecture notes, 5 March 2019, Theorem 2.8, Remark 2.10 and Corollary 2.12.		cited in the paper	see PROVENANCE.md, Citations
+bjm	W. Butske, L. M. Jaje and D. R. Mayernik, On the equation $\sum_{p\mid N1/p+1/N=1$, pseudoperfect numbers, and perfectly weighted graphs}, Math. Comp. 69 (2000), 407--420.		cited in the paper	see PROVENANCE.md, Citations
+bn	S. Barmase and Gemini 4 Neon, Dual-LP certified lower bounds and spectral matrix invariants for Giuga's primality conjecture, 25 Nov. 2026, Thm. 1.1, Section 3. DOI 10.5281/zenodo.24539270.		cited in the paper	see PROVENANCE.md, Citations
+bdfp	J. B\"ohm, W. Decker, C. Fieker and G. Pfister, The use of bad primes in rational reconstruction, Math. Comp. 84 (2015), 3013--3027. DOI 10.1090/mcom/2951.		cited in the paper	see PROVENANCE.md, Citations
+bms	J. Borwein, C. Maitland and M. Skerritt, Computation of an improved lower bound to Giuga's primality conjecture, Integers 13 (2013), A67.		cited in the paper	see PROVENANCE.md, Citations
+bf	D. Burns and M. Flach, On the equivariant Tamagawa number conjecture for Tate motives, Part II, Doc. Math., Extra Volume (2006), 133--163.		cited in the paper	see PROVENANCE.md, Citations
+flach	M. Flach, On the cyclotomic main conjecture for the prime 2, J. reine angew. Math. 661 (2011), 1--36.		cited in the paper	see PROVENANCE.md, Citations
+hughes	T. B. Hughes, How many prime factors could a counterexample to Giuga's conjecture have?, edition 6, 29 Nov. 2026, Thms. 2--6. https://mathdiscoveries.org/results/giuga.	https://mathdiscoveries.org/results/giuga	cited in the paper	see PROVENANCE.md, Citations
+kellner	B. C. Kellner, The equivalence of Giuga's and Agoh's conjectures, arXiv:math/0409259, 2004.	https://arxiv.org/abs/math/0409259	cited in the paper	see PROVENANCE.md, Citations
+larsen	D. Larsen, Carmichael numbers in all possible arithmetic progressions, arXiv:2504.09056v2, 2025.	https://arxiv.org/abs/2504.09056v2	cited in the paper	see PROVENANCE.md, Citations
+lopez	M. \'A. L\'opez, Idempotence in Carmichael and Giuga numbers and its application to the Agoh--Giuga conjecture, arXiv:2610.09129, 2026.	https://arxiv.org/abs/2610.09129	cited in the paper	see PROVENANCE.md, Citations
+lps	F. Luca, C. Pomerance and I. Shparlinski, On Giuga numbers, Int. J. Mod. Math. 4 (2009), 13--18.		cited in the paper	see PROVENANCE.md, Citations
+milne	J. S. Milne, Arithmetic Duality Theorems, 2nd ed., BookSurge, 2006.		cited in the paper	see PROVENANCE.md, Citations
+phillips	D. Phillips, An odd Giuga sequence, the Brenton--Hill equation with $n_0=2$, and Borwein et al.'s Giuga problems, 2026, formalization and explicit sequence. https://github.com/duggiephresh/palomar-giuga-sequences.	https://github.com/duggiephresh/palomar-giuga-sequences	cited in the paper	see PROVENANCE.md, Citations
+pollack	P. Pollack, Small values of Carmichael's $\lambda$-function, Int. Math. Res. Not. 2026, no. 19, rnag224.		cited in the paper	see PROVENANCE.md, Citations
+weibel	C. A. Weibel, The $K$-book: an introduction to algebraic $K$-theory, Graduate Studies in Mathematics 145, AMS, 2013, Chapter VI.		cited in the paper	see PROVENANCE.md, Citations

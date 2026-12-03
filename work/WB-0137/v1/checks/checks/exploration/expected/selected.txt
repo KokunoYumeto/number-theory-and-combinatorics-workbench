@@ -1,0 +1,8 @@
+kind	cap	reference	exponent	outcome	changes	omissions
+prime	475000	475000	0	excluded	3719	3439
+size	420000	315000	43750	excluded	1600	1600
+size	425000	325000	44000	rectangle inconclusive	-	-
+size	440000	330000	44000	rectangle inconclusive	-	-
+size	420000	300000	44000	rectangle inconclusive	-	-
+size	410000	300000	44000	rectangle inconclusive	-	-
+size	400000	300000	44000	rectangle inconclusive	-	-

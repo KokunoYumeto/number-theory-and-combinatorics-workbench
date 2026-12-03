@@ -1,0 +1,20 @@
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+420000 [5, 7, 13] D 3351 i 27 base 10333
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+425000 [5, 7, 13] D 3487 i 27 base 10451
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+430000 [5, 7, 13] D 3602 i 27 base 10552
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+450000 [5, 7, 13] D 4111 i 29 base 10999

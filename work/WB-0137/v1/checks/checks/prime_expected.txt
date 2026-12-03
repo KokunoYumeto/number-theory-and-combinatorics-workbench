@@ -1,0 +1,2 @@
+G-primes 11546 G/X/Y bits 198730 70132 127862
+convergents tested 41049 smallest absolute residual bits 128598 excluded True

@@ -1,0 +1,16 @@
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+405000 [5, 7, 13] D 2971 i 26 base 9993
+Mbits 169676 abits 55343 bbits 55342 hbits 114331 kbits 114333 bounds 55343 110685 solved True
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+410000 [5, 7, 13] D 3105 i 26 base 10112
+[3] empty
+[] empty
+[5] empty
+[5, 7] empty
+415000 [5, 7, 13] D 3235 i 27 base 10225
