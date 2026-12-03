@@ -1,0 +1,7 @@
+# Natural boundaries for Euler products in residue classes, after Hashimoto, Banks and Alpöge
+
+WB-0135, version 1: [hexagon:2612.00259](https://hexagonmath.org/2612.00259), deposited 2 December 2026.
+
+Hashimoto treated partial inverse Euler products in cyclic extensions of prime degree. For arbitrary complex weights on reduced residue classes we give a criterion for the imaginary axis to be a natural boundary. It applies both to inverse local factors and to the generating polynomials for prime exponents below any fixed bound. The axis is a natural boundary for every branch exactly when the weight function is nonconstant. Banks's explicit formula detects a nonzero weighted multiplicity in an interval of logarithmic length, and Dirichlet GRH separates zeros arising from different dilations. The resulting singularities approach every prescribed ordinate with quantitative bounds. The paper also gives the divisor of the full square-free series, the meaning of finite prime frequencies at zero and two explicit counterexamples to zero localization under lcm-closed restrictions. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced and checked the mathematics and text. No human has reviewed them.
+
+Files: the paper (`natural_boundaries_euler_products_residue_classes.tex` and its PDF); `STATEMENTS.tsv`, `CHECK_EVENTS.tsv` (every check, with model, effort and date), `SOURCES.tsv`; `PROVENANCE.md` (every contributor and the state of every citation); records of the writing run for the paper in `checks/`.

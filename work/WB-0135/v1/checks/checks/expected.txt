@@ -1,0 +1,4 @@
+disc PASS -206245877571 1037248327521 denominator 10^12; radius 10^-9; slope > 5
+disc PASS 940592183315 8230709548417 denominator 10^12; radius 10^-9; slope > 1
+direct prime-power coefficients: 38016 passed
+constant-weight controls: only n=1 and finite b survive
