@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{An independent finite certificate for a product-weighted union-closed theorem}
+\author{Statement-only reconstruction}
+\date{}
+\begin{document}\maketitle
+\begin{theorem}
+Let $\mathcal F$ be a finite union-closed family with nonempty active universe, and give $A\in\mathcal F$ probability proportional to $\prod_{i\in A}\lambda_i$. If $\log\lambda_i\ge 0.46368$ for all $i$, some coordinate has inclusion probability greater than $0.50002$. In particular activities at least $(159/100)\exp(-1/50000)$ force some marginal greater than $1/2+1/400000$.
+\end{theorem}
+All logarithms are natural. Set $a=197/500$, $\theta=4637/10000$, $h(x)=-x\log x-(1-x)\log(1-x)$, and $F(x)=h(x)-\theta x$, with continuous endpoint values. Given conditional absence probabilities $u,v$, the feasible joint absence probabilities form $J(u,v)=[\max(0,u+v-1),\min(u,v)]$. Set $G(u,v)=\max_{z\in J(u,v)}F(z)$.
+
+\paragraph{Entropy reduction.} Fix an ordering of the coordinates. Take two copies of the random set, first independently and then by the following sequential coupling. At a pair of realized histories, give each next bit its true conditional marginal given its own history, and give the two bits joint absence probability attaining $G(u,v)$. Each copy has the required marginal law. The construction is symmetric; alternatively the resulting joint law may be symmetrized by interchange. For a fixed coordinate let $\mu$ be the law of the conditional absence probability, let $m$ be its mean, and let $\pi$ be its symmetric pair law under the sequential coupling. Write $U,V$ for independent $\mu$ variables in the first expectation below. Define
+\[
+D=(1-a)\E F(UV)+a\E_{\pi}G(u,v)-\E_{\mu}F(u).
+\]
+For either union, its entropy is at least the sum of the entropies of its coordinates conditioned on both individual histories, because those histories determine the earlier union bits. The original entropy is exactly the sum of the corresponding single-history entropies. It follows that the mixture, with weights $1-a,a$, of the two gains in entropy plus $\theta$ times expected cardinality is bounded below by the sum of the coordinate values $D$. Here only the gains are averaged; no lower bound on the entropy of a mixed law is needed. A larger coordinate field improves this comparison since each union contains its first set. If the actual fields are at least $\theta-\delta$, using $\theta$ in these local estimates loses at most $\delta/2$ per coordinate: the marginal increase of any union is at most $\min(m,1-m)$. For $m$ close to one the sharper bound $\delta(1-m)$ holds.
+
+Both unions belong to $\mathcal F$. The Gibbs law maximizes entropy plus the actual expected field sum among probability laws on $\mathcal F$, by nonnegativity of relative entropy from that law. Consequently it suffices to prove that if all absence means meet the stated lower cap, every active coordinate has a strictly positive lower bound on the mixed gain. Inactive coordinates, for which $m=1$, have zero gain.
+
+\paragraph{Means near one.} The entropy inequality of Boppana gives $h(u^2)\ge \phi u h(u)$ for $\phi=(1+\sqrt5)/2$ \cite{boppana}. For independent $U,V$, $\E h(UV)\ge m\E[h(U^2)/U]$, where the quotient at zero is defined by continuity. Indeed in the absolutely summable expansion
+\[
+h(s)=-s\log s+s-\sum_{j\ge2}\frac{s^j}{j(j-1)}
+\]
+all terms before the sum agree on the two sides after expectation, and $(\E U^j)^2\le m\E U^{2j-1}$ by Cauchy--Schwarz. Thus the independent entropy gain is nonnegative if $m\ge49/50$, and its field gain is exactly $\theta m(1-m)$. For the coupled term, the feasible choice $z=uv$ and $uv\le(u+v)/2$ show that its free-energy gain is at least $\E_\pi h(uv)-\E h(v)\ge-(1-m)\log2$, since $h(uv)\ge u h(v)$ by concavity. Thus even for actual fields at least $\theta-1/50000$, the mixed gain is at least
+\[
+(1-m)\{(1-a)\theta(49/50)-a\log2-1/50000\}>0
+\]
+when $49/50\le m<1$; here one may use $\log2<0.694$.
+
+\paragraph{Rounding.} Use $N=256$ intervals with nodes $x_i=2i^2/N^2$ for $0\le i\le N/2$ and $x_i=1-x_{N-i}$ thereafter. Randomly round a number between two consecutive nodes to one of them, with probabilities chosen to preserve its conditional mean. Round the two arguments independently conditional on their pre-rounded pair. Independence is preserved in the independent term. Conditioning on $u,v$, the product of the rounded values has mean $uv$, so concavity of $F$ shows that rounding cannot increase the first term. Also $G$ is jointly concave: a convex combination of feasible joint probabilities remains feasible for the combined pair, and $F$ is concave. Thus rounding cannot increase the second term. The final, subtracted, term can cost at most the maximum gap between $h$ and a grid chord, since the linear field term is unchanged.
+
+That gap is at most $E=9/(2N^2)$. In an interior cell on the left half, of left endpoint $x_i$ with $i\ge1$ and length $\Delta=2(2i+1)/N^2$, the curvature magnitude is at most $2/x_i$. The interpolation-error bound $\lVert h''\rVert_\infty\Delta^2/8$ gives $(2i+1)^2/(2i^2N^2)\le E$. On the first cell $[0,b]$, $b=2/N^2$, the gap for $-u\log u$ is at most $b/e$. The remaining summand has curvature magnitude $1/(1-u)\le2$, hence gap at most $b^2/4$. Their sum is less than $E$. Symmetry covers every right-half interval. The rounded pair has exactly the original mean $m$, and $D_{\rm continuous}\ge D_{\rm grid}-E$.
+
+\paragraph{Finite reduction.} For fixed $m$, the independent term is a concave function of the marginal law: in the displayed entropy expansion, the first two terms are affine after taking expectations at fixed $m$, the remaining terms are negative multiples of squared linear moments, and the field term equals $-\theta m^2$. All other terms in $D$ are linear in the symmetric pair law. A symmetric law on the grid is a mixture of the $33153$ unordered pair orbits, each giving equal weight to its two orderings (one ordering on the diagonal). With total mass and mean fixed, its extreme points use at most two orbits, by elementary linear dependence. Concavity therefore reduces the minimum to two orbits. Varying their mixture weight continuously while requiring $m$ in the specified interval covers all possibilities, including the endpoints.
+
+\paragraph{Reproducible integer check.} For an unordered orbit $A=(i,j)$, let $\mu_A$ be its marginal, let $T_A=\int F\,d\mu_A$, and use the feasible lower bound $G_A=F(\operatorname{clamp}(100/259,J(x_i,x_j)))$. For another orbit $B$ set
+\[
+Q_{AB}=(1-a)\iint F(uv)\,d\mu_A(u)d\mu_B(v)+\tfrac a2(G_A+G_B)-\tfrac12(T_A+T_B).
+\]
+The quadratic $(1-w)^2 Q_{AA}+2w(1-w)Q_{AB}+w^2 Q_{BB}$ lower bounds the grid gain at the mixture $(1-w)A+wB$. The accompanying programs verify strictly the following respective lower bounds for all admissible mixtures:
+\[
+\begin{array}{ccc}
+\text{lower endpoint of }m &\text{upper endpoint of }m&D_{\rm grid}\\ \hline
+199999/400000 & 49/50 & >1/10000\\
+24999/50000 & 49/50 & >17/200000.
+\end{array}
+\]
+The first row leaves more than $3.13\cdot10^{-5}$ after rounding at the original cap. For the second row, $17/200000-E-(0.46370-0.46368)/2>0$. This proves the stronger theorem. To check the original activity hypothesis, $\log(159/100)-1/50000>0.46370$ follows already from the first four positive terms in $\log(159/100)=2\operatorname{atanh}(59/259)$.
+
+The Python program uses integer enclosures of logarithms with common unit $2^{-80}$. Range reduction leaves $2\operatorname{atanh}(z)$ with $0\le z\le1/3$. Truncation after powers through $z^{63}$ discards at most $2(1/3)^{65}/(1-1/9)<2^{-80}$. Every operation involving the powers and terms is rounded outwards. Free-energy ordinates are then rounded outwards to multiples of $10^{-8}$. Upper values are used in $T_A$, lower values in the other terms. The C++ program subtracts each target threshold from its three quadratic coefficients in Bernstein form. When all three resulting coefficients are positive, their Bernstein combination is positive. In other cases the admissible endpoints are rational and their signs are tested by integer cross multiplication. For a convex quadratic whose vertex is interior, its sign at the vertex is the sign of $ce-b^2$ when the quadratic is $c+2bw+ew^2$. The programs test this sign exactly. Coefficients and their differences are smaller than $10^{13}$ and scaled means are smaller than $10^9$, so the wide products are smaller than $10^{33}$ and fit signed 128-bit integers. No floating-point arithmetic is used.
+
+\begin{thebibliography}{1}
+\bibitem{boppana} R. B. Boppana, \emph{A useful inequality for the binary entropy function}, arXiv:2301.09664, \url{https://arxiv.org/abs/2301.09664}.
+\end{thebibliography}
+\end{document}

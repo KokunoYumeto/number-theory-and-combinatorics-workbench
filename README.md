@@ -9,6 +9,7 @@ A research workbench on questions about the integers (odd perfect numbers, Giuga
 | Number | Work | State | Records |
 |---|---|---|---|
 | [WB-0135](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0135.md) | [Natural boundaries for Euler products in residue classes, after Hashimoto, Banks and Alpöge](https://hexagonmath.org/2612.00259) | deposited, version 1 | [`work/WB-0135/v1`](work/WB-0135/v1/README.md) |
+| [WB-0136](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0136.md) | [Frankl's frequency inequality at positive tilt, after Gilmer and Sawin](https://hexagonmath.org/2612.00261) | deposited, version 1 | [`work/WB-0136/v1`](work/WB-0136/v1/README.md) |
 
 ## How this repository works
 

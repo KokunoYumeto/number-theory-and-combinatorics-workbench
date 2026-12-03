@@ -1,0 +1,196 @@
+{
+  "generator_D": {
+    "kind": "D",
+    "bits": 80,
+    "log_terms": 32,
+    "seen": 15757,
+    "leaves": 11818,
+    "depth_counts": {
+      "9": 5663,
+      "8": 3188,
+      "7": 1347,
+      "6": 545,
+      "5": 363,
+      "4": 60,
+      "10": 644,
+      "3": 8
+    },
+    "lower_bound_units": 14053636829139091890,
+    "threshold_units": 12089258196146291748,
+    "denominator": 1208925819614629174706176,
+    "sha256": "85d9d2f95084156cf70921decb68012a9882de5c95e859b6901ec7b854223eb6",
+    "seconds": 4.692861557006836
+  },
+  "generator_O": {
+    "kind": "O",
+    "bits": 80,
+    "log_terms": 32,
+    "seen": 369021,
+    "leaves": 276766,
+    "depth_counts": {
+      "9": 8505,
+      "8": 3198,
+      "7": 1460,
+      "6": 889,
+      "10": 24827,
+      "5": 354,
+      "11": 42722,
+      "12": 79989,
+      "4": 58,
+      "13": 114764
+    },
+    "lower_bound_units": 12089544413292726225,
+    "threshold_units": 12089258196146291748,
+    "denominator": 1208925819614629174706176,
+    "sha256": "b10a434692b6db08ad39a2e91cafd233ae9059a2544723db24e48ccb760b0cb0",
+    "seconds": 78.78889226913452
+  },
+  "independent_D": {
+    "status": "PASS",
+    "kind": "D",
+    "bits": 80,
+    "log_terms": 60,
+    "leaves": 11818,
+    "positive_leaves": 11818,
+    "excluded_leaves": 0,
+    "maximum_depth": 10,
+    "minimum_lower_integer": 14053636829139091671,
+    "threshold_integer": 12089258196146291748,
+    "scale": 1208925819614629174706176,
+    "sha256": "6bc6fbb460d4611cdb4bf08c34797383464dfb416858cef83a74707a68ea8bc3"
+  },
+  "independent_O": {
+    "status": "PASS",
+    "kind": "O",
+    "bits": 80,
+    "log_terms": 60,
+    "leaves": 276766,
+    "positive_leaves": 276766,
+    "excluded_leaves": 0,
+    "maximum_depth": 13,
+    "minimum_lower_integer": 12089544413292726029,
+    "threshold_integer": 12089258196146291748,
+    "scale": 1208925819614629174706176,
+    "sha256": "2c709b1d78463633c9a40b05172bf1078233fc18c2970e1ea80d823b3f117d37"
+  },
+  "census": [
+    {
+      "n": 1,
+      "families": 1,
+      "profiles": 1,
+      "in_disc": 1,
+      "on_circle": 1,
+      "balance": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 2,
+      "families": 5,
+      "profiles": 5,
+      "in_disc": 4,
+      "on_circle": 3,
+      "balance": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "n": 3,
+      "families": 27,
+      "profiles": 23,
+      "in_disc": 11,
+      "on_circle": 5,
+      "balance": [
+        2,
+        5,
+        20
+      ]
+    },
+    {
+      "n": 4,
+      "families": 329,
+      "profiles": 141,
+      "in_disc": 47,
+      "on_circle": 21,
+      "balance": [
+        9,
+        28,
+        292
+      ]
+    },
+    {
+      "n": 5,
+      "families": 28959,
+      "profiles": 1361,
+      "in_disc": 437,
+      "on_circle": 93,
+      "balance": [
+        211,
+        142,
+        28606
+      ]
+    },
+    {
+      "n": 6,
+      "families": 216562363,
+      "profiles": 23961,
+      "in_disc": 36897,
+      "on_circle": 2020,
+      "balance": [
+        14589,
+        14160,
+        216533614
+      ]
+    }
+  ],
+  "distinct_factors": 21234,
+  "decisive_log": [
+    "full-support labelled families tested: 4642",
+    "negative control: size polynomial of a chain passes reciprocity but relative complement fails",
+    "independent endpoint, two coupled witnesses and subthreshold false control passed",
+    "all chord bounds, both positive margins, small-presence estimate and original activity comparison passed"
+  ],
+  "programs_sha256": {
+    "SER_PROBLEMS_census.c": "d2e31a1dfe4c8a9c9aa6488b802d98bc7f80ff80e8bd5d34a9cde6ffde4a1b0e",
+    "SER_PROBLEMS_grid_second.cpp": "85344607de56371df1ca91609e30ee48a95a895c2c11186eeaac2fff6c779019",
+    "SER_PROBLEMS_grid_values.py": "be63b027a8c165e1f0bebde2578d6c6a2b29151c12f78094bd205834fd5bc56f",
+    "SER_PROBLEMS_cover_O.bin": "2c709b1d78463633c9a40b05172bf1078233fc18c2970e1ea80d823b3f117d37",
+    "SER_PROBLEMS_census.py": "db81c85b0b926ca2f69300bd50fc39cf5ab4d55d14d6da64e7ceb4ab7696edfa",
+    "SER_PROBLEMS_replay_pairs.py": "5acb375207182a7a2e7968e6ed6f3dd763dc30b8f86cd9acbf1ffee001f805f0",
+    "SER_PROBLEMS_certify_pairs.py": "5d4e4f30fd1d142882218aee1744d9a06461657efa00c7bee0549558bc107f6e",
+    "SER_PROBLEMS_cover_D.bin": "6bc6fbb460d4611cdb4bf08c34797383464dfb416858cef83a74707a68ea8bc3",
+    "SER_PROBLEMS_decisive.py": "b5e1f5a71902dad6efbb74b323959c31fc084a927cbf0f91451e2cb1eac58527",
+    "SER_PROBLEMS_grid_verify.cpp": "be8d974a73f343383356fe1efd2d0c0c75c33289d011b7347ca868027e945a53",
+    "SER_PROBLEMS_cover.py": "12f21bf0330296e4995bd5ca0627025148b69f323b0751271e928cec76dcc6ba",
+    "SER_PROBLEMS_grid_second_values.py": "be249e52099c176ad3bd84ea836a0a004ef96f18cd296387ba2003812f937ec5"
+  },
+  "census_generator_sha256": "3dc7d20a123a55a817ecf20c9a89371ae4a0bfb709d073a0ea1e606de568a4e3",
+  "grid": {
+    "low-field": {
+      "32-term, critical-point": {
+        "result": "case=low-field N=512 atoms=131841 tested=6524776814 failed=0",
+        "ordinate_sha256": "9ff8a9baaa164a33a3e4e4f0f71f27a8280a104c3acb11d68ac3042fb95d704d"
+      },
+      "60-term, clipped Bernstein determinant": {
+        "result": "independent low-field tested=6524776814 failed=0",
+        "ordinate_sha256": "2625b7f168810965bbdf4fb7cd680b19c17169b69d904b575e65a7834b62cdb0"
+      }
+    },
+    "high-frequency": {
+      "32-term, critical-point": {
+        "result": "case=high-frequency N=512 atoms=131841 tested=6527013045 failed=0",
+        "ordinate_sha256": "c074a3eeaa4bbbd9efe2bcf5fdf0dce95126affafb119a3c2e95db3bee840da2"
+      },
+      "60-term, clipped Bernstein determinant": {
+        "result": "independent high-frequency tested=6527013045 failed=0",
+        "ordinate_sha256": "114689359062d12438835ab13ee4c6ebd79eca39ca40a58ac42f80e260c63480"
+      }
+    },
+    "historical_original_256": "case=original N=256 atoms=33153 tested=413096622 failed=0",
+    "historical_extended_256": "case=extended N=256 atoms=33153 tested=413113134 failed=0"
+  }
+}

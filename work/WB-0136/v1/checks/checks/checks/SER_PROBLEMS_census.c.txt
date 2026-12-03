@@ -1,0 +1,64 @@
+/* Check the canonical binary stream of Brinkmann and Deklerck (JIS 21, 18.1.7).
+   Input: nonempty members in the canonical order, one zero separator
+   per family. One byte is one subset mask. One invocation per ground set. */
+#include <assert.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <inttypes.h>
+
+int main(int argc, char **argv) {
+    assert(argc == 2);
+    const int n = atoi(argv[1]);
+    assert(n >= 1 && n <= 6);
+    int ranks[7] = {0};
+    uint64_t has[6] = {0}, rank_mask[7] = {0};
+    for (int a = 0; a < (1 << n); ++a) {
+        const int k = __builtin_popcount((unsigned)a);
+        ++ranks[k];
+        rank_mask[k] |= UINT64_C(1) << a;
+        for (int i = 0; i < n; ++i)
+            if ((a >> i) & 1) has[i] |= UINT64_C(1) << a;
+    }
+    size_t states = 1;
+    for (int k = 1; k < n; ++k) states *= ranks[k] + 1;
+    uint64_t *counts = calloc(states, sizeof(*counts));
+    assert(counts);
+    uint64_t family = 0, image[64] = {0};
+    int size = 0, item;
+    while ((item = getchar_unlocked()) != EOF) {
+        if (item) {
+            assert(item < (1 << n));
+            const uint64_t bit = UINT64_C(1) << item;
+            assert(!(family & bit));
+            family |= bit;
+            ++size;
+            continue;
+        }
+        assert(size && (family >> ((1 << n)-1)));
+        int maximum = 0;
+        for (int i = 0; i < n; ++i) {
+            int f = __builtin_popcountll(family & has[i]);
+            if (f > maximum) maximum = f;
+        }
+        assert(2*maximum >= size+1);
+        image[0] = family;
+        for (int a = 1; a < (1 << n); ++a) {
+            int i = __builtin_ctz((unsigned)a);
+            uint64_t prev = image[a & (a-1)];
+            image[a] = (prev & has[i]) | ((prev & ~has[i]) << (1 << i));
+            if ((family >> a) & 1) assert(!(image[a] & ~family));
+        }
+        size_t key = 0;
+        for (int k = n-1; k; --k)
+            key = key*(ranks[k]+1) + __builtin_popcountll(family & rank_mask[k]);
+        ++counts[key];
+        family = 0;
+        size = 0;
+    }
+    assert(!ferror(stdin) && size == 0);
+    for (size_t k = 0; k < states; ++k)
+        if (counts[k]) printf("%zu %" PRIu64 "\n", k, counts[k]);
+    free(counts);
+    return 0;
+}

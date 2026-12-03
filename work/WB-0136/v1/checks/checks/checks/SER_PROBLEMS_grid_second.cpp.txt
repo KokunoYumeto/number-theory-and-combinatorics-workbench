@@ -1,0 +1,63 @@
+/* Independent sign replay using quadratics in Bernstein form on the clipped interval. */
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <numeric>
+#include <string>
+#include <vector>
+using I = std::int64_t;
+using W = __int128_t;
+struct Pair {int i,j; I mu, linear, square;};
+
+int main(int argc,char **argv) {
+    const std::string which=argc>1?argv[1]:"low-field";
+    if (which!="low-field" && which!="high-frequency") return 2;
+    constexpr int n=512;
+    constexpr I unit=100000000,den=2500,weight=991, whole=4*den*unit;
+    constexpr I ms=std::lcm(I(2*n*n),I(400000));
+    const I lower=(which=="low-field"?199992:199944)*(ms/400000);
+    const I upper=49*(ms/50);
+    const I cutoff=which=="low-field"?whole/50000:whole/100000;
+    FILE *f=std::fopen("values.dat","r");
+    if(!f) return 2;
+    auto get=[&](){long long h; if(std::fscanf(f,"%lld",&h)!=1) std::abort(); return I(h);};
+    std::vector<I> node(n+1),neg(n+1),product((n+1)*(n+1));
+    for(int i=0;i<=n;++i) {
+        node[i]=i<=n/2?2*i*i:n*n-2*(n-i)*(n-i);
+        neg[i]=get();
+    }
+    for(auto &x:product)x=get();
+    auto F=[&](int i,int j){return product[i*(n+1)+j];};
+    std::vector<Pair> orbits;
+    for(int i=0;i<=n;++i)for(int j=i;j<=n;++j) {
+        I m=(node[i]+node[j])*(ms/(2*n*n));
+        I k=2*weight*get()-den*(neg[i]+neg[j]);
+        I x=(den-weight)*(F(i,i)+2*F(i,j)+F(j,j))+2*k-cutoff;
+        orbits.push_back({i,j,m,k,x});
+    }
+    long long tested=0,failed=0;
+    #pragma omp parallel for schedule(dynamic,8) reduction(+:tested,failed)
+    for(int i=0;i<int(orbits.size());++i){
+        for(int j=0;j<=i;++j){
+            const Pair *a=&orbits[i],*b=&orbits[j];
+            if(a->mu>b->mu)std::swap(a,b);
+            if(a->mu>upper || b->mu<lower)continue;
+            ++tested;
+            I x=a->square, z=b->square;
+            I y=(den-weight)*(F(a->i,b->i)+F(a->j,b->i)+F(a->i,b->j)+F(a->j,b->j))+a->linear+b->linear-cutoff;
+            if(std::min({x,y,z})>0)continue;
+            I d=b->mu-a->mu,l=0,r=d;
+            if(d==0){d=1;r=1;} else{l=std::max(I(0),lower-a->mu);r=std::min(d,upper-a->mu);}
+            auto mixed=[&](I t,I v){
+                return W(x)*(d-t)*(d-v)+W(y)*(W(t)*(d-v)+W(v)*(d-t))+W(z)*t*v;
+            };
+            // Bernstein coefficients of the restricted quadratic. Its determinant
+            // has the sign of x*z-y*y unless the clipping interval is a point.
+            bool endpoints=mixed(l,l)>0 && mixed(r,r)>0;
+            bool interior=mixed(l,r)>=0 || W(x)*z>W(y)*y;
+            if(!endpoints || !interior)++failed;
+        }
+    }
+    std::printf("independent %s tested=%lld failed=%lld\n",which.c_str(),tested,failed);
+    return failed==0?0:1;
+}

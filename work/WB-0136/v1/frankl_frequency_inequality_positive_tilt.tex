@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}\newcommand{\U}{U}\newcommand{\E}{\mathbb E}
+\newcommand{\Exp}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\one}{\mathbf 1}
+\newcommand{\Ph}{\varphi}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\title{Frankl's frequency inequality at positive tilt,\\ after Gilmer and Sawin\thanks{AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI), ChatGPT Pro
+mode and checked before posting by Claude Opus~5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0~1.0.}}
+\author{}\date{2 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Gilmer compared the entropy of two independent random members of a union-closed family with the entropy of their union. Sawin showed how a dependent second comparison can improve the resulting frequency bound. For the law giving a set the product of its coordinate activities, we prove that some element occurs with probability greater than $0.50002$ whenever every activity is at least $\exp(0.46322)$. At activities at least $\exp(0.46370)$ the guarantee improves to $0.50014$. Both conclusions belong to explicit tradeoffs between activity and frequency. For a different use of the same partition polynomial, one specialization detects precisely the families with no exterior zeros for any nonnegative integer weight. The mathematics and text were produced and checked by GPT-6 Astra (OpenAI), ChatGPT Pro mode (November--December 2026). No human has checked this paper.
+\end{abstract}
+
+\section{Frequencies under a product weight}
+Frankl asked whether every finite family of sets closed under unions and containing a nonempty set has an element in at least half its members. Let $U=\bigcup\F\ne\varnothing$, take $U$ finite, and write $a^A=\prod_{i\in A}a_i$ for $a_i>0$. The partition polynomial and the weighted frequencies are
+\[
+ Z(a)=\sum_{A\in\F}a^A,\qquad \mu_a(A)=a^A/Z(a),\qquad f_i(a)=\mu_a\{A:i\in A\}.
+\]
+Our question is how far the coordinates must be tilted upward to guarantee a frequent element. For $\F=\{\varnothing,\{1\}\}$ its frequency is $a_1/(1+a_1)$, so every homogeneous activity below one already fails.
+
+\begin{theorem}[Frequency at positive tilt]\label{thm-frankl-tilt}
+Take either of the following triples $(L,c,g)$, and put $\alpha=991/2500$, $N=512$, $E_N=9/[4(N^2-8)]$ and $B=\log(1+e^L)$.
+\[
+\begin{array}{lll}
+ L=1853/4000=0.46325, &c=25001/50000=0.50002, &g=1/50000,\\
+ L=4637/10000=0.46370, &c=25007/50000=0.50014, &g=1/100000.
+\end{array}
+\]
+For $\delta,\eta\ge0$ satisfying
+\[
+ \frac{1+\alpha}{4}\delta+\frac{(1-\alpha)B}{c}\eta\le g-E_N,
+\]
+every finite union-closed family with nonempty union and all $\log a_i\ge L-\delta$ has a coordinate of frequency greater than $c+\eta$. In particular, taking $\delta=3/100000$, $\eta=0$ in the first row, all $a_i\ge e^{0.46322}$ suffice for frequency $>0.50002$ and for a zero of some coordinate polynomial $Z(a_1,\ldots,a_i z,\ldots)$ of modulus $<24999/25001$. At $a_i\ge e^{0.46370}$ the corresponding bounds are frequency $>0.50014$ and root modulus $<24993/25007$.
+\end{theorem}
+The first concrete activity is approximately $1.589183$ and there is no assumption on ambient density or the size of the family. The same frequency follows in particular at the intermediate activities $8/5$, $81/50$ and $27/16$. Activity one is Frankl's original problem.
+
+Zargar's nonuniform theorem gives the half-frequency conclusion for activities $k_i/m_i$ with integers $k_i\ge5$ and $1\le m_i\le\sqrt{k_i}$ \cite[Theorems 1.2--1.3]{Zargar}. This discrete set starts at $5/2$. Gendler's theorem on the weighted cube uses density in the ambient product measure, a hypothesis under which the frequency of an element can be compared with its own unconditioned frequency \cite[Section 2]{Gendler}. We give the exact conversion below. The proof of Theorem~\ref{thm-frankl-tilt} uses mean-preserving rounding and an exact test for a quadratic on each interval of mixture weights.
+
+For the uniform law, Gilmer's Theorems 1--2 give an absolute positive frequency \cite{Gilmer}. The independent-union inequality reaches $(3-\sqrt5)/2$ \cite[Theorems 1--2 and Lemma 3]{Sawin}. For related estimates on approximately union-closed families see Chase and Lovett \cite[Theorem 1.3]{ChaseLovett}. Yu and Cambie analyzed Sawin's coupled comparison and Liu introduced conditionally independent couplings \cite{Yu,Cambie,Liu}. Jiang's frequency theorem gives $0.38288525$, and Costa and Sadhu's computer-assisted theorem gives $0.3828852549667978$ \cite{Jiang,Costa}. Bhattacharjee and Bhattacharya report attainment of the limiting constant $0.38288525996679779\ldots$ in their October 2026 deposit \cite{BB}. These results concern counting measure. In our weighted problem the log-activity enters as a linear reward for the increase of each coordinate under union.
+
+A zero of a coordinate polynomial already gives its frequency. Requiring zero localization for every weight asks a different structural question.
+\begin{theorem}[Classification by one integer weight]\label{thm-frankl-blocks}
+For a finite nonempty union-closed family on $U=\{1,\ldots,n\}$ the following are equivalent.
+\begin{enumerate}
+\item Every zero of $P_w(z)=\sum_{A\in\F}z^{\sum_{i\in A}w_i}$ satisfies $|z|\le1$ for each nonzero integer vector $w\ge0$.
+\item The same zero condition holds for $w_i=3^{i-1}$.
+\item There is a fixed set $C$ and a partition of $U\setminus C$ such that the members are precisely $C$ together with any selection of entire blocks.
+\item $Z(x)\ne0$ whenever $|x_i|>1$ for every $i$.
+\end{enumerate}
+If $\varnothing\in\F$, the binary weights $2^{i-1}$ suffice in the second condition.
+\end{theorem}
+
+\section*{Proof overview}
+Union closure gives an entropy upper bound for the union of two members under any coupling of the Gibbs law with itself. We compare two such unions. The first uses independent copies. The second chooses the joint probability of absence at each coordinate to maximize a one-bit free energy. The two comparisons must be kept distinct because dependence can decrease one of their entropy terms. Together they reduce the problem to a symmetric pair of conditional absence probabilities with a prescribed mean.
+
+A mean-preserving rounding makes this two-dimensional optimization finite. The union terms are concave under rounding, whereas the subtracted single-bit entropy has a controlled interpolation error. A quadratic grid near the endpoints compensates for the unbounded curvature of binary entropy. At any fixed mean, concavity in the pair law then reduces the calculation to two unordered grid pairs. Their remaining mixing weight ranges over a real interval, on which a quadratic has an exact integer sign test. For coordinates with very small presence probabilities an absolute interpolation error would swamp the gain, so Boppana's entropy inequality supplies a separate estimate proportional to the presence probability. The zero classification uses reciprocity and ternary digits, independently of entropy.
+
+\section{Two coupled unions}
+Fix an ordering of $U$. For a random member $X$ with law $\mu_a$, let $u$ be its conditional absence probability at the next coordinate given its own revealed prefix. Write $\nu$ for its law and $m=\E u$ for the corresponding absence marginal. We write $h(x)=-x\log x-(1-x)\log(1-x)$ with the continuous endpoint values. Keep fixed the field $L$ and mixture fraction $\alpha$ of Theorem~\ref{thm-frankl-tilt}. Define
+\[
+ F(x)=h(x)-Lx,\quad I(u,v)=[\max(0,u+v-1),\min(u,v)],\quad
+ G(u,v)=\max_{z\in I(u,v)} F(z).
+\]
+For two independent members the conditional absence probability of the union is $uv$, with $u,v$ independent of law $\nu$. A second coupling chooses $z$ attaining $G$ at the two current histories. The joint probabilities of both bits absent, only the first absent, only the second absent and neither absent are $z,u-z,v-z,1-u-v+z$. Induction gives both copies their required law. The construction is symmetric, so their pairs $(u,v)$ have a symmetric law $\pi$ with both marginals $\nu$. For such a law write
+\[
+ J(\pi)=(1-\alpha)\E_{\nu\otimes\nu}F(uv)
+       +\alpha\E_\pi G(u,v)-\E_\nu F(u).
+\]
+\begin{lemma}\label{lem-frankl-family}
+Let $\pi_i$ be the pair law for each coordinate and $m_i$ its mean. If $\log a_i\ge L-\delta$ with $\delta\ge0$, then
+\[
+ \sum_i\big[J(\pi_i)-\delta d_i\big]\le0,\qquad
+ 0\le d_i\le\min\{1-m_i,(1+\alpha)/4\}.
+\]
+Here $d_i$ is the average, with weights $1-\alpha,\alpha$, of the two increases in the coordinate's presence probability.
+\end{lemma}
+\begin{proof}
+Any law $Q$ on $\F$ satisfies $H(Q)+\sum_i(\log a_i)Q(i\in A)=\log Z(a)-D(Q\Vert\mu_a)$ by substitution, with relative entropy nonnegative. Both unions belong to $\F$. Conditioning their next bits on both constituent histories discloses the union history, so the sum of the conditional bit entropies gives a lower bound for union entropy by the chain rule. For the original member the sum on its own histories equals its entropy. Thus $\sum_i J(\pi_i)$ lower bounds the mixed gain of entropy plus $L$ times expected size. Increasing the field on a coordinate improves its comparison, and lowering it by $\delta$ costs $\delta d_i$. The independent increment is $m_i(1-m_i)$. Any union contains its first member and has absence probability at least $\max(0,2m_i-1)$, so its increment is at most $\min(m_i,1-m_i)$. These two bounds give the displayed inequalities. The variational identity for each union separately bounds the mixed gain from above by zero.
+\end{proof}
+
+\section{Rounding conditional probabilities}
+Set $N=512$ and use the nodes $x_i=2i^2/N^2$ for $0\le i\le N/2$, with $x_i=1-x_{N-i}$ thereafter. Put $E_N=9/[4(N^2-8)]$.
+\begin{lemma}\label{lem-frankl-gridround}
+For every symmetric pair law $\pi$ there is a grid-supported symmetric law $\pi'$ of the same mean with $J(\pi)\ge J(\pi')-E_N$.
+\end{lemma}
+\begin{proof}
+Round each number to its two bounding nodes, with probabilities preserving its mean. Within either pair round independently conditional on the original pair. In the independent term the two rounded numbers are still independent and their product has conditional mean $uv$. Concavity of $F$ bounds its expected rounded value from above by $F(uv)$. The graph of feasible triples $(u,v,z)$ is convex by the four linear inequalities defining $I$. Combining feasible maximizers and applying concavity of $F$ makes $G$ jointly concave. Its rounded mean likewise cannot increase. Thus only the gap between $h$ and its local chord contributes a loss in the asserted direction.
+
+For an interval of length $\Delta$ the gap is at most $\Delta^2\sup|h''|/8$: compare $h$ minus its chord to $\tfrac12\sup|h''|(x-x_i)(x_{i+1}-x)$. On the left half, $|h''(x)|=1/[x(1-x)]$. For $1\le i<N/2$ this gives the bound
+\[
+ \frac{(2i+1)^2}{4i^2N^2(1-x_{i+1})}.
+\]
+At $i=1$ this equals $E_N$. From $i=2$ to $N/4-1$ we have $x_{i+1}\le1/8$, giving at most $25/(14N^2)$. For $N/4\le i<N/2$ the bound is at most $(2+4/N)^2/(2N^2)<9/(4N^2)$. On the first cell $[0,b]$, $b=2/N^2$, the chord error for $-x\log x$ is $x\log(b/x)\le b/e$, and the other summand has curvature at most two and gap at most $b^2/4$. Their sum is smaller than $E_N$. Symmetry gives the right half.
+\end{proof}
+
+\begin{lemma}\label{lem-frankl-concavity}
+On symmetric pair laws with a fixed mean $m$, $J$ is concave.
+\end{lemma}
+\begin{proof}
+Let $M_j=\E u^j$. The uniformly convergent series $h(s)=-s\log s+s-\sum_{j\ge2}s^j/[j(j-1)]$ gives
+\[
+ \E_{\nu\otimes\nu}h(uv)=-2m\E(u\log u)+m^2
+                  -\sum_{j\ge2}\frac{M_j^2}{j(j-1)} .
+\]
+The negative squares of linear moments are concave. At fixed $m$ all other terms of $J$ are affine or constant.
+\end{proof}
+
+\begin{lemma}\label{lem-frankl-support}
+At a specified mean the minimum grid value is attained by a law supported on at most two unordered pairs, each sampled symmetrically.
+\end{lemma}
+\begin{proof}
+Represent a symmetric law by masses on the unordered pairs. Three or more positive masses admit a nonzero perturbation preserving their sum and their weighted mean. At either endpoint of its allowed interval at least one mass vanishes. Concavity puts at least one endpoint at or below the initial objective. Repeat until only two masses remain. Compactness of the finite simplex with the mean constraint gives existence.
+\end{proof}
+
+\section{An integer certificate on the grid}
+Here a mixing weight varies continuously even though the conditional probabilities range over finitely many nodes. Use the two choices of $L,c,g$ in Theorem~\ref{thm-frankl-tilt}.
+\begin{lemma}\label{lem-frankl-certificate}
+For every symmetric grid law of mean $1-c\le m\le49/50$ we have $J>g$.
+\end{lemma}
+\begin{proof}
+Use Lemmas~\ref{lem-frankl-concavity} and~\ref{lem-frankl-support}. An unordered pair $A=(i,j)$ has marginal law $\nu_A=(\delta_{x_i}+\delta_{x_j})/2$, mean $m_A$, and $T_A=\int F\,d\nu_A$. Let $G_A$ be $F$ evaluated at $100/259$ projected to $I(x_i,x_j)$. Feasibility gives $G_A\le G(x_i,x_j)$. For two pairs $A,B$ define
+\[
+ Q_{AB}=(1-\alpha)\iint F(uv)\,d\nu_A(u)d\nu_B(v)
+      +\tfrac\alpha2(G_A+G_B)-\tfrac12(T_A+T_B).
+\]
+For the orbit mixture $(1-w)A+wB$ a lower bound for $J$ is
+$(1-w)^2Q_{AA}+2w(1-w)Q_{AB}+w^2Q_{BB}$. We give the arithmetic determining its sign so the calculation is reproducible.
+
+Use units $2^{-80}$ to bound each logarithm. For an input $0<x\le1$ choose $k\ge0$ so that $1\le 2^kx<2$; then $-\log x=k\log2-2\operatorname{atanh}[(2^kx-1)/(2^kx+1)]$. For $\log2$ use $2\operatorname{atanh}(1/3)$. For either argument $0\le z\le1/3$ sum $2z^{2r+1}/(2r+1)$ for $r=0,\ldots,31$, rounding each rational endpoint outward, computing successive odd powers by multiplying by the enclosed $z^2$. The remainder is at most $2\,(1/3)^{65}/(1-1/9)<2^{-80}$. Form $F(x)$ from these intervals and round outwards to $10^{-8}$; endpoint terms $0\log0$ contribute zero. Use upper ordinates for $T$ and lower ones otherwise.
+
+There are $513\cdot514/2=131841$ unordered pairs of nodes. Sort them by mean. For each $A,B$ in this order, including $A=B$, discard the case if $m_A>49/50$ or $m_B<1-c$. Subtract $g$ from the three rounded lower coefficients $Q_{AA},Q_{AB},Q_{BB}$ to obtain $X,Y,Z$. If all three are positive, the mixture inequality follows. Otherwise the allowed interval of $w$ is $[0,1]$ intersected with $1-c\le m_A+(m_B-m_A)w\le49/50$. For equal means use $[0,1]$. Set $b=Y-X$, $e=X+Z-2Y$ and test $X+2bw+ew^2>0$ at both rational endpoints by clearing denominators. When $e>0$ and $-b/e$ lies strictly between them, additionally check $Xe>b^2$. This procedure checks the whole interval, including degenerate endpoints. The integer enumeration gives
+\[
+ \begin{array}{rrr}
+ L&\text{admissible orbit pairs}&\text{failed sign tests}\\
+ 0.46325&6{,}524{,}776{,}814&0\\
+ 0.46370&6{,}527{,}013{,}045&0.
+ \end{array}
+\]
+The common mean denominator is $\operatorname{lcm}(2N^2,400000)<2\cdot10^9$. Scaling coefficients by $4\cdot2500\cdot10^8$ gives integers of magnitude below $10^{13}$ since $|F|<1$. The endpoint and stationary-point products fit signed 128-bit integers. This completes the certificate. The \emph{Grid certificate for coupled unions} in the workbench implements the calculation.
+\end{proof}
+
+\section{Small presence probabilities and the tradeoff}
+The interpolation error in Lemma~\ref{lem-frankl-gridround} is absolute. When $m$ approaches one we instead use a gain proportional to $1-m$.
+\begin{lemma}\label{lem-frankl-coupled-loss}
+For any symmetric pair law with mean $m$ its coupled contribution satisfies $\E G(u,v)-\E F(u)\ge-(1-m)/3$.
+\end{lemma}
+\begin{proof}
+In terms of presence probabilities $p=1-u$, $r=1-v$, put $f(x)=h(x)+Lx$, whose maximum occurs at $\beta=e^L/(1+e^L)$. If $p,r\le\beta$, choose the union frequency $\min(p+r,\beta)$, which gives at least $(f(p)+f(r))/2$. If $p=\max(p,r)\ge\beta$, choose the union frequency $p$. It suffices to show $f(r)-f(p)-(p+r)/3\le0$ on $[\max(\beta,r),1]$. This is convex in $p$. At the left endpoint the inequality follows from maximality of $f(\beta)$ or from $p=r$. At one the expression is at most $\log(1+e^{L-1/3})-L-1/3<0$, since $e^{1/3}-e^{-1/3}>2/3>e^{-L}$. The last inequality follows from $e^L>1+L+L^2/2>3/2$. Integrating the pointwise bound $-(p+r)/6$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem-frankl-scalar}
+If $49/50\le m<1$ then
+\[
+ J(\pi)\ge (1-m)\big[(1-\alpha)L(49/50)-\alpha/3\big].
+\]
+\end{lemma}
+\begin{proof}
+Boppana's entropy inequality \cite[unnumbered lemma in Sections 1 and 2]{boppana} gives $h(u^2)\ge\varphi u h(u)$ with $\varphi=(1+\sqrt5)/2$. Independently sampled $u,v$ satisfy $\E h(uv)\ge m\E[h(u^2)/u]$, using the continuous extension at zero. Indeed the terms before the sum in the series used in Lemma~\ref{lem-frankl-concavity} agree after expectation, while $(\E u^j)^2\le m\E u^{2j-1}$ by Cauchy--Schwarz for every $j\ge2$. Therefore the independent entropy gain is nonnegative since $m\varphi>1$. The field contributes $Lm(1-m)$ to that comparison. Apply Lemma~\ref{lem-frankl-coupled-loss} to the other comparison.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-frankl-tilt}]
+Write $q=1-m$ for a presence marginal. The grid and rounding lemmas give $J>g-E_N$ for $1/50\le q\le c$. For $c<q\le c+\eta$, dilute the law with the pair of certain absences $(1,1)$, giving weights $k=c/q$ and $1-k$. Its presence marginal is now $c$. In presence coordinates use $f(p)=h(p)+Lp$ and let $s$ be the coupled union frequency chosen by $G$. Independence with a zero presence leaves the original presence bit. Expanding the two cross terms gives the exact identity
+\[
+ J(\pi')=k^2J(\pi)+k(1-k)
+       \big[(1-2\alpha)\E f(p)+\alpha\E f(s)\big].
+\]
+Both coefficients in brackets are nonnegative, sum to $1-\alpha$, and $f\le B=\log(1+e^L)$. Hence
+\[
+ J(\pi)> (g-E_N)/k^2-(q-c)(1-\alpha)B/c
+ \ge g-E_N-\eta(1-\alpha)B/c .
+\]
+Lowering the field by $\delta$ costs at most $(1+\alpha)\delta/4$ by Lemma~\ref{lem-frankl-family}. For $0<q<1/50$ its cost is at most $\delta q$ and Lemma~\ref{lem-frankl-scalar} suffices: the theorem gives $\delta<1/1000$, while $(1-\alpha)L(49/50)-\alpha/3>1/10$. For the first row, $(1+\alpha)(3/100000)/4<1/50000-E_N$, by cross multiplication. Every active coordinate has positive marginal. If all were at most $c+\eta$, the strictly positive sum would contradict Lemma~\ref{lem-frankl-family}. Finally the linear coordinate polynomial is $Z(a)(1-f_i+f_i z)$, so the modulus of its zero is $(1-f_i)/f_i$.
+\end{proof}
+
+\section{What independent unions can certify}
+The activity $27/16$ has a precise meaning for an independent union. Let $L_0=\log(27/16)$ and let $X,Y$ be i.i.d. absence probabilities of common law $\mu$ and mean $\phi\ge1/2$. Put $\mathcal E=\E h(XY)-\E h(X)$.
+\begin{lemma}\label{lem-frankl-tiltedscalar}
+Every probability measure $\mu$ on $[0,1]$ of mean
+$\phi\in[1/2,1]$ satisfies
+\begin{equation}\label{eq-frankl-tiltedscalar}
+ \mathcal E+L_0\phi(1-\phi)\geq0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At fixed mean the added term is constant. Theorem 1 of \cite{AHS} therefore reduces
+the assertion to $\mu=(1-p)\delta_0+p\delta_x$, with
+$x\in[1/2,1]$ and $p\in[1/(2x),1]$. Dividing the left side by $p>0$
+gives the affine function of $p$
+\[
+ p\bigl(h(x^2)-L_0x^2\bigr)+L_0x-h(x).
+\]
+At the two endpoints it equals respectively $j(x)/(2x)$ and $k(x)$,
+where
+\[
+ j(x)=h(x^2)+L_0x^2-2xh(x),\qquad
+ k(x)=h(x^2)-h(x)+L_0x(1-x).
+\]
+We verify that both are nonnegative on $[1/2,1]$.
+
+The cancellation of the $\log x$ terms gives
+\[
+ j(x)=-(1-x)^2\log(1-x)-(1-x^2)\log(1+x)+L_0x^2.
+\]
+In the open interval,
+\begin{align*}
+ j'(x)&=2\bigl((1-x)\log(1-x)+x\log(1+x)+L_0x\bigr),\\
+ j''(x)&=2\left(\log\frac{1+x}{1-x}+L_0-\frac1{1+x}\right)>0
+ \qquad(x\geq1/2).
+\end{align*}
+For the last inequality, the expression in parentheses is at least
+$\log3+L_0-2/3>0$; for example
+$\log3=\int_1^3du/u>2/3$. Direct evaluation gives
+$j(1/2)=0$ and $j'(1/2)=\log(81/64)>0$. Hence $j\geq0$ throughout
+the closed interval by continuity.
+
+Put $\gamma=(\sqrt5-1)/2<2/3$. For $x\in[1/2,\gamma]$,
+\[
+ k'(x)=2x\log\frac{1-x^2}{x^2}-\log\frac{1-x}{x}
+             +L_0(1-2x)
+ \geq\log(5/4)-L_0/3
+ =\tfrac13\log(125/108)>0.
+\]
+Indeed $2x\geq1$, $(1-x^2)/x^2\geq5/4$ on $[1/2,2/3]$,
+the second term is nonnegative, and $1-2x\geq-1/3$.
+Since $k(1/2)=0$, this proves $k\geq0$ up to $\gamma$.
+For $x\geq\gamma$, the inequalities $1-x\leq x^2\leq x$ and
+the symmetry and monotonicity of binary entropy give
+$h(x^2)\geq h(x)$. The remaining term in $k$ is nonnegative.
+Thus both affine endpoint values are nonnegative, proving the lemma.
+\end{proof}
+
+
+The entropy chain rule from Lemma~\ref{lem-frankl-family}, using just independent samples, gives the $27/16$ half-frequency theorem. Indeed, if all presence marginals are at most $1/2$, the independent free-energy gain is at least the sum of the preceding nonnegative bounds. Its true value is $-D(\mathcal L(X\cup Y)\Vert\mu_a)<0$, since a coordinate with $0<m_i<1$ changes its marginal. Such a coordinate exists for a family with two distinct members; a singleton has a marginal equal to one.
+\begin{proposition}\label{prop-frankl-independenttiltbarrier}
+For $k\geq2$, let $U_k$ be the union of $k$ independent copies of a
+random subset $A$. Consider certificates built from finite nonnegative
+combinations of
+\begin{equation}\label{eq-frankl-iidtiltedcertificate}
+ H(U_k)-H(A)+L\sum_i\bigl(\Prob(i\in U_k)-\Prob(i\in A)\bigr)
+\end{equation}
+and asserted to be nonnegative for every nonpoint law with all marginals
+at most $1/2$. For $L<L_0$, every nonzero such combination fails this
+requirement on the uniform law on a nonempty Boolean cube.
+\end{proposition}
+\begin{proof}
+For $A$ uniform on $2^{[n]}$, the $k$th expression is
+\[
+ n\left(h(2^{-k})-\log2+L(1/2-2^{-k})\right).
+\]
+Define
+\[
+ L_k=\frac{\log2-h(2^{-k})}{1/2-2^{-k}}.
+\]
+Put $g(x)=\log2-h(x)$. Strict convexity and $g(1/2)=0$ show that
+the quotient $[g(x)-g(1/2)]/(1/2-x)$ strictly increases as $x$
+decreases below $1/2$. Hence $L_k$ increases
+with $k$, $L_2=L_0$, and $L_k\to2\log2$. Every nonzero finite
+nonnegative combination in \eqref{eq-frankl-iidtiltedcertificate} is therefore
+negative on this law when $L<L_0$.
+\end{proof}
+
+This calculation fixes the obstruction for the stated class of universal
+Shannon-entropy and cardinality certificates. The law in the example is
+uniform; for $L>0$ it is not the Gibbs law of the full cube at tilt $e^L$,
+whose marginals are $e^L/(1+e^L)$. Thus the example does not establish
+an obstruction to every argument using independent Gibbs samples and
+additional information about their law.
+
+
+\begin{proposition}\label{prop-frankl-chaintransport}
+Replace each coordinate $i$ by a chain of $k$ named coordinates, and
+replace a present coordinate by an arbitrary nonempty initial segment
+of that chain. The set of positive segment lengths must be a member of
+$\F$. The expanded family is union-closed. Its Gibbs law at homogeneous
+tilt $a>0$ projects to the original Gibbs law at tilt
+\[
+ s_k(a)=a+a^2+\cdots+a^k.
+\]
+The first coordinate in each
+chain has precisely the corresponding projected frequency, and all
+later coordinates have no larger frequency.
+\end{proposition}
+\begin{proof}
+Union takes the coordinatewise maximum of segment lengths, whose support
+is the union of the two original supports. For each present original
+coordinate, summing the tilted weights of its possible nonempty initial
+segments gives exactly $s_k(a)$. Multiplying those sums and normalizing
+proves the projected law. The first chain coordinate occurs exactly when
+the segment is nonempty; occurrence of any later coordinate implies that
+of the first. This proves every frequency assertion.
+\end{proof}
+
+In particular a universal homogeneous half-frequency bound at $a$ implies the same bound at each $s_k(a)$. If it holds at a sequence decreasing to one, the maximum of finitely many continuous frequency functions gives it at one. The one-quarter, half, and three-quarter bit probabilities of the fair cube witness the independent-union obstruction even though the cube itself has tilted marginal $a/(1+a)$.
+\begin{proposition}\label{prop-frankl-obstruction}
+For $0\le v\le\log(63/40)$, no mixture weight $\alpha\in[0,1]$ makes the two-union scalar gain nonnegative for every pair law of mean one half, even when the greedy union uses the maximizer of $h(x)+v x$.
+\end{proposition}
+\begin{proof}
+Here the pair entries denote their conditional presence probabilities. At $v=\log(63/40)$, the point law at $(1/2,1/2)$ has independent gain $I_f=(v-L_0)/4$ and coupled gain $C_f=\log\cosh(v/2)$. Indeed its independent union frequency is $3/4$ and its feasible union interval contains $e^v/(1+e^v)$. Use as a second witness the equal mixture of $(1,1/2),(1/2,1),(0,0)$. Its marginal is uniform on $\{0,1/2,1\}$. The independent union has nonzero entropy only from the three pairs $(0,1/2),(1/2,0),(1/2,1/2)$, and the coupled union bit is determined given its pair. Thus $I_t=v/4-L_0/36$ and $C_t=v/6-(\log2)/3$. The fair gain increases with $\alpha$ and the second decreases. At $\alpha=2/5$, exponentiating 20 times the fair gain and 60 times the second gain gives, respectively,
+\[
+ \frac{103^8}{2^{17}3^{11}5^7\cdot7}<1,\qquad
+ \frac{3^{23}7^{13}}{2^{43}5^{13}}<1.
+\]
+The fair witness serves below $2/5$ and the second above. Reducing $v$ lowers the independent gain. It also lowers the maximum coupled gain because each feasible choice has nonnegative expected membership increment.
+\end{proof}
+The two witnesses constrain a scalar inequality over all pair laws. Whether these laws can occur in the same way along the prefixes of a rare-coordinate Gibbs family is another question.
+
+\section{Density and a coupling on the full family}
+A product Bernoulli vector of success probabilities $p_i=a_i/(1+a_i)$ conditioned to belong to $\F$ has law $\mu_a$. Write $\rho$ for its unconditioned law. The dense case of Gendler's weighted-cube argument \cite[Section 2]{Gendler} then has the following form.
+\begin{proposition}\label{prop-frankl-weighteddensitytilt}
+For positive activities $\boldsymbol a$, suppose
+\[
+ \frac{Z_{\F}(\boldsymbol a)}{\prod_i(1+a_i)}
+ \geq\frac1{1+\min_i a_i}.
+\]
+Then some coordinate satisfies
+\[
+ f_i(\boldsymbol a)\geq\frac{a_i}{1+a_i}.
+\]
+Its coordinate-polynomial root has modulus at most $1/a_i$.
+In particular, when every $a_i\geq1$ this supplies a root in the
+closed unit disc; when every $a_i>1$ it supplies one strictly inside.
+\end{proposition}
+\begin{proof}
+Let $p_i=a_i/(1+a_i)$, $q_i=1-p_i$, and let $\rho$ be the product
+Bernoulli measure with success probabilities $p_i$. Direct cancellation
+of the common factor $\prod_iq_i$ gives
+\[
+ \rho(\F)=\frac{Z_{\F}(\boldsymbol a)}{\prod_i(1+a_i)},\qquad
+ \rho(\{A\in\F:i\in A\})/\rho(\F)=f_i(\boldsymbol a).
+\]
+Put $p=\min_i p_i$, $q=1-p$, $\mathcal G=2^U\setminus\F$ and
+$\alpha=\rho(\mathcal G)\leq p$. If $\alpha=0$, all conditional
+frequencies equal their $p_i$. Otherwise suppose, for a contradiction,
+that every conditional frequency is less than $p_i$. Then
+\[
+ \rho(\mathcal G_i)>p_i\alpha\quad\hbox{for every }i,
+ \qquad \mathcal G_i=\{A\in\mathcal G:i\in A\}.
+\]
+
+Set $g=2\one_{\mathcal G}-1$ and expand in the product-orthonormal
+basis $\chi_S=\prod_{i\in S}(x_i-p_i)/\sqrt{p_iq_i}$, writing the
+coefficients as $\widehat g(S)$. Then
+\[
+ \widehat g(\varnothing)=2\alpha-1,\qquad
+ \widehat g(\{i\})=
+ \frac{2(\rho(\mathcal G_i)-p_i\alpha)}{\sqrt{p_iq_i}}>0.
+\]
+Let $I_i^+$ and $I_i^-$ be the probabilities, over the other coordinates,
+of an edge on which $g$ changes respectively from $-1$ to $1$, or from
+$1$ to $-1$, when coordinate $i$ changes from $0$ to $1$. Put
+$I^\pm=\sum_i4p_iq_i I_i^\pm$. Direct evaluation and Parseval give
+\[
+ \widehat g(\{i\})=2\sqrt{p_iq_i}(I_i^+-I_i^-),\qquad
+ I^++I^-=\sum_S|S|\widehat g(S)^2.
+\]
+For the second identity, expand the difference
+$[g(x_{i\to1})-g(x_{i\to0})]/2$ in the same basis on the remaining
+coordinates and sum its squared norm.
+
+The positive number $I_i^+-I_i^-$ is strictly less than $1$.
+Equality would force $\mathcal G=\{x:x_i=1\}$, because every cube
+point has positive $\rho$-mass. That would exclude the top $U$ from
+$\F$, whereas $U\in\F$. Thus, writing
+$W_1=\sum_i\widehat g(\{i\})^2$, we have
+\[
+ W_1<I^+-I^-,\qquad
+ I^++I^-\geq2\bigl(1-(2\alpha-1)^2\bigr)-W_1.
+\]
+These inequalities imply $I^+>4\alpha(1-\alpha)$.
+
+Every $A\in\mathcal G$ has at most one coordinate $i\in A$ for which
+$A\setminus\{i\}\notin\mathcal G$: two such deletions would lie in
+$\F$ and have union $A$, contrary to union closure. The contribution of
+an upward edge with upper endpoint $A$ to $I^+$ is $4q_i\rho(A)$.
+Consequently $I^+\leq4q\alpha$. Since $\alpha\leq p=1-q$,
+this contradicts $I^+>4\alpha(1-\alpha)\geq4q\alpha$.
+The frequency conclusion follows. Its root bound is the exact inequality
+$(1-f_i)/f_i\leq q_i/p_i=1/a_i$.
+\end{proof}
+
+
+In the last theorem of Section 2 of \cite{Gendler}, the displayed coefficient is $q_i=1-p_i$. For a full one-coordinate cube with $p_i=1/3$, the density is one and its only conditional frequency is $1/3$. The complement argument subtracts $\rho(\mathcal G_i)$ from $p_i$, giving the coefficient $p_i$ above.
+
+There is also a global improvement of the independent union, generalizing Jiang's uniform construction \cite[Section 10]{Jiang}. It applies to an arbitrary probability $\mu$ of full support. Write $P_0=\mu\otimes\mu$, $\nu_0$ for its union law, and let $c_{AB}=\log(\nu_0(A\cup B)/\mu(A\cup B))$. Subtract both conditional means of $c$ under $P_0$ and add its grand mean to form $R=c-\E[c\mid A]-\E[c\mid B]+\E c$. Define $V=\E R^2$, $C=\log(1/\min_A\mu(A))$ and $\varepsilon=(8C)^{-1}$ for $|\F|\ge2$.
+
+\begin{proposition}\label{prop-frankl-global}
+The law $P=P_0(1-\varepsilon R)$ has marginals $\mu$ and density in $[1/2,3/2]$ relative to $P_0$. Its union law $\nu$ satisfies
+\[
+ D(\nu_0\Vert\mu)-D(\nu\Vert\mu)\ge\varepsilon(1-\varepsilon)V\ge V/(16C)>0,
+ \qquad D(P\Vert P_0)\le\varepsilon^2V .
+\]
+If $m$ is the mass of a minimal member and $t$ the mass of the top, then $V\ge [mt/(m+t)]^2\log^2((2-t)/m)$.
+\end{proposition}
+\begin{proof}
+The diagonal pair giving $S$ has probability $\mu(S)^2$. Thus $|c|\le C$, $|R|\le4C$ and the density has the stated range. Its row and column means are one by centering. On each union fibre tilt $P_0$ by $\mu(S)/\nu_0(S)$ to obtain a probability $Q$ with union law $\mu$. Conditioning on the fibre gives $D(P_0\Vert Q)=D(\nu_0\Vert\mu)$, $D(P\Vert Q)\ge D(\nu\Vert\mu)$. The inequality $\log x\le x-1$ gives $D(P\Vert P_0)\le\varepsilon^2 V$, while $\E_{P_0}Rc=V$ by centering. Hence
+\[
+ D(P\Vert Q)=D(P\Vert P_0)+\E_P c\le D(P_0\Vert Q)-\varepsilon(1-\varepsilon)V.
+\]
+We have $C\ge\log2$ and $\varepsilon<1/2$. For a minimal member $M$ and the top $T$, the only representation of $M$ is $(M,M)$; a union with either entry $T$ gives $T$. Thus $c_{MM}=\log m$ and $c_{TT}=c_{MT}=c_{TM}\ge\log(2-t)$. The alternating sum on this $2\times2$ square is unchanged by centering. Applying weighted Cauchy--Schwarz to the four entries bounds its square by $V(m^{-2}+2/(mt)+t^{-2})$. This is the asserted strictly positive lower bound.
+\end{proof}
+For Gibbs $\mu$ the divergence improvement equals a free-energy gain. It measures how far a coupling of bounded density relative to independence can improve the union, even though the fully diagonal coupling already attains $\mu$.
+
+\section{Zeros and frequencies}
+Write $w(A)=\sum_{i\in A}w_i$ and $W=w(U)$.
+\begin{proposition}\label{prop-frankl-poisson}
+Let $a>0$, $r>0$ and $0\ne w\in\mathbb Z_{\ge0}^U$. If $z_1,\ldots,z_W$ are the zeros of $P(z)=\sum_A a^A z^{w(A)}$, with multiplicity, then
+\[
+ 2\sum_i w_i\bigl(f_i((a_j r^{w_j})_j)-1/2\bigr)
+ =\sum_{j=1}^W\frac{r^2-|z_j|^2}{|r-z_j|^2}.
+\]
+For $r=1$, existence of a coordinate of frequency at least one half is equivalent both to existence of a weight of nonnegative balance and to existence of a weight with all its roots in the closed unit disc.
+\end{proposition}
+\begin{proof}
+The top belongs to $\F$, so the degree is $W$. Direct differentiation gives $rP'(r)/P(r)=\sum_i w_i f_i((a_jr^{w_j})_j)$. Factoring $P$ expresses the same real number as $\sum r/(r-z_j)$. Twice the real part of each term minus one is the displayed kernel. Disc localization implies nonnegative balance, which in turn requires a frequent coordinate. Conversely use the unit weight supported on that coordinate and its root from Theorem~\ref{thm-frankl-tilt}.
+\end{proof}
+The mean of $w(A)$ under the radial tilt has derivative, with respect to $\log r$, equal to its variance. When $\min_A w(A)<W/2$ this mean increases strictly from its minimum to $W$, so it crosses $W/2$ exactly once. If $\varnothing\in\F$, $a_i=1$ and all $w_i>0$, the constant and leading coefficients are both one: localization then puts all roots on the circle and the balance is zero.
+
+\begin{proposition}\label{prop-frankl-real}
+For $w_i\ge0$ real, put $m=\min_A w(A)$ and $E(z)=\sum_A a^A e^{-zw(A)}$. Counting zeros $\xi$ with multiplicity, one has an absolutely convergent real sum
+\[
+ \sum_i w_i(f_i(a)-1/2)=m/2+\sum_{E(\xi)=0}\operatorname{Re}(1/\xi).
+\]
+\end{proposition}
+\begin{proof}
+Constant exponents give the formula directly. Otherwise factor out the term of least exponent on the right and of greatest exponent on the left. The remaining sum is a nonzero constant plus terms $O(e^{-d|\operatorname{Re} z|})$ for some $d>0$, uniformly in $\Im z$. Hence all zeros lie in $|\operatorname{Re} z|<K$, and $E'/E$ equals $-m$ and $-W$ respectively up to this same error far to the right and left. The number of zeros in $|z|\le T$ is $O(T+1)$: the circle mean of $\log |E|$ at radius $2T$ is at most $\log E(0)+2TW$ and each zero of modulus at most $T$ contributes at least $\log2$ to that mean minus $\log E(0)$. The mean formula follows by removing the zero factors in the disk, applying the harmonic mean property to the remaining logarithm, and using the circle mean $\log\max(R,|b|)$ for $\log|Re^{it}-b|$. Radii through a zero follow by a limit. Thus $\sum|\operatorname{Re}(1/\xi)|$ converges by dyadic summation and the strip bound.
+
+Choose $y_0$ with no zero on $[-K,K]+iy_0$. The finitely many phases $e^{-i\tau w(A)}$ return arbitrarily close to $1$ for unbounded $\tau$: partition their joint unit torus into finitely many boxes and subtract two multiples of an arbitrarily large step in the same box. Uniform convergence of these phase translations on the compact segment gives $T_j\to\infty$ for which $E'/E$ is bounded there at heights $\pm T_j$. Integrate $(E'/E)(z)/z$ on the square of radius $T_j$ in the sup norm. On the half-boundaries with $\pm\operatorname{Re} z>0$ replace $E'/E$ by $-m$ and $-W$, respectively. The vertical errors are exponentially small, the bounded central horizontal portions contribute $O(1/T_j)$, and on the remaining horizontal sides the error is bounded by $O(T_j^{-1}\int_K^\infty e^{-dx}\,dx)$. Each half-boundary integrates $dz/(2\pi iz)$ to $1/2$ by symmetry. The residues give $E'(0)/E(0)+\sum_{|\Im\xi|<T_j}1/\xi\longrightarrow -(m+W)/2$. Taking real parts and using $-E'(0)/E(0)=\sum_iw_if_i(a)$ proves the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-frankl-blocks}]
+Plainly (1) implies (2). For ternary weights the subset exponents are distinct. Let $C$ be the unique member of smallest exponent $b$ and let $M=w(U)$. After factoring out $z^b$, the minimum and maximum coefficients are one. If all roots are in the disc, their moduli have product one, so every remaining root is on the circle. Real coefficients and the endpoint coefficients now make the polynomial reciprocal. Every member $A$ therefore has a partner of exponent $M+b-w(A)$. Its ternary digits are $1+\one_C(i)-\one_A(i)$, with no carries. Subsets have only digits zero and one, forcing $C\subseteq A$. The partner is exactly $C\cup(U\setminus A)$. Stripping $C$ leaves a union- and complement-closed family containing the empty set. By De Morgan's law it is closed under intersections. The nonempty atoms of this algebra are the classes of points with identical membership across all its sets: each class is the intersection of the members or their complements containing one point. Thus it consists of all unions of those classes. If $\varnothing\in\F$, binary weights suffice since $b=0$ and $M-w(A)$ directly encodes the complement. Conversely in (3) one has
+\[
+ Z(x)=x^C\prod_{D\text{ a block}}(1+x^D).
+\]
+This gives (1), including zero-weight blocks, and (4). Evaluating (4) at $x_i=z^{3^{i-1}}$ gives (2).
+\end{proof}
+With three elements the chain $\varnothing,\{1\},\{1,2\},U$ illustrates why the unweighted size polynomial cannot replace the ternary test. Its polynomial is $1+z+z^2+z^3$, although it has no relative-complement operation. For a separating family containing the empty set the classification reduces to the entire power set. Thus Poonen's strict-frequency conjecture for such families \cite[Section 4]{BS} says exactly that nonpositive balance for every weight forces the full zero classification.
+
+
+The preceding equivalence allows a choice of weights depending on the whole family. Gen\c{c} exhibited reduced families for which no fixed power of the individual frequencies gives a positive lower bound for the resulting weighted average \cite[Proposition 4.1 and the sharp infimum theorem in Section 4]{Genc}. The same families apply to every continuous choice.
+
+\begin{proposition}\label{prop-frankl-continuous}
+Fix a continuous function $v:(0,1)\to(0,\infty)$. Among finite union-closed families containing the empty set and their nonempty universe, with $A\setminus B=\{i\}$ for some members $A,B$ for each $i$, the infimum of
+\[
+ \frac{\sum_i v(f_i)(2f_i-1)}{\sum_i v(f_i)}
+\]
+is $-1$. Here $f_i$ denotes the unweighted frequency.
+\end{proposition}
+\begin{proof}
+Take disjoint sets $K,S$ of sizes $k\ge1$ and $s\ge2$. Use Gen\c{c}'s family of all subsets of $K$, all $K\cup(S\setminus\{j\})$ with $j\in S$, and the top $K\cup S$. Two distinct members of the second group unite to the top, and unions with a cube member leave a member of the second group fixed. This proves closure. Singletons in $K$ and differences of the top with its listed coatoms verify the difference condition. Of the $N=2^k+s+1$ sets, $2^{k-1}+s+1$ contain each given coordinate in $K$, while $s$ contain each coordinate in $S$. Write $x,y$ for the respective frequencies. Fix $0<b<1/2$ and put $s=\lfloor 2^k b/(1-b)\rfloor$ for large $k$. Then $x\to(1+b)/2$, $y\to b$ and $k/s\to0$. Dividing numerator and denominator of the weighted average of $x,y$ by $s$ gives the limit $b$, since $v(x)$ remains bounded and $v(y)\to v(b)>0$. The displayed quotient tends to $2b-1$. Let $b$ decrease to zero and use $2f_i-1>-1$.
+\end{proof}
+
+\section{Union matrices and their factors}
+A union matrix packages the same monomials as a bilinear form. For the determinant we use the join version of the semilattice theorem of Lindstr\"om. Wilf independently proved the one-variable case used here, as recorded immediately after the semilattice determinant in Alt\i n\i\c{s}\i k, Sagan and Tu\u{g}lu \cite[Section 3, Theorem 3.1 and the paragraph following its proof]{AST}.
+\begin{proposition}\label{prop-frankl-incidence}
+Let $E_{AC}=\one_{A\subseteq C}$, $d(C)=\sum_A E_{AC}$, and define $g$ by $f(A)=\sum_{C\supseteq A}g(C)$. On a nonempty union-closed family the matrix $K_{AB}=f(A\cup B)$ equals $E\operatorname{diag}(g)E^t$. Its determinant is $\prod_C g(C)$, its trace is $\sum_C d(C)g(C)$, and $\sum_{A_1,\ldots,A_k} f(A_1\cup\dots\cup A_k)=\sum_C d(C)^k g(C)$.
+
+For $f(A)=\prod_{i\in A}t_i$, $0<t_i<1$, the factor $g(C)$ is the probability that the largest member contained in a Bernoulli-$t$ sample is $C$. Conversely, for this one choice of strictly interior parameters, the matrix identity with its inclusion inversion implies union closure for every finite nonempty set family.
+\end{proposition}
+\begin{proof}
+Ordering by inclusion makes $E$ unit triangular. Substitution of $f$ gives the identity since a set contains a union exactly when it contains each term. The determinant, trace, and the $k$-fold sum follow by evaluating entries. For a random subset $S$ of product law, the largest member it contains, when one exists, is the union of all such members. Its distribution has upper cumulative sums $\Pr(A\subseteq S)=f(A)$ and so equals $g$ by uniqueness. In particular $g(C)\ge\Pr(S=C)>0$. If the matrix identity holds but a union $V=A\cup B$ is missing, take such a $V$ maximal by inclusion. The family of members containing $V$ is union-closed by maximality, and its inversion is the restriction of $g$. Their total $g$ equals the probability that some such member lies in $S$, strictly below $\Pr(V\subseteq S)$ because $S=V$ has positive probability. An empty upper family has total zero as well. The $(A,B)$ entry of the claimed identity gives equality instead.
+\end{proof}
+For a member $C$, the fibre in the probability formula asks that $S$ contain $C$ and contain none of the members covering $C$. Inclusion--exclusion thus also gives $g(C)=\sum_{J\subseteq\mathrm{Cov}(C)}(-1)^{|J|}f(C\cup\bigcup J)$. A separate observation is that the union matrix at these parameters is positive definite for every family: it is the Gram matrix of the linearly independent indicators $\one_{A\subseteq S}$, independent by triangularity and full support. Positivity alone cannot test closure.
+
+For $V_C=\bigcup_{D\in\mathrm{Cov}(C)}(D\setminus C)$ the same fibre yields the multivariate independence polynomial of the hypergraph with edges $D\setminus C$: after factoring out $t^C\prod_{j\in V_C}(1-t_j)$, sum $\prod_{j\in S}t_j/(1-t_j)$ over $S\subseteq V_C$ containing no edge. This identity extends polynomially after clearing the displayed denominators. On $t_i=z^{w_i}$, the derivative at one of the crosscut sum after stripping $z^{w(C)}$ equals $-w((\bigcap_{D\in\mathrm{Cov}(C)}D)\setminus C)$ for $C\ne U$. Indeed the signed sum for coordinate $i\notin C$ is minus one exactly when every cover contains it and zero otherwise. Each $i$ which some member avoids has a greatest avoiding member $C_i$, the union of all such members. This is precisely the unique $C$ at which $i$ is counted. A coordinate present everywhere contributes zero. For arbitrary $\F$, a greatest avoiding member need not be meet-irreducible: in $\{\varnothing,13,23,123\}$, the greatest member avoiding 3 is the empty set and has two upper covers. Here $13$ abbreviates $\{1,3\}$.
+
+For $0\le t_i\le1$ the $k$-fold sum is also $\E D^k$, where $D$ counts the members contained in the Bernoulli sample. This follows by expanding the power of the sum of containment indicators. In particular these sums are log-convex in $k$ by Cauchy--Schwarz, and their Hankel matrices are positive semidefinite by the squared-polynomial test.
+
+Taking $k$ independent draws from the uniform law gives coordinate frequencies $1-(1-f_i)^k$ in their union and cumulative probabilities $(d(C)/|\F|)^k$ below $C$. Inverting recovers its full law. The coordinate zero of its generating polynomial has modulus $(1-f_i)^k/[1-(1-f_i)^k]$, at most $1/(2^k-1)$ exactly when $f_i\ge1/2$.
+
+\subsection{Association and divisibility under union}
+A probability measure is associated if any two increasing real functions have nonnegative covariance. This gives a direct half-frequency criterion at unit activity, with an activity-dependent form for general weights.
+\begin{proposition}\label{prop-frankl-association}
+Assume $\varnothing\in\F$. If $\mu_a$ is associated, then every coordinate $i$ in a minimal nonempty member $R$ has $f_i(a)\ge a^R/(1+a^R)$. One sufficient condition is that $\mu_a$ be infinitely divisible under union. Explicitly, for $H(C)=\Pr_{\mu_a}(X\subseteq C)$ form the unique $\lambda$ with $\log H(C)=\sum_{D\subseteq C,\,D\in\F}\lambda(D)$. Infinite divisibility is equivalent to $\lambda(D)\ge0$ at every nonempty $D$.
+\end{proposition}
+\begin{proof}
+The event $i\in X$ is increasing and $X\subseteq R$ is decreasing. Hence $f_i(a)\ge\Pr(i\in X\mid X\subseteq R)=a^R/(1+a^R)$, since the only members contained in $R$ are $R$ and the empty set.
+
+For two independent sets, the upper bound event $X\cup Y\subseteq C$ is the intersection of their upper bound events. Thus the cumulative probabilities multiply. If a $k$th union root exists, its law is supported on $\F$: the event that all $k$ draws equal a given atom has positive probability. Its cumulative values on $\F$ must equal $H(C)^{1/k}$. Let $q_t$ be the lower inclusion inverse of $H^t$ for real $t\ge0$. Then $q_0$ is the mass at the empty set, $q_1=\mu_a$, and $q'_0=\lambda$. Infinite divisibility gives $q_{1/k}\ge0$ for all $k$; at every nonempty $D$, taking the derivative along $1/k\downarrow0$ gives $\lambda(D)\ge0$. Conversely, include each nonempty member $D$ independently with probability $1-e^{-t\lambda(D)}$ and take the union of all included members. It is contained in $C$ with probability $\exp(-t\sum_{D\nsubseteq C}\lambda(D))=H(C)^t$, because $H(U)=1$. This constructs every $q_t$, hence all the roots. The union is increasing in independent indicator bits, so it is associated: for one bit the covariance of increasing functions is the product of their increments times its variance; conditioning on one bit and inducting gives the assertion for all the bits.
+\end{proof}
+At $a_i=1$ the bound is exactly one half. The criterion is the finite inclusion-inversion form of the compound-Poisson representation for union-infinitely divisible random sets \cite[Definition 5.1, Theorem 5.3 and the following paragraph]{Molchanov}. For $\F=\{\varnothing,\{1,2\}\}$, the two coordinates always occur together and the bound is attained.
+
+\section{A census of the size polynomials}
+Let $r$ be the smallest cardinality of any member. The size polynomial is monic. Kronecker's theorem \cite[Theorems 1--2]{Damianou} characterizes absence of exterior roots by $P_\one(z)=z^r\prod_{d\ge2}\Phi_d(z)^{e_d}$ with nonnegative exponents. The factor $\Phi_1$ is excluded by $P_\one(1)>0$. The nonzero part is reciprocal, hence differentiation at one gives $2\sum_i f_i=n+r$ in this case.
+
+\begin{proposition}\label{prop-frankl-census}
+Up to isomorphism there are $216{,}591{,}684$ families with two or more members and at most six active elements. Every such family has a coordinate with frequency at least one half. The following counts distinguish its size-polynomial zeros and the sign of $2\sum_i f_i-n$.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & Families & Profiles & In disc & On circle & Negative & Zero\\\midrule
+1&1&1&1&1&0&1\\
+2&5&5&4&3&0&3\\
+3&27&23&11&5&2&5\\
+4&329&141&47&21&9&28\\
+5&28,959&1,361&437&93&211&142\\
+6&216,562,363&23,961&36,897&2,020&14,589&14,160\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+Brinkmann and Deklerck's orderly enumeration visits one representative with the empty set and top per class (Section 2.1, in particular Lemma 3 and Theorem 4, and Table 1 of \cite{Brinkmann}). Ignore the empty set in each representative and encode its other members by the bit vector whose $a$th bit denotes the subset with binary mask $a$. Adjoin or delete the empty member independently: the two conventions have the same orbits. Remove just the one-member top family. To verify closure on each record compute $I_0=\F\setminus\{\varnothing\}$, and, if bit $j$ belongs to $a$, form $I_a$ from $I_{a\setminus j}$ by setting bit $j$ in each member. Thus $I_a$ is the image of the family under union with $a$, and must be contained in the family at every member mask. Intersection of the family bit vector with the masks containing $j$ counts occurrences $d_j$. In every record $2\max_j d_j\ge |I_0|+1$, which covers both conventions.
+
+The same intersections with the masks of rank $k$ count the coefficients $b_k$. Group equal profiles while enumerating, and add their multiplicities according to the sign of $\sum(2k-n)b_k$. Remove all zero roots and classify the remaining polynomial by exact coefficient comparison with all products of cyclotomic polynomials of degree at most $n$. This is a finite test: $\varphi(d)^2/d=\prod_{p^a\parallel d} p^{a-2}(p-1)^2\ge1/2$, so $d\le2n^2$. Generate $\Phi_d$ by dividing $z^d-1$ by all earlier $\Phi_j$ for $j\mid d$, and form all products of total degree at most six. All-circle localization additionally requires $r=0$. Applying these steps for $1\le n\le6$ gives the table. Factoring the $25{,}492$ resulting monic integer profiles over $\mathbb Z$ and counting distinct coefficient lists gives $21{,}234$ irreducible factors, including $z$. The \emph{Size-polynomial census} in the workbench reproduces the integer calculation from the authors' generator.
+\end{proof}
+
+\section{Prime frequencies and the unweighted endpoint}
+A prime version follows from the correspondence between sets and square-free integers used in Fischer's lcm formulation of Frankl's conjecture \cite[Conjecture 1 and its equivalence theorem]{Fischer}.
+\begin{corollary}\label{cor-frankl-lcm}
+Let $\mathcal S$ be a finite lcm-closed family of square-free positive integers containing an integer greater than one. Let $q$ be the smallest prime occurring, and let $L,c,g,\delta,\eta$ satisfy Theorem~\ref{thm-frankl-tilt}. If $s\le-(L-\delta)/\log q$, some prime $p$ satisfies
+\[
+ \sum_{p\mid m,\ m\in\mathcal S}m^{-s}>(c+\eta)\sum_{m\in\mathcal S}m^{-s}.
+\]
+\end{corollary}
+\begin{proof}
+Map each integer to its set of prime factors. Least common multiple becomes union and the activities are $p^{-s}\ge q^{-s}\ge e^{L-\delta}$. Apply Theorem~\ref{thm-frankl-tilt}.
+\end{proof}
+At $s=0$ the assertion with non-strict half frequency is Frankl's problem. At every $s>0$ even $\{1,q\}$ has weighted frequency $q^{-s}/(1+q^{-s})<1/2$. A complete square-free cube on finitely many primes has partition sum $\prod_p(1+p^{-s})$, with zeros on $\operatorname{Re} s=0$, and unweighted prime frequencies exactly one half. For a restricted lcm-closed family the factors need not survive. In particular no zero theorem for an infinite Euler product enters the finite proof.
+
+The weighting vectors $(\log p_i)_i$, with distinct primes at distinct coordinates, realize every strict sign of a real-weight balance $\sum_i w_i(f_i-1/2)$. Indeed, an attained strict sign occurs among the coefficients $f_i-1/2$. Fix distinct primes at all other coordinates and let the prime at that coordinate grow. Equality need not persist: for the chain $\varnothing,\{1\},\{1,2\}$ the balance is $(w_1-w_2)/6$ and cannot vanish at distinct primes. The unweighted fair frequency in the full cube concerns the trivial character. A root-of-unity twist $c$ replaces a local ratio at zero by $c/(1+c)$ when $c\ne-1$, and gives a pole when $c=-1$. These facts follow by dividing $cp^{-s}$ by $1+cp^{-s}$.
+
+\section{What remains open}
+At unit activity the cardinality reward in Lemma~\ref{lem-frankl-family} vanishes. The maximum marginal itself need not increase with common activity. Take $\F=\{\varnothing\}\cup\{\{4\}\cup S:S\subseteq\{1,2,3\}\}\cup\{1235,12345\}$, which is closed because the union of $1235$ with any middle member is the top. Its partition function is $Z=1+a(1+a)^3+a^4+a^5$. The three types of marginal numerators for coordinates $1,2,3$, for $4$, and for $5$, respectively, are $a^2(1+a)^2+a^4+a^5$, $a(1+a)^3+a^5$, and $a^4+a^5$. At $a=2$, these are $84,86,48$ and $Z=103$, so $4$ uniquely maximizes. Its derivative with respect to $\log a$ is $(322\cdot103-86\cdot386)/103^2=-30/103^2$. It remains the maximizer by continuity on a neighbourhood. The independent comparison meets the fair-cube obstruction at $27/16$. The dependent comparison removes that obstruction on the stated interval. Proposition~\ref{prop-frankl-obstruction} shows that allowing every scalar pair law cannot take this two-union comparison as far as $63/40$. The ternary classification decides a universal statement about weights; Frankl's conjecture asks for the existence of a successful coordinate weight.
+
+\section*{Note on method}
+The mathematics and text were produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode (30 November and 2 December 2026), building also on a mathematical reading by Claude Opus 5.5 (Anthropic) at effort max (29 November 2026). The block classification received a separate statement-only proof from the same model on 2 December 2026. A separate reader reconstructed the mean-preserving grid argument from the earlier statement alone. After refinement to 512 grid intervals, two independent integer evaluations verified all admissible mixtures at both fields. The older two-rectangle certificates were also regenerated and replayed. The census regenerated each family through six points. Neither finite computation asserts control of unit activity for unbounded ground sets. Before posting, on 2 December 2026, Claude Opus~5.5 (Anthropic) at effort max proved the coupling lemma, the concavity lemma, the vertex reduction, the mixture formula and the dilution identity by hand, and recomputed the grid certificate over all 131,841 unordered node pairs with its own program (the admissible orbit pairs and the failed sign tests as printed). No human has checked this work. The text is dedicated to the public domain under CC0 1.0. The \href{\workbenchurl}{programs and certificates} and the \href{\recordurl}{permanent records} accompany it.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt plus 1pt}
+\bibitem{AHS} R.~Alweiss, B.~Huang and M.~Sellke, \emph{Improved lower bound for
+Frankl's union-closed sets conjecture}, Electron. J. Combin. \textbf{31}
+(2024), no.~3, P3.35.
+\href{https://doi.org/10.37236/12232}{doi:10.37236/12232};
+\href{https://arxiv.org/abs/2211.11731}{arXiv:2211.11731}.
+\bibitem{AST} E. Alt\i n\i\c{s}\i k, B. E. Sagan and N. Tu\u{g}lu, \emph{GCD matrices, posets, and nonintersecting paths}, Linear and Multilinear Algebra 53 (2005), 75--84. \url{https://arxiv.org/abs/math/0406155}.
+\bibitem{BB} D. Bhattacharjee and U. Bhattacharya, \emph{Attaining the entropy limit for union-closed families}, Zenodo, October 2026, description and certificate release. \url{https://zenodo.org/records/23645724}.
+\bibitem{BS} H.~Bruhn and O.~Schaudt, \emph{The journey of the union-closed sets
+conjecture}, Graphs Combin. \textbf{31} (2015), 2043--2074.
+\href{https://arxiv.org/abs/1309.3297v2}{arXiv:1309.3297v2}.
+\bibitem{boppana} R. B. Boppana, \emph{A useful inequality for the binary entropy function}, arXiv:2301.09664v1 (2023), unnumbered lemma in Sections 1 and 2. \url{https://arxiv.org/abs/2301.09664}.
+\bibitem{Brinkmann} G.~Brinkmann and R.~Deklerck, \emph{Generation of union-closed sets and
+Moore families}, J. Integer Sequences \textbf{21} (2018), Article 18.1.7.
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL21/Brinkmann/brink6.pdf}.
+\bibitem{Cambie} S.~Cambie, \emph{Better bounds for the union-closed sets conjecture using
+the entropy approach}, 2022, revised 2025.
+\href{https://arxiv.org/abs/2212.12500v2}{arXiv:2212.12500v2}.
+\bibitem{ChaseLovett} Z.~Chase and S.~Lovett, \emph{Approximate union closed conjecture}, 2022.
+\href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689}.
+\bibitem{Costa} S. Costa and A. Sadhu, \emph{Beyond Liu's 0.382709 threshold for the union-closed sets conjecture}, 2026, explicit frequency theorem. \url{https://arxiv.org/abs/2610.02295}.
+\bibitem{Damianou} P.~A. Damianou, \emph{Monic polynomials in $\mathbb Z[x]$ with roots in
+the unit disc}, Amer. Math. Monthly \textbf{108} (2001), no.~3, 253--257.
+\href{https://arxiv.org/abs/1507.02419}{arXiv:1507.02419}.
+\bibitem{Fischer} T. Fischer, \emph{Share at least half the numbers in a nontrivial LCM-closed set a nontrivial divisor?}, 2018, Conjecture 1 and equivalence theorem. \url{https://arxiv.org/abs/1808.09247}.
+\bibitem{Genc} E. U. Gen\c{c}, \emph{Three formally verified results on open problems surrounding Frankl's union-closed sets conjecture}, aiXiv:2611.03403 (29 November 2026), Section 4. \url{https://aixiv.online/abs/2611.03403}.
+\bibitem{Gendler} G.~Gendler, \emph{Partial results for union-closed conjectures on the
+weighted cube}, preprint, revised 4 November 2025.
+\href{https://arxiv.org/abs/2504.13347v3}{arXiv:2504.13347v3}.
+\bibitem{Gilmer} J.~Gilmer, \emph{A constant lower bound for the union-closed sets
+conjecture}, 2022.
+\href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055}.
+\bibitem{Jiang} Y.~Jiang, \emph{Entropy bounds and global couplings for union-closed
+families}, preprint, 2026.
+\href{https://arxiv.org/abs/2609.08291v1}{arXiv:2609.08291v1}.
+\bibitem{Liu} J.~Liu, \emph{Improving the lower bound for the union-closed sets
+conjecture via conditionally IID coupling}, 2023.
+\href{https://arxiv.org/abs/2306.08824}{arXiv:2306.08824}.
+Conference version: Proc. 58th Annual Conference on Information Sciences
+and Systems (CISS), 2024, 1--6,
+\href{https://doi.org/10.1109/CISS59072.2024.10480167}{doi:10.1109/CISS59072.2024.10480167}.
+\bibitem{Molchanov} I. Molchanov, \emph{Lectures on random sets and their applications in economics and finance}, 2012, pp.~24--25. \url{https://www.cemmap.ac.uk/wp-content/legacy/resources/molchanov_mc/lectures_sets.pdf}.
+\bibitem{Sawin} W.~Sawin, \emph{An improved lower bound for the union-closed set
+conjecture}, 2022, revised 2023.
+\href{https://arxiv.org/abs/2211.11504v3}{arXiv:2211.11504v3}.
+\bibitem{Yu} L.~Yu, \emph{Dimension-free bounds for the union-closed sets conjecture},
+Entropy \textbf{25} (2023), no.~5, 767.
+\href{https://doi.org/10.3390/e25050767}{doi:10.3390/e25050767};
+\href{https://arxiv.org/abs/2212.00658}{arXiv:2212.00658}.
+\bibitem{Zargar} M.~Zargar, \emph{The union-closed sets conjecture for non-uniform
+distributions}, preprint, 2023.
+\href{https://arxiv.org/abs/2305.19338v2}{arXiv:2305.19338v2}.
+\end{thebibliography}\end{document}

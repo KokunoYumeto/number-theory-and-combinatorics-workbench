@@ -1,0 +1,2 @@
+case=original N=256 atoms=33153 tested=413096622 failed=0
+case=extended N=256 atoms=33153 tested=413113134 failed=0
