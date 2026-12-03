@@ -1,0 +1,9 @@
+{
+ "format": 1,
+ "name": "number-theory-and-combinatorics-workbench",
+ "title": "Number theory and combinatorics",
+ "scope": "Perfect and Giuga numbers, sieves and prime factors, squarefree and b-free values, Euler products and their natural boundaries, and extremal combinatorics of set families.",
+ "msc": "11A25; 11N25; 11M41; 05D05",
+ "index": "https://github.com/KokunoYumeto/mathematics-workbenches",
+ "licence": "CC0-1.0"
+}
