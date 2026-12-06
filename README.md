@@ -12,7 +12,7 @@ A research workbench on questions about the integers (odd perfect numbers, Giuga
 | [WB-0136](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0136.md) | [Frankl's frequency inequality at positive tilt, after Gilmer and Sawin](https://hexagonmath.org/2612.00261) | deposited, version 1 | [`work/WB-0136/v1`](work/WB-0136/v1/README.md) |
 | [WB-0137](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0137.md) | [Size and counting bounds for Giuga-Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski](https://hexagonmath.org/2612.00263) | deposited, version 1 | [`work/WB-0137/v1`](work/WB-0137/v1/README.md) |
 | [WB-0138](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0138.md) | [A polynomial bound for the least prime factor of an odd perfect number with restricted exponents, after Fletcher, Nielsen, Ochem and Yamada](https://hexagonmath.org/2612.00265) | deposited, version 1 | [`work/WB-0138/v1`](work/WB-0138/v1/README.md) |
-| [WB-0153](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0153.md) | [Prescribed denominators in the Erdős–Straus equation](https://hexagonmath.org/2612.00536) | deposited, version 1 | [`work/WB-0153/v1`](work/WB-0153/v1/README.md) |
+| [WB-0153](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0153.md) | [For every shift c, the Erdős–Straus denominator (p+c)/4 fails for ≍ X/(log X)^{3/2} primes](https://hexagonmath.org/2612.00589) | deposited, version 1 | [`work/WB-0153/v1`](work/WB-0153/v1/README.md) |
 
 ## How this repository works
 
