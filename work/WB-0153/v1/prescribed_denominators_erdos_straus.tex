@@ -1,0 +1,765 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}\usepackage[round,authoryear]{natbib}\usepackage{booktabs}\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\title{Prescribed denominators in the Erd\H{o}s--Straus equation\thanks{AI-produced. The results were found and proved, and most of the text written, by instances of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode); Claude Opus~5.5 (Anthropic) at effort max checked it before posting and wrote the credits and the statement of the question;
+Claude Fable~5.2 (Anthropic) at effort max rewrote
+the abstract, the opening and the closing note; the closing section says who did what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0~1.0.}}
+\author{}\date{6 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a prime $p\equiv1\pmod{24}$ and a fixed $c\equiv3\pmod4$, prescribe the first denominator $K_c=(p+c)/4$ in the Erd\H{o}s--Straus equation $4/p=1/K_c+1/y+1/z$. We prove that, for every such $c$, composite $c$ included, the number of primes $p\le X$ for which no such $y,z$ exist is $\gg X/(\log X)^{3/2}$. Hence, by the upper bound $X(\log X)^{-1-k/2}$ for failure at $k$ shifts at once, which Math Discoveries proved in Lean, almost every prime missed at one shift is completed at any other. All but $O(X/(\log X)^{7/4-\epsilon})$ failures, and $O(X/(\log X)^{11/6-\epsilon})$ for prime $c$, are explained by a single odd quadratic character modulo $c$. For every $j\ge0$ some shift has $2^j$ such characters, each explaining failures of full order that no other explains; in prescribed residue classes we determine exactly which characters do so. Dahan found the character obstruction, the exact criteria at $c=3$ and $c=7$, and the order $X/(\log X)^{3/2}$ at $c=7$; at $c=3$ it follows from Iwaniec and from Fuchs, Hsu, Rickards, Schindler and Stange. Separately, smoothed averages of the divisor counts over integers with a fixed cofactor have remainders with joint exponent $1/4$, which is sharp; this uses Alp\"oge's theorem on the zeros of Dirichlet $L$-functions. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced this work and checked it in separate instances; Claude Opus~5.5 (Anthropic) at effort max checked the main proofs before posting; Claude Fable~5.2 (Anthropic) at effort max rewrote the abstract and opening. No human has checked it.
+\end{abstract}
+
+\section{From three unit fractions to two divisor counts}
+The Erd\H{o}s--Straus conjecture asserts that $4/n=1/x+1/y+1/z$ has a solution in positive integers for every $n\ge2$ (see \citealp{ET}). It reduces to primes, and identities going back to Mordell settle every prime outside six residue classes modulo $840$, all of them inside $p\equiv1\pmod{24}$ \citep[Section~1]{Dahan}. For a prime $p\ge5$ the least denominator $x$ of a solution satisfies $p/4<x\le3p/4$, so that $x=(p+c)/4$ with $0<c\le2p$ and $c\equiv-p\pmod4$ \citep[Proposition~2.5]{Dahan}; following Dahan, we call $c$ the \emph{shift}. A search that tries one fixed shift $c$ succeeds at $p$ exactly when $4/p-1/K_c$ is a sum of two unit fractions, where $K_c=(p+c)/4$. This paper counts the primes at which a fixed shift fails and asks which arithmetic explains the failures.
+
+So fix a shift $c\equiv3\pmod4$ and ask, for primes $p\equiv1\pmod{24}$, whether $4/p=1/K_c+1/y+1/z$ has a solution. Dahan found an obstruction to a solution by odd quadratic characters modulo $c$. We count the primes for which there is none. Theorem~\ref{thm-all-fixed-shift-orders} gives the lower bound of order $X/(\log X)^{3/2}$ at every shift, Corollary~\ref{cor-dominant-quadratic-shift} bounds the failures that no single character explains, and Corollary~\ref{cor-many-exclusive-character-obstructions} and Theorem~\ref{thm-exclusive-obstruction-classes} say which characters account for failures on their own. The section starts at shift three, where the criterion is a count $W(a)$ of pairs of divisors (Theorem~\ref{thm-prime-shell} and Proposition~\ref{prop-prime-shell-progressions}), and with the smoothed averages of $W$ over integers (Theorem~\ref{thm-shell} and Proposition~\ref{prop-shell-boundary}). The integer averages use Alp\"oge's theorem on the zeros of Dirichlet $L$-functions; the prime counts use unconditional sieves. Implied constants depend on all parameters fixed in each statement.
+
+For $a$ prime to three, attach to each positive divisor $d$ of $a$ the
+two labels $d$ and $4ad$ modulo three, with repetitions. Let $W(a)$ be
+the number of ordered pairs of these labels with opposite signs, where
+$1,2\pmod3$ have signs $+,-$. Suppose $p=4a-3>3$ is prime. Since
+$(p,a)=1$ and $p\equiv4a\pmod3$, the labels are precisely the residues
+of the divisors of $pa$. Any two such divisors $d,e$ with $3\mid d+e$
+give integers $y=pa(d+e)/(3e)$ and $z=pa(d+e)/(3d)$. Their reciprocals
+sum to $3/(pa)$, as required. Conversely, write $y=ku$, $z=kv$ with
+$(u,v)=1$. Then $3kuv=pa(u+v)$, so $u,v\mid pa$ and $3\mid u+v$.
+Thus $W(a)>0$ detects existence with the prescribed first denominator.
+This is the classical criterion for two unit fractions, applied to $3/(pa)$
+(see \citealp[Lemma~2.2]{Dahan}, who credits Huang and Vaughan); at a general
+shift it is the complete criterion of \citet[Theorem~2.6 and Corollary~2.7]{Dahan}.
+It counts ordered divisor pairs and several pairs can give the same
+solution. For example $a=4$, $p=13$ gives the divisors $1,2,4,13,26,52$.
+Four carry sign $+$ and two carry sign $-$, so $W(4)=16$.
+
+The average counts of all solutions, with first denominator allowed to
+vary, were studied by \citet[Theorem~1.1]{ET}. We calculate a smoothed
+sum over all integers $m$, under a fixed restriction on a cofactor of
+$a$. The identity $\sum_n\tau(n)^2n^{-s}=\zeta(s)^4/\zeta(2s)$, recorded by
+\citet[formula (A)]{Ramanujan}, underlies this calculation; the two residue
+labels supply a second Euler product.
+
+Let $\eta$ be the nonprincipal character modulo three. Let $\chi$ be
+trivial or the cubic character modulo seven with $\chi(3)=e^{2\pi i/3}$.
+Take a finite set of primes $S$ containing $2,3,5,7$. Consider positive
+integers $h\equiv1\pmod3$ whose prime divisors belong to $S$. Write
+$(m,S)=1$ when $m$ is prime to every element of $S$. Set
+$\tau(h)=\sum_{d\mid h}1$, $b(h)=\sum_{d\mid h}\eta(d)$. For
+$w\in C_c^\infty(0,\infty)$ and $X>0$ put
+\[
+ \begin{aligned}
+ H_h(X)&=\sum_{\substack{m\equiv1\ (6)\\(m,S)=1}}\chi(m)W(hm)w(m/X),&
+ \widehat w(s)&=\int_0^\infty w(t)t^{s-1}\,dt .
+ \end{aligned}
+\]
+Write $D_h(s)=\sum_{m\equiv1\ (6),\,(m,S)=1}\chi(m)W(hm)m^{-s}$ for the
+Dirichlet series of these coefficients, and set
+\[J_h(X)=\operatorname{Res}_{s=1} X^s\widehat w(s)D_h(s).\]
+
+\begin{theorem}\label{thm-shell}
+For every such $h$ and every $\varepsilon>0$,
+\[
+ H_h(X)=J_h(X)+O_{S,h,w,\varepsilon}(X^{1/4+\varepsilon})
+ \qquad(X\to\infty).
+\]
+For principal $\chi$, $J_h(X)$ is $X$ times a polynomial of degree at
+most three in $\log X$. For cubic $\chi$, it vanishes. If the two
+cofactors $h_1,h_2$ satisfy
+\[
+ b(h_1)^2/\tau(h_1)^2\ne b(h_2)^2/\tau(h_2)^2,
+\]
+then every nonzero $w\in C_c^\infty(0,\infty)$ also satisfies
+\[
+ \limsup_{X\to\infty}X^{-1/4}\max_{i=1,2}|H_{h_i}(X)-J_{h_i}(X)|>0.
+\]
+\end{theorem}
+
+\subsection{Boundary poles and prescribed-denominator failures}
+We state the remaining principal conclusions, separating the integer averages from the prime counts. Two independent rows mean cofactors satisfying the unequal-ratio condition in Theorem~\ref{thm-shell}. The integer averages use the generalized Riemann hypothesis for Dirichlet $L$-functions, announced as a theorem by \citet[p.~1]{Alpoge} and formalized in Lean by \citet{Lean}. The prime lower bounds use the theorem of Fuchs, Hsu, Rickards, Schindler and Stange on primes primitively represented by shifted quadratic forms \citep[Theorem~1.1 and Section~3.3, Lemma~3.6]{FHRSSt}, with its local conditions checked in the proofs; the prime upper bounds use Iwaniec's theorem \citep[Theorem~1(ii)]{Iwaniec} and Selberg's sieve.
+
+\begin{proposition}[Surviving boundary poles and logarithmic means]
+\label{prop-shell-boundary}
+Write $E_i=H_{h_i}-J_{h_i}$ for two independent rows and a common
+nonzero weight, and $M_i(s)=\int_1^\infty E_i(X)X^{-s-1}\,dX$ for its
+Mellin transform. The total order of the poles of $M_1$ and $M_2$ on
+$\Re s=1/4$, $|\Im s|\le T$, is $\gg T\log T$.
+If $M_i$ has a pole of order $k$ at $s_0=1/4+i\tau$, with leading
+Laurent coefficient $a_{-k}$, then
+\[
+ \limsup_{X\to\infty}\frac{|E_i(X)|}{X^{1/4}(\log X)^{k-1}}
+ \ge \frac{|a_{-k}|}{(k-1)!}.
+\]
+Moreover the upper logarithmic mean
+\[
+ \limsup_{Y\to\infty}\frac1Y\int_0^Y
+             \sum_i |e^{-y/4}E_i(e^y)|^2dy
+\]
+is at least the sum of the squared absolute residues of the simple
+poles of both rows, and is infinite if either row has a pole of higher order.
+\end{proposition}
+
+Take $p>3$ prime with $p\equiv1\pmod4$ and put $a=(p+3)/4$.
+Call the pair $(p,a)$ empty if $4/p-1/a$ is not a sum of two unit
+fractions. The criterion above shows that emptiness is exactly $W(a)=0$.
+The following results count distinct primes with this property.
+Theorem~\ref{thm-prime-shell} is known in substance. The equivalence of~(1) and~(2)
+is the exact criterion at shift three, Theorem~2.9(b) of \citet{DahanB}; see also
+Corollary~4.12 of \citet{Dahan}. Its equivalence with~(3) is unique factorization in
+the Eisenstein integers. The two-sided count follows from Theorem~1(ii) of \citet{Iwaniec}
+for the upper bound and Theorem~1.1 of \citet{FHRSSt} for the lower bound; the prior-work
+section of \citet{MathDisc} records it, citing Iwaniec's paper of 1972 and Fuchs et al.,
+and Proposition~4.14 of \citet{Dahan} gives the upper bound. We include the short proof,
+which Proposition~\ref{prop-prime-shell-progressions} refines.
+
+\begin{theorem}\label{thm-prime-shell}
+The following three conditions are equivalent:
+\begin{enumerate}
+\item $(p,a)$ is empty;
+\item every prime divisor of $a$ is $1\pmod 3$;
+\item $a=x^2+xy+y^2$ for some coprime integers $x,y$.
+\end{enumerate}
+Every empty pair has $p\equiv1\pmod {24}$. For an empty pair, the
+number of coprime $(x,y)\in\mathbb Z^2$ with $a=x^2+xy+y^2$ is
+$6\cdot2^{\omega(a)}$, where $\omega$ counts distinct prime factors. For fixed $m\ge1$ with
+$(m,6)=1$ and $(\ell(\ell+3),m)=1$, the number of empty pairs with
+$p\le X$ and $p\equiv\ell\pmod m$ is
+\[
+             \asymp_{m,\ell} X/(\log X)^{3/2}.
+\]
+In particular $m=1$ gives the order of the full exceptional count.
+These estimates are unconditional.
+\end{theorem}
+
+\begin{proposition}\label{prop-prime-shell-progressions}
+Let $(m,6)=(\ell,m)=1$. Suppose $h=(m,\ell+3)$ satisfies
+$(h,m/h)=1$, as it does for every squarefree $m$.
+If a prime $q\equiv2\pmod3$ divides $h$, the progression
+$p\equiv\ell\pmod m$ contains no empty pairs. Otherwise its empty count up to $X$ is
+$\asymp_{m,\ell}X/(\log X)^{3/2}$.
+\end{proposition}
+
+Let $c$ be any positive integer congruent to $3\pmod4$. For primes
+$p\equiv1\pmod{24}$ put $K_c=(p+c)/4$. Let $E_c(X)$ denote the
+set of such primes $p\le X$, $p>c$, for which $4/p$ admits no
+completion with first denominator $K_c$.
+
+Dahan found the obstruction behind these failures. If every prime factor of
+$K_c$ is a quadratic residue modulo a prime $q\mid c$ with $q\equiv3\pmod4$, there is no
+completion \citep[Theorems~4.7 and~4.8]{Dahan}; here $(p/q)=(K_c/q)=1$, so his
+Theorem~4.8(a) applies. More generally, a completion requires the
+subgroup of $G_c=(\mathbb Z/c\mathbb Z)^\times$ generated by the prime factors of $K_c$ to
+contain $-1$ or $-p$ \citep[Proposition~4.9]{Dahan}, and there are $2^{\omega(c)-1}$ odd
+quadratic characters modulo $c$ \citep[Proposition~4.10]{Dahan}. At $c=7$ he proved that
+the failures have order $X/(\log X)^{3/2}$ \citep[Theorem~4.15]{Dahan}. At $c=3$ this order
+follows from Theorem~1(ii) of \citet{Iwaniec} and Theorem~1.1 of \citet{FHRSSt}; it is
+part of Theorem~\ref{thm-prime-shell}.
+
+The upper bounds in Theorem~\ref{thm-all-fixed-shift-orders}, for one
+shift and for several, are Theorem~2 of \citet{MathDisc}, proved in Lean: a prime
+with no completion at $K_c$ fails their Type~II branch at $c$, which is Dahan's untwisted
+branch (coprime $d_1,d_2$ with $d_1d_2\mid K_c$ and $c\mid d_1+d_2$;
+\citealp[Corollary~2.7]{Dahan}). We prove the upper bound again because
+Corollary~\ref{cor-dominant-quadratic-shift} needs its proof. Three things in the prime
+counts are new here. The first is the lower bound for every $c$, which extends Dahan's
+construction at $c=7$ and his Proposition~4.16 from a prime divisor of $c$ to the
+squarefree part of $c$. The second, which follows from the first and Theorem~2 of
+\citet{MathDisc}, is the proportion statement. The third is the set of results on
+individual characters. We found no earlier statement of the integer averages
+(Theorem~\ref{thm-shell} and Proposition~\ref{prop-shell-boundary}) or of their converse
+in Section~5 (Proposition~\ref{prop-shell-converse}).
+
+\begin{theorem}\label{thm-all-fixed-shift-orders}
+For every such $c$, including composite $c$, one has
+\[
+ |E_c(X)|\asymp_c X(\log X)^{-3/2}.
+\]
+For any $k$ distinct fixed shifts $c_1,\ldots,c_k$ of this type,
+\[
+ |E_{c_1}(X)\cap\cdots\cap E_{c_k}(X)|
+       \ll_{c_1,\ldots,c_k} X(\log X)^{-1-k/2}.
+\]
+Consequently, among the primes missing the first specified denominator,
+the proportion missing all the other $k-1$ specified denominators is
+$O((\log X)^{-(k-1)/2})$. In particular either of two distinct
+choices completes the equation for a proportion tending to one of
+the other choice's failures.
+\end{theorem}
+
+\begin{corollary}\label{cor-dominant-quadratic-shift}
+Except for $O_{c,\epsilon}(X/(\log X)^{7/4-\epsilon})$ primes,
+a failure at $c$ occurs precisely because all primes dividing
+$K_c$ belong to the kernel of some odd quadratic character modulo
+$c$. For prime $c\equiv3\pmod4$ the exponent $7/4$ can be
+replaced by $11/6$. At $c=7$ the criterion has no exceptions on
+$p\equiv1\pmod{24}$ \citep[Theorem~2.9(b)]{DahanB}.
+\end{corollary}
+
+Write $R=\operatorname{rad}(c)$. For an odd quadratic character
+$\chi$ modulo $c$, let $F_\chi$ consist of the primes $p$ for which
+all prime divisors of $K_c$ have $\chi$-value one, always with
+$p>c$ and $p\equiv1\pmod{24}$. These primes miss the denominator
+$K_c$: the prime factors of $K_c$ generate a subgroup of $\ker\chi$,
+which contains neither $-1$ nor $-p$, because $\chi(-1)=-1$ and
+$\chi(p)=\chi(4K_c)=1$ \citep[Proposition~4.9]{Dahan}. Let
+$F_\chi^\circ$ exclude the union of all $F_\psi$ with $\psi\ne\chi$ an
+odd quadratic character modulo $c$.
+
+\begin{corollary}\label{cor-many-exclusive-character-obstructions}
+For any $j\ge0$ one fixed shift has $2^j$ distinct odd quadratic
+characters $\chi$, each accounting on its own for
+$\asymp_c X/(\log X)^{3/2}$ failures in $p\equiv1\pmod{24}$
+that lie in no other odd quadratic obstruction at that shift; that is,
+$|F_\chi^\circ(X)|\asymp_c X/(\log X)^{3/2}$.
+\end{corollary}
+
+\begin{theorem}\label{thm-exclusive-obstruction-classes}
+Fix a reduced class $a$ modulo $R$ with $a\equiv1\pmod{(3,R)}$,
+a squarefree $T$ coprime to $6c$, and a reduced class $b$ modulo $T$.
+On $p\equiv a\pmod R$, $p\equiv b\pmod T$, the count of
+$F_\chi^\circ$ through $X$ has order
+$X/(\log X)^{3/2}$ precisely when all the following conditions hold:
+\[
+ \begin{gathered}\chi(a)=1,\qquad
+ c\equiv7\pmod8\Longrightarrow\chi(2)=1,\\
+ c\equiv2\pmod3\Longrightarrow\chi(3)=1,\qquad
+ r\mid (T,b+c)\Longrightarrow\chi(r)=1\quad(r\text{ prime}).\end{gathered}
+\]
+When any condition fails, even $F_\chi$ is empty in the class.
+All implied constants may depend on these fixed data.
+\end{theorem}
+
+\begin{corollary}\label{cor-dominant-free-residue-criterion}
+On each progression of Theorem~\ref{thm-exclusive-obstruction-classes},
+the number of first-denominator failures has order $X/(\log X)^{3/2}$
+if at least one character passes the four tests. If none passes, it is
+$O_{c,\epsilon}(X/(\log X)^{7/4-\epsilon})$. The stronger exponent
+$11/6-\epsilon$ applies for prime $c$ in this second case.
+Without the auxiliary classes, $|F_\chi^\circ(X)|$ has order
+$X/(\log X)^{3/2}$ exactly when $\chi$ passes the forced-prime tests
+at $2$ and $3$.
+\end{corollary}
+
+\section{Proof overview}
+The proofs use two different consequences of the divisor identity, and this section explains their connection. For the integer averages, multiplicativity gives two Euler products with a common denominator at $2s$. Alp\"oge's theorem, the generalized Riemann hypothesis for Dirichlet $L$-functions, moves the Mellin contour to $1/4+\varepsilon$; independent numerator rows prevent cancellation at all boundary zeros, yielding the joint sharp exponent and the residue lower bounds. For primes, the identity $4/p=1/K_c+1/y+1/z$ asks whether signed products of divisor residues reach $-1$ in a finite unit group. Primitive quadratic norms supply a set of failures of the required size. Subgroups omitting $-1$ and the Selberg upper sieve control their total number, intersections, and the smaller exceptional sets not explained by a quadratic character. Finally, the individual shifted-form sequence allows prescribed residue classes to be imposed and determines which quadratic obstructions remain possible.
+
+\section{Euler products for fixed cofactors}
+Sections~3 and~4 prove Theorem~\ref{thm-shell}. We first calculate the exact Dirichlet series that governs each smoothed average.
+Write $L^{(S)}$ for a Dirichlet $L$-function with the Euler factors at $S$
+deleted, and set
+\[
+ P=L^{(S)}(s,\chi),\quad Q=L^{(S)}(s,\chi\eta),\quad
+ Z=L^{(S)}(2s,\chi^2).
+\]
+We claim that the meromorphic continuation of the series is
+\begin{equation}\label{eq:two}
+ D_h(s)=\frac{\tau(h)^2(P^4+Q^4)-2b(h)^2P^2Q^2}{Z}.
+\end{equation}
+Indeed when $a\equiv1\pmod3$ the two labels $d$ and $4ad$ of each divisor have the same sign.
+The two signs occur $\tau(a)+b(a)$ and $\tau(a)-b(a)$ times. Thus
+$W(a)=2(\tau(a)^2-b(a)^2)$. Both divisor functions are multiplicative
+and $(m,h)=1$. At $p\notin S$ put $t=\chi(p)p^{-s}$. The two local factors
+before projection onto $m\equiv1\pmod3$ are
+\[
+ \sum_{k\ge0}(k+1)^2t^k=\frac{1-t^2}{(1-t)^4},\qquad
+ \sum_{k\ge0}\Big(\sum_{j=0}^k\eta(p)^j\Big)^2t^k
+ =\frac{1-t^2}{(1-t)^2(1-\eta(p)t)^2}.
+\]
+The first is a differentiated geometric series. The second equals the
+first when $\eta(p)=1$ and equals $(1-t^2)^{-1}$ when $\eta(p)=-1$.
+Absolute convergence for $\Re s>1$ permits multiplication. The
+projector $(1+\eta(m))/2$ turns the first global product into
+$(P^4+Q^4)/(2Z)$. Divisor complementation gives $b(m)=\eta(m)b(m)$,
+so the same projection leaves $P^2Q^2/Z$ on the second term. This
+proves \eqref{eq:two}.
+
+At $h=1$ the numerator is $(P^2-Q^2)^2$. At either $h=4$ or $h=25$
+it is $9(P^4+Q^4)-2P^2Q^2$, since $b(4)=b(25)=1$. At $h=10$ it is
+$16(P^4+Q^4)$, since $b(10)=0$. Two coefficient rows in
+\eqref{eq:two} are linearly independent precisely under the displayed
+ratio condition. At a common zero of two independent numerators their
+linear combinations give $P^4+Q^4=P^2Q^2=0$, hence $P=Q=0$.
+
+\section{The boundary exponent}
+We prove both the quarter-power upper bound and the boundary-pole obstruction to a smaller joint remainder.
+Alp\"oge's theorem \citep[p.~1]{Alpoge}, the generalized Riemann hypothesis for Dirichlet $L$-functions, formalized as \texttt{LFunction\_eq\_zero\_re} by \citet{Lean}, applied to the
+primitive character underlying each function, puts its nontrivial zeros
+on $\Re s=1/2$. The removed Euler factors have no zeros for $\Re s>0$.
+It follows that $1/Z$ is holomorphic for $\Re s>1/4$. It has polynomial
+growth on strips a fixed distance beyond that boundary. For completeness,
+write $z=2s$ and remove the principal pole, when present, by replacing
+$L(z,\chi^2)$ by $(z-1)L(z,\chi^2)/(z+1)$. On a bounded chain of disks
+remaining in $\Re z>1/2$, join the point of interest to the Euler-product
+line $\Re z=2$ at the same fixed height $t_0$. Polynomial strip growth from the functional equation
+makes $C\log(3+|t_0|)-\log|L|$ positive harmonic on the chain, using
+the pole-removed function. At its anchor it is $O(\log(3+|\Im z|))$
+by absolute convergence. Harnack's inequality transfers this upper
+bound to the original point. The disks and constants may be chosen
+uniformly in height, with compact heights handled by continuity.
+The same polynomial bound follows for the reciprocal with the finitely
+many factors removed. Inverting the Mellin transform on $\Re s>1$
+and moving the line to $1/4+\varepsilon$ now gives the upper estimate
+of Theorem~\ref{thm-shell} by rapid vertical decay of $\widehat w$.
+The only pole crossed can be at one, of order at most four for principal
+$\chi$. For cubic $\chi$ neither numerator factor has a pole.
+
+To prove the lower estimate, fix two independent rows and a nontrivial
+zero $\rho$ of the primitive function for $\chi^2$, of order $r$.
+At $s_0=\rho/2$ both $P$ and $Q$ are nonzero by the same Dirichlet zero
+theorem, since $\Re s_0=1/4$. At least one row therefore has a pole of
+order $r$ at $s_0$. For each nonzero $w$, its Mellin transform is a
+nonzero entire function of exponential type, by the change of variables
+$t=e^u$ and compact support. It has $O_w(T)$ zeros counted with
+multiplicity in $|s|\le T$ by Jensen's formula centered at a point where
+it is nonzero. By contrast the zeros $\rho/2$ in that disk have total
+multiplicity $\gg T\log T$, by \citet[Theorem~1.1]{BMOR} for the cubic
+character and \citet[pp.~219--220]{HSW} for zeta. Thus for some $s_0$
+at least one product $\widehat w(s)D_h(s)$ has a pole, of order $k\ge1$.
+
+For that row, the Mellin transform over $X\ge1$ of $E_h=H_h-J_h$ with
+measure $X^{-s-1}dX$ agrees near $s_0$, by continuation, with
+$\widehat w(s)D_h(s)$ up to terms holomorphic there. In fact $H_h$
+vanishes for sufficiently small $X$, so omitting $X<1$ adds an entire
+term and the transform of $J_h$ on $X\ge1$ has poles only at one.
+The upper estimate already proved makes this integral convergent for
+$\Re s>1/4$. If $E_h(X)=o(X^{1/4})$, its absolute value at $s_0+u$ is
+$o(1/u)$ as real $u\downarrow0$: bound the finite $X$ portion and then
+use an arbitrarily small coefficient on the remaining tail.
+The pole instead gives magnitude asymptotic to a positive constant times
+$u^{-k}$. This contradiction proves the lower estimate.
+
+
+\begin{proof}[Proof of Proposition~\ref{prop-shell-boundary}]
+At $\rho/2$ the sum of surviving orders is at least
+$(\operatorname{ord}_\rho L(\cdot,\chi^2)-\operatorname{ord}_{\rho/2}\widehat w)_+$.
+The zero counts in the preceding proof give the first claim. Put
+$g_i(y)=e^{-y/4}E_i(e^y)$ for $y\ge0$. Its Laplace transform
+$G_i(z)=\int_0^\infty g_i(y)e^{-zy}dy$ is holomorphic on $\Re z>0$
+by the upper bound for every $\varepsilon>0$, and has the translated
+principal Laurent coefficients of the Mellin transform at its boundary.
+An eventual bound $|g_i(y)|\le M y^{k-1}$ gives
+$|a_{-k}|=\lim_{u\downarrow0}u^k|G_i(u+i\tau)|\le M(k-1)!$
+by elementary integration. This proves the second assertion.
+
+For a finite set of distinct frequencies, use the probability measure
+$ue^{-uy}dy$ on the positive half-line. The Gram matrix of their
+exponentials $e^{i\tau y}$ tends to identity as $u\downarrow0$,
+since the off-diagonal integrals are $u/(u-i(\tau-\tau'))$.
+The coefficients against $g_i$ are $uG_i(u+i\tau)$. They tend to
+the residues at simple poles, and their modulus diverges at a pole of
+higher order. The squared norm of the projection onto the finite span
+is the corresponding inverse-Gram quadratic form. Bessel's inequality,
+applied separately to each row, gives the claimed lower bound for the
+lower limit of the Abel means. The upper ordinary mean dominates this
+lower limit. Indeed, if $F(Y)=\int_0^Y\sum_i|g_i|^2$ has
+$F(Y)\le MY$ eventually, integration by parts bounds
+$u\int_0^\infty e^{-uy}dF(y)$ by $M+o(1)$.
+Take increasing finite frequency sets to finish the proof.
+\end{proof}
+
+\section{A converse and the prime condition}
+We show what the bounds of Theorem~\ref{thm-shell} imply about zeros, and note that they say nothing about individual primes, for which Theorem~\ref{thm-prime-shell} gives the exact criterion.
+The paired counts with independent rows detect the zero-free region
+used above.
+
+\begin{proposition}\label{prop-shell-converse}
+Let $\chi$ and $S$ be as in Theorem~\ref{thm-shell}, and let $h_1,h_2$
+be two cofactors with
+$b(h_1)^2/\tau(h_1)^2\ne b(h_2)^2/\tau(h_2)^2$. Suppose that for
+$i=1,2$, every nonzero $w\in C_c^\infty(0,\infty)$ and every
+$\varepsilon>0$ one has $H_{h_i}(X)=J_{h_i}(X)+O(X^{1/4+\varepsilon})$.
+Then every zero of $L(s,\chi^2)$ with $0<\Re s<1$ lies on $\Re s=1/2$;
+for trivial $\chi$ this is the Riemann hypothesis.
+\end{proposition}
+
+\begin{proof}
+The same Mellin continuation with a smooth bump
+supported sufficiently near one gives holomorphy of both $D_h$ for
+$\Re s>1/4$ away from one: at a specified point choose the bump to
+have nonzero Mellin transform. Were $L(\rho,\chi^2)=0$ with
+$1/2<\Re\rho<1$, the two independent numerators would vanish at
+$\rho/2$. In particular $P$ would vanish. Reflection in the functional
+equation of $L(s,\chi)$ then yields the zero $1-\rho/2$ of
+$L(s,\bar\chi)=L(s,\chi^2)$. Iteration $s\mapsto1-s/2$ produces distinct
+zeros converging to $2/3$ unless $\rho=2/3$. The latter is nonzero for
+zeta by the alternating series. For the chosen cubic character, on the
+positive real axis the imaginary part of $L(u,\chi)$ is $\sqrt3/2$ times
+\[
+ \sum_{n\ge0}\{(7n+3)^{-u}+(7n+4)^{-u}-(7n+2)^{-u}-(7n+5)^{-u}\}.
+\]
+Every bracket is strictly negative by convexity, and the grouped series
+converges by periodic cancellation. Its conjugate also is nonzero at
+$2/3$. Thus the right half of the strip is zero-free, and reflection and
+coefficient conjugation exclude noncritical zeros on the left as well.
+\end{proof}
+
+The smoothed sums range over $m$ irrespective of the primality of
+$4hm-3$. For a prime $p=4hm-3$ the exact criterion is
+Theorem~\ref{thm-prime-shell}. It depends on the factorization of
+$(p+3)/4$, not on $p$ modulo a fixed modulus
+(Proposition~\ref{prop-prime-shell-progressions}); for example, the
+quartic residue symbol of $3$ does not decide it. For the primes below, $(3/p)_4$ means the sign
+congruent to $3^{(p-1)/4}\pmod p$. Direct enumeration gives
+\[
+\begin{array}{c|rrrr}
+ p&1009&2689&3529&32089\\ \hline
+ (3/p)_4&-1&-1&1&1\\ W((p+3)/4)>0&\text{yes}&\text{no}&\text{no}&\text{yes}.
+\end{array}
+\]
+
+\section{Primes with no completion at the prescribed denominator}
+\label{sec:prime-shells}
+We prove the exact norm criterion at shift three and count its failures in admissible progressions.
+\begin{proof}[Proof of Theorem~\ref{thm-prime-shell}]
+One has $3\nmid a$, since otherwise $3\mid p$. The divisor $1$ of $pa$
+has positive sign. If $a\equiv2\pmod3$, then $p\equiv2\pmod3$ itself
+has negative sign. More generally any prime $q\equiv2\pmod3$ dividing
+$a$ supplies a negative divisor. If all its primes are $1\pmod3$,
+both $a$ and $p$ are $1\pmod3$ and every divisor of $pa$ has positive
+sign. This proves the first equivalence. In this case $a$ is odd and
+$a\equiv1\pmod6$, giving $p=4a-3\equiv1\pmod{24}$.
+
+Write $\omega_3=e^{2\pi i/3}$. In the Eisenstein integers the norm of
+$x-y\omega_3$ is $x^2+xy+y^2$. This ring is Euclidean for the norm:
+rounding the two lattice coordinates leaves errors in $[-1/2,1/2]$
+and squared distance at most $3/4$. A prime $q\equiv2\pmod3$ is inert,
+since $u^2+u+1$ has no root in $\mathbb F_q$. Thus $q$ dividing a norm
+forces $q\mid x,y$. A prime $q\equiv1\pmod3$ splits as
+$\pi_q\bar\pi_q$, since the polynomial has two distinct roots and the ring
+is a principal ideal domain. For $q^v\Vert a$ exactly one of
+$\pi_q^v,\bar\pi_q^v$ must divide a primitive representative: using both
+would put $q$ in its two coordinates. Conversely every independent choice
+of one full prime power above each $q$ gives a primitive representative.
+Unique factorization distinguishes the choices up to the six units.
+The ramified prime $3$ has already been excluded.
+
+Put $f=x^2+xy+y^2$. We have identified the exceptional primes exactly as
+the prime values $4f(x,y)-3>3$ with $(x,y)=1$. For the lower bound apply
+\citet[Theorem~1.1(1),(2)]{FHRSSt} with leading coefficient $1$,
+discriminant $-3$, $B=4$ and $A=-3$. The form is positive definite
+and primitive, $(1,2D)=1$, $(A,B)=1$ and $2\mid AB$.
+The stipulated progression satisfies $(m,2DB)=(m,\ell-A)=(m,\ell)=1$.
+For the upper bound allow every representation in
+\citet[Theorem~1(ii), p.~435]{Iwaniec}. The polynomial $4f-3$ has
+content one and independent first derivatives. Its positive definite
+homogeneous part precludes a rational linear factorization. The values
+at $(n,0)$ are unbounded and odd. Iwaniec's two discriminants are
+$-48$ and $(-48)(-3)=144$, as required. The bound for the unrestricted
+count applies to each progression.
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition~\ref{prop-prime-shell-progressions}]
+The first case forces $q\mid(p+3)/4$.
+In the second case apply the same primitive prime lower bound to
+$4hf(x,y)-3$ in the progression $\ell\pmod {m/h}$. Here $(4h,3)=1$,
+$(m/h,2D\cdot4h)=1$ and $(\ell+3,m/h)=1$. Every represented prime
+$p>3$ is $-3\equiv\ell\pmod h$, so satisfies the full congruence.
+Its cofactor $hf(x,y)$ has only split prime factors: the two coordinates
+are coprime and a factor $3$ would force $p=3$. The upper bound follows
+from Theorem~\ref{thm-prime-shell}.
+\end{proof}
+
+\citet[Corollary~4.12 and Propositions~4.13--4.14]{Dahan} gives the
+shift-three obstruction, the integer count and the prime upper bound.
+His Theorem~4.15 gives the two-sided order at shift seven.
+\citet[p.~27]{Dahan} notes that at $c\equiv3\pmod8$ the choice $B=4$
+would need $f(U,V)$ odd, which Theorem~1.1(2) of \citet{FHRSSt} cannot
+impose. For shift three, every nonzero pair modulo two has
+$x^2+xy+y^2\equiv1$, so coprime coordinates already give odd values,
+and $B=4$ supplies the prime lower bound directly.
+\citet[Theorem~2.9(b)]{DahanB} gives the exact criteria at shifts three
+and seven. \citet[Prior work]{MathDisc} records the two-sided
+shift-three count, and its Theorem~2 treats simultaneous failure at
+fixed shifts. What is added here is the refinement to progressions in
+Proposition~\ref{prop-prime-shell-progressions}. The sieve
+counts each prime once, regardless of the $6\cdot2^{\omega(a)}$ choices.
+
+Call a prime $p>3$ with $p\equiv1\pmod4$ eligible, and call $(p,a)$
+occupied if it is not empty. Among eligible primes the occupied count is
+$\pi(X;4,1)-\#\{p\le X:(p,(p+3)/4)\text{ is empty}\}$ and is
+asymptotic to $X/(2\log X)$ by the prime number theorem in progressions.
+For example, $p=73$ has $a=19$, so it is empty at $a$; choosing $20$
+instead gives $4/73=1/20+1/210+1/30660$.
+Exact enumeration through $10^6$ gives $39\,175$ eligible primes,
+of which $4\,540$ are empty and $34\,635$ admit a completion. For each
+eligible prime the enumeration program compares the divisor labels, the
+factorization of $a$ and the list of all coprime $(x,y)$ with
+$a=x^2+xy+y^2$; for each occupied pair it also checks that the $y,z$ it
+finds satisfy $1/y+1/z=3/(pa)$. These results leave open
+the existence of a solution for every prime when the first denominator varies.
+\section{Every fixed first denominator and their intersections}
+We combine a primitive norm lower bound with a finite-group sieve to treat every fixed shift and their intersections.
+Section~2 gives the idea. The completion criterion is Dahan's
+\citep[Theorem~2.6 and Corollary~2.7]{Dahan}, and the lower-bound
+construction extends his at $c=7$
+\citep[Theorem~4.15 and Proposition~4.16]{Dahan} from a prime divisor of
+$c$ to its squarefree part. The upper bound is Theorem~2 of
+\citet{MathDisc}, proved there with an involution lemma and the large
+sieve after \citet[Lemma~4.2 and Theorem~4.3]{Dahan}; we prove it again
+through subgroups of $G_c$, with an auxiliary prime that keeps the
+exceptional prime factors from costing a power of $\log X$, because
+Corollary~\ref{cor-dominant-quadratic-shift} needs that proof.
+\begin{proof}[Proof of Theorem~\ref{thm-all-fixed-shift-orders}]
+Write $N=pK_c$. Since $p>c$ and $(4,c)=1$, both $p$ and $K_c$ are
+units modulo $c$. The equation for the remaining denominators is
+$c/N=1/b+1/e$, equivalently $(cb-N)(ce-N)=N^2$ with positive
+factors. Thus a completion exists exactly when the products
+$\prod_{q\mid N}q^{j_q}$ with $-v_q(N)\le j_q\le v_q(N)$
+include $-1$ in $G_c=(\mathbb Z/c\mathbb Z)^\times$. Indeed these
+products in $G_c$ are the residues of $t/N$ for positive $t\mid N^2$.
+If $t/N=-1$ in the group, then $b=(t+N)/c$ and
+$e=(N^2/t+N)/c$ are positive integers.
+
+For the lower bound let $d$ be the squarefree part in $c=du^2$.
+It is positive, $d\equiv c\pmod8$, and $D=-d$ is a negative odd
+fundamental discriminant. The quadratic character $\chi_D$ factors
+modulo $c$ and $\chi_D(-1)=-1$. Put
+$f(x,y)=x^2+xy+(d+1)y^2/4$. Primitive values of $f$ have no inert
+prime factors. For odd unramified inert primes, reduction of $f=0$
+has no nonzero vector over the residue field. At an inert 2 the
+reduction is $x^2+xy+y^2$, again nonzero at all three primitive
+pairs. Let $s$ be the product of $4$ if $c\equiv7\pmod8$ and
+$3$ if $c\equiv2\pmod3$, with an absent factor understood as one.
+All primes of $s$ split for $D$. At a forced 2, $D\equiv1\pmod8$.
+At a forced 3, $3\nmid u$ and $D\equiv1\pmod3$.
+In particular $(c,4s)=1$.
+
+Count the primes $p=4sf(x,y)-c$ with $(x,y)=1$.
+Primes $p>c$ give $(K_c,c)=1$ and hence exclude ramified primes
+from $K_c=sf(x,y)$. Every prime factor of $K_c$ belongs to
+$\ker\chi_D$, and so does $p$ since $p\equiv 4K_c\pmod c$.
+The signed products therefore miss $-1$. We can impose
+$p\equiv1\pmod{24}$ at full order. If $c\equiv7\pmod8$ the
+factor $4\mid s$ gives $p\equiv1\pmod8$; if $c\equiv3\pmod8$,
+then $2$ is inert, so $s$ and $f$ are odd and $p\equiv1\pmod8$.
+If $c\equiv2\pmod3$, then $3\mid s$ gives $p\equiv1\pmod3$.
+If $3\mid d$, then $p>c$ forces $f\ne0\pmod3$; completing
+the square modulo 3 gives $f\equiv1\pmod3$. Here
+$s\equiv1\pmod3$, so $p\equiv1\pmod3$. In the remaining cases
+apply Theorem~1.1(2) of \citet{FHRSSt} with modulus 3 and residue 1.
+Indeed $3\nmid 2D(4s)$ and $3\nmid1+c$. In the automatic cases
+use part~(1). The leading coefficient is one, $B=4s$ is even,
+$A=-c\ne0$, $D$ is nonsquare and the form is primitive positive
+definite. The theorem counts distinct primes and supplies the
+claimed lower bound in each case.
+
+For the upper bound it suffices to use factors of $K_c$.
+Call a residue class frequent if it occurs at least $|G_c|$ times
+among the prime factors of $K_c$ counted with multiplicity.
+The subgroup $H$ generated by all frequent classes lies in the
+signed products: every group element it generates is a product
+of powers of the distinct generators, each with exponent from
+zero to its order minus one. Disjoint occurrences in those
+classes supply the required prime powers. In a failure
+$-1\notin H$, so the index of $H$ is even. If the index is two,
+one factor outside $H$, together with the available factors in
+$H$, would represent $-1$. Thus every factor lies in $H$.
+Otherwise its index is at least four and there are at most
+$M_c=|G_c|^2$ factors outside $H$, counting multiplicity.
+
+To bound the latter case without a growing logarithmic factor,
+choose an auxiliary prime $v$ coprime to every $c_i$ and so
+large that $M_{c_i}/(v-1)<1/4$ for all $i$. An exceptional
+factor other than $v$ occupies one of at most $M_{c_i}$ reduced
+classes modulo $v$. For each shift choose $H$ and a set of at
+most $M_{c_i}$ such classes, with no exceptions in the index-two
+case. There are finitely many choices independent of $X$. For
+this choice, let $\mathcal P_i$ be the primes outside $H$
+modulo $c_i$ and outside the chosen classes modulo $v$, omitting
+the finite set of primes dividing $2v\prod_i c_i
+\prod_{i<j}(c_i-c_j)$. Its fixed-class density $\delta_i$ is
+$1/2$ in the index-two case. In the other cases the Chinese
+remainder theorem gives
+$\delta_i\ge(3/4)(1-M_{c_i}/(v-1))>1/2$.
+A counted prime $p$ avoids $0\pmod q$ for $q<p$ and
+avoids $-c_i\pmod q$ for $q\in\mathcal P_i$. These are distinct
+for a given $q$ after the finite exclusions. Remove also all
+$q\le k+2$. The number of forbidden classes for the interval
+sieve is $\nu(q)=1+\sum_i\mathbf1_{\mathcal P_i}(q)$. Mertens'
+theorem in fixed progressions gives
+$\prod_{q\le z}(1-\nu(q)/q)\asymp(\log z)^{-(1+\sum_i\delta_i)}$,
+where the omitted primes carry no restriction.
+
+For precision, the Selberg upper sieve for an interval
+(\citealp[Theorem~30 and Lemma~29]{TaoSieveNotes}) bounds its sifted count
+by $X/G(z)+O(\sum_{e,f\le z}\nu([e,f]))$, where
+$G(z)=\sum_{n\le z}\mu^2(n)\prod_{q\mid n}\nu(q)/(q-\nu(q))$.
+The error is $O_\varepsilon(z^{2+\varepsilon})$ since
+$\nu(n)\le(k+1)^{\omega(n)}$ for squarefree $n$.
+To bound $G(z)$ from below, truncate its Euler product first at
+$w=z^\epsilon$ with small fixed $\epsilon>0$. Under its normalized
+positive product weights the expected log of the selected divisor
+equals $\sum_{q\le w}\nu(q)\log q/q\ll_k\log w$.
+Thus at least half its weight has divisor at most $z$, by Markov's
+inequality. Its full weight is $\asymp(\log z)^{1+\sum_i\delta_i}$.
+Taking $z=X^{1/4}$, accounting for $p\le z$ trivially, and adding
+over the finitely many choices proves the upper bound. Division by
+the single-shift lower bound gives the assertion about proportions.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor-dominant-quadratic-shift}]
+An index-two $H$ avoiding $-1$ is the kernel of an odd quadratic
+character. It contains $4$, so if it contains all the prime factors
+of $K_c$ it also contains $p\equiv4K_c\pmod c$. The remaining
+cases have index at least four, and our choice of $v$ can make
+the loss in their density smaller than any positive $\epsilon$.
+When $c$ is prime with $c\equiv3\pmod4$, four does not divide
+$|G_c|$, and a remaining even index is at least six.
+For $c=7$, $K_c$ is even. Using one factor 2 with signed
+exponents $-1,0,1$ produces the three squares $4,1,2$ modulo 7.
+For any nonsquare factor $q\mid K_c$ the residue $-q^{-1}$
+is one of these squares, so the two distinct factors represent
+$-1$. If all factors are squares, also $p\equiv4K_c$ is a
+square. This proves the exact criterion.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor-many-exclusive-character-obstructions}]
+Take $c=3\prod_{i=1}^j r_i$ with distinct primes
+$r_i\equiv1\pmod{24}$. All its odd quadratic characters are
+precisely $\chi_{-d}$ for $d=3\prod_{i\in J}r_i$ as
+$J$ ranges over the subsets of $\{1,\ldots,j\}$. Every such $d$ is $3\pmod8$
+and divisible by 3. In the proof of Theorem~\ref{thm-all-fixed-shift-orders} take this $d$,
+$B=4$ and $A=-c$. Its primitive norm is odd and a nonzero
+square modulo 3 when the prime value exceeds $c$. Every prime
+factor of $K_c$ then lies in this individual kernel, with the
+same lower order. Two distinct nontrivial quadratic characters
+are independent over $\mathbb F_2$; their common kernel has
+index four. When all prime factors of $K_c$ lie in that
+intersection, the same interval sieve with no auxiliary
+exceptions gives $O_c(X/(\log X)^{7/4})$. Subtract the finite
+union of pair intersections and use the upper bound of Theorem~\ref{thm-all-fixed-shift-orders}.
+\end{proof}
+
+Dahan's exact criterion at shifts three and seven is
+Theorem~2.9(b) of \citet{DahanB}. Part~(a) of that theorem is
+the group fact behind the prime case of Corollary~\ref{cor-dominant-quadratic-shift}: at a prime
+shift $c\equiv3\pmod4$ a subgroup of $G_c$ omits $-1$ exactly when it lies in the
+kernel of the Legendre symbol. The upper bounds of
+Theorem~\ref{thm-all-fixed-shift-orders} already follow from Theorem~2 of
+\citet{MathDisc}, which counts primes at which
+the Type~II (untwisted) branch fails. The subgroup proof above also
+quantifies the failures unexplained by any odd quadratic character.
+Dahan describes the reach of the earlier shift-seven lower bound
+immediately after Corollary~4.17 of \citet{Dahan}. The squarefree
+part of a general composite shift supplies one odd quadratic
+character compatible with both 2 and 3. Intersections of failures
+at two or more shifts have only an upper bound here.
+\section{Which individual obstructions occur in a specified progression?}
+We impose the local residue conditions on each quadratic kernel and prove that the compatible kernels occur exclusively at full order.
+\begin{proof}[Proof of Theorem~\ref{thm-exclusive-obstruction-classes}]
+An odd quadratic character of an odd modulus is induced by
+$\chi_D$ of negative odd fundamental discriminant $D=-d$, $d\mid R$.
+This follows either from the fundamental-discriminant classification
+or by multiplying the local Legendre symbols. Thus $\chi(a)$ is
+defined by the class modulo $R$. The displayed conditions are
+necessary because $p\equiv4K_c\pmod c$, and $2,3$ or $r$ divides
+$K_c$ in each of the indicated cases.
+
+Set $s=4^{\mathbf1_{c\equiv7(8)}}3^{\mathbf1_{c\equiv2(3)}}$ and
+$h=\prod_{r\mid(T,b+c)}r$. Every prime of $sh$ splits in the
+quadratic field of discriminant $D$. Choose a prime $w\nmid6cT$
+in the class $a(4sh)^{-1}\bmod R$ by Dirichlet's theorem. It also
+splits, since the prescribed class has character one. Put
+$B=4shw$, $A=-c$. We count primes $p=Bn-c$ with $n$ odd, prime
+to $D$, composed entirely of split primes. For this purpose use
+the individual sifted sequence in Section~3.3 and Lemma~3.6 of
+\citet{FHRSSt}, for the principal form of discriminant $D$.
+Take their auxiliary integer equal to $1$ and the residue of $1$
+modulo their $Q$. This pair is admissible by their Theorem~2.4
+applied to the primitive representation of $1$ by the principal
+form. Their $Q$ is supported on $2D$ and contains every odd
+$q\mid d$ by Table~1 (valuation of the discriminant one and
+auxiliary valuation zero). In particular $n\equiv1\bmod q$ there.
+The coprimality $(B-c,QB)=1$ holds because $(B,c)=1$, $B$ is even
+and every odd prime of $Q$ divides $c$. In their notation $n\in
+\mathcal M$ implies $(n,2D)=1$, including when $2$ splits.
+Their allowed prime set away from $2D$ is precisely the split primes.
+
+It remains to specify the external progression in that lemma.
+Include each $q\mid R$ with $q\nmid d$ and prescribe
+$p\equiv a\pmod q$. Include each $r\mid T/h$ and prescribe
+$p\equiv b\pmod r$. Also include $3$ with residue $1$ if
+$3\nmid d$ and $c\not\equiv2\pmod3$, merging repeated conditions
+at $3$. Each modulus here is prime to $2DB$. In the combined
+reduced class $l\bmod m$ one has $(l+c,m)=1$: at divisors of $R$
+this follows from $(a,R)=1$, at $r\mid T/h$ from the definition of
+$h$, and at the additional $3$ from $3\nmid1+c$. Thus these
+are exactly the admissible external conditions of Section~3.3.
+At $q\mid d$ our choice of $w$ and $n\equiv1\pmod q$ give
+$p\equiv a\pmod q$; at $r\mid h$ the required class is $-c$.
+If $3\mid d$, the class modulo $R$ gives $p\equiv1\pmod3$;
+if $3\mid s$, then $p\equiv-c\equiv1\pmod3$. At $2$,
+$4\mid s$ or else $c\equiv3\pmod8$ and $shwn$ is odd.
+Thus $p\equiv1\pmod8$. All fixed parameters satisfy the logarithmic
+size condition of Lemma~3.6 eventually, and its positive lower
+bound counts distinct primes, each with $K_c=shwn$ supported on
+the chosen kernel. Two distinct quadratic kernels have intersection
+of index four. The fixed-progression upper sieve in the proof of
+Corollary~\ref{cor-many-exclusive-character-obstructions} removes
+only $O_c(X/(\log X)^{7/4})$ primes in their pairwise intersections.
+Theorem~\ref{thm-all-fixed-shift-orders} supplies the matching upper bound.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor-dominant-free-residue-criterion}]
+Apply Theorem~\ref{thm-exclusive-obstruction-classes} and
+Corollary~\ref{cor-dominant-quadratic-shift}. To realize a compatible
+character without auxiliary restrictions take $a=1$ and $T=1$.
+\end{proof}
+
+\section*{Method and records}
+We record the production and distinguish the finite controls from the analytic counting theorems.
+
+\emph{Who found, proved and wrote what.} The results were found and proved,
+and the text first written, by instances of GPT-6 Astra (OpenAI), ChatGPT Pro
+mode, in a run on Connes's programme. On 2 December 2026 they supplied the two
+cofactor identities behind Theorem~\ref{thm-shell} and the converse
+(Proposition~\ref{prop-shell-converse}). On 3 December the same model extended
+the cofactor criterion and proved the lower bounds of Theorem~\ref{thm-shell}
+and Proposition~\ref{prop-shell-boundary}; one instance supplied the argument
+for the logarithmic mean, and another checked the Euler products and the
+converse. The prime results followed later on 3 December, as the run's ledger
+records: Theorem~\ref{thm-prime-shell} and
+Proposition~\ref{prop-prime-shell-progressions} by 18:15 UTC,
+Theorem~\ref{thm-all-fixed-shift-orders} and
+Corollaries~\ref{cor-dominant-quadratic-shift}
+and~\ref{cor-many-exclusive-character-obstructions} by 19:00 UTC, and
+Theorem~\ref{thm-exclusive-obstruction-classes} and
+Corollary~\ref{cor-dominant-free-residue-criterion} by 19:45 UTC. Further
+instances checked them against the sources and by direct enumeration.
+
+\emph{Checks in the writing run.} On 4 December 2026, a separate instance of GPT-6 Astra (OpenAI), ChatGPT Pro mode, reconstructed the nine main statements before reading their proofs, then refereed the whole current text against the primary inputs; a further whole-text reading examined the exposition.
+
+\emph{Computations.} The delivered exact-enumeration program and its five inputs were rerun in a separate initially empty folder, reproducing all seven recorded outputs. These finite tests check divisor residues, primitive representations and completion identities; they do not establish the asymptotic sieve estimates or a solution for every prime.
+
+\emph{Check before posting.} Before posting, Claude Opus~5.5 (Anthropic) at effort max compared the statements with the texts of Dahan (arXiv:2608.24035v2: Section~1, Proposition~2.5, Lemma~2.2, Theorem~2.6, Corollary~2.7, Lemma~4.2, Theorems~4.3, 4.7, 4.8 and~4.15, Propositions~4.9, 4.10, 4.14 and~4.16, p.~27; arXiv:2611.08717v1, Theorem~2.9) and of Math Discoveries (edition~3 of 30 November 2026, Theorem~2, its key lemma and its prior-work section), and followed the proofs of Sections~1, 3, 4 and~6 to~8; it checked the Selberg-sieve upper bounds, the lower bounds taken from Fuchs, Hsu, Rickards, Schindler and Stange, the upper bound taken from Iwaniec, Proposition~\ref{prop-shell-converse} and the proof of Proposition~\ref{prop-shell-boundary} only through their stated steps. A separate instance of Claude Opus~5.5 (Anthropic) at effort max, given this paper and the cited texts of Dahan and Math Discoveries, then read it in full; the problems it found were corrected by hand. It confirmed Dahan's numbering at every cited place (including Corollaries~4.12 and~4.17 and Proposition~4.13), the table of Section~5, the counts and examples of Sections~1 and~6, the Euler product of Section~3 coefficient by coefficient, and, numerically for $p\le10^6$, the criterion at $c=7$ and the tests at $2$ and $3$.
+
+\emph{The changes of 5 December, and records.} On 5 December 2026 Claude Opus~5.5 (Anthropic) at effort max, after reading Dahan's two papers and Math Discoveries' page at the cited places, wrote the sentences and paragraphs that say which statements were known and whose they are (in Section~1 and at the end of Section~7) and a new abstract, and named the free denominators of Section~1 so that $c$ always denotes the shift. Claude Fable~5.2 (Anthropic) at effort max then rewrote the abstract, the opening of Section~1, the two paragraphs of credits there and this note, and Claude Opus~5.5 (Anthropic) at effort max checked every new sentence against the statements, the proofs and the cited texts. After the separate reading, Claude Opus~5.5 (Anthropic) at effort max also wrote the statement of the question in the first paragraph of Section~1 and the lead-in to the proof of Theorem~\ref{thm-all-fixed-shift-orders}, which points to Section~2 and names the sources of its methods; gave the converse of Section~5 the form of Proposition~\ref{prop-shell-converse}, with its proof unchanged; removed from Section~5 a sentence that treated individual primes as undecided, which Theorem~\ref{thm-prime-shell} decides, and a paragraph on a strategy for every prime; and corrected the credits at the end of Section~6, defined the terms used there and in Proposition~\ref{prop-shell-boundary}, and moved the definition of $F_\chi$ before Corollary~\ref{cor-many-exclusive-character-obstructions}. No other statement or proof was changed. No human has checked this paper. Text and code
+are dedicated to the public domain under CC0 1.0.
+The \href{\workbenchurl}{workbench} and \href{\recordurl}{permanent index}
+give the tests and records.
+
+\renewcommand{\bibfont}{\footnotesize}\setlength{\bibsep}{1pt}
+\begin{thebibliography}{9}
+\bibitem[Dahan(2026b)]{DahanB} B. Dahan, Composite witness sieves, Kneser--Plancherel containers, and the exponent $5/7$ for the Erd\H{o}s--Straus conjecture, arXiv:2611.08717v1, Theorem~2.9, pp.~14--15. \url{https://arxiv.org/abs/2611.08717}.
+\bibitem[Math Discoveries(2026)]{MathDisc} Math Discoveries, Erd\H{o}s--Straus: a sieve bound on the Type II branch, edition~3, 30 November 2026, Theorem~2 and Prior work. \url{https://mathdiscoveries.org/results/erdos-straus-type-ii}.
+\bibitem[Dahan(2026a)]{Dahan} B. Dahan, Sieve dimension and search depth for the Erd\H{o}s--Straus conjecture, $n\equiv1\pmod{24}$, arXiv:2608.24035v2, Sections~2 and~4.2. \url{https://arxiv.org/abs/2608.24035v2}.
+\bibitem[Fuchs et~al.(2026)]{FHRSSt} E. Fuchs, C. Hsu, J. Rickards, D. Schindler and K. E. Stange, Primes represented by shifted quadratic forms: on primitivity and congruence classes, \emph{Acta Arithmetica} 222 (2026), 371--391, Theorem~1.1; the individual sifted sequence is Section~3.3 and Lemma~3.6 of the author preprint arXiv:2504.20289v1. \url{https://doi.org/10.4064/aa250502-24-10}; \url{https://arxiv.org/abs/2504.20289v1}.
+\bibitem[Iwaniec(1974)]{Iwaniec} H. Iwaniec, Primes represented by quadratic polynomials in two variables, \emph{Acta Arithmetica} 24 (1974), 435--459, Theorem~1(ii). \url{https://doi.org/10.4064/aa-24-5-435-459}.
+\bibitem[Alp\"oge(2026)]{Alpoge} L. Alp\"oge, announcement of the Riemann hypothesis and Dirichlet generalized Riemann hypothesis, 20 November 2026, p.~1. \url{https://alpo.ge/remark.pdf}.
+\bibitem[Sernau et~al.(2026)]{Lean} L. Sernau, colleagues at Anthropic, and Claude, \emph{GRH for Dirichlet $L$-functions, in Lean 4}, 25 November 2026, \texttt{grh/src/Statements.lean} and \texttt{grh/src/Main.lean}, commit 72fead10. \url{https://github.com/lsernau/grh-lean}.
+\bibitem[Bennett et~al.(2021)]{BMOR} M. A. Bennett, G. Martin, K. O'Bryant, and A. Rechnitzer, Counting zeros of Dirichlet $L$-functions, \emph{Mathematics of Computation} 90 (2021), 1455--1482, Theorem~1.1. \url{https://doi.org/10.1090/mcom/3599}.
+\bibitem[Elsholtz and Tao(2013)]{ET} C. Elsholtz and T. Tao, Counting the number of solutions to the Erd\H os--Straus equation on unit fractions, \emph{Journal of the Australian Mathematical Society} 94 (2013), 50--105, Theorem~1.1. \url{https://doi.org/10.1017/S1446788712000468}.
+\bibitem[Hasanalizade et~al.(2022)]{HSW} E. Hasanalizade, Q. Shen, and P.-J. Wong, Counting zeros of the Riemann zeta function, \emph{Journal of Number Theory} 235 (2022), 219--241. \url{https://doi.org/10.1016/j.jnt.2021.06.032}.
+\bibitem[Ramanujan(1915)]{Ramanujan} S. Ramanujan, Some formul{\ae} in the analytic theory of numbers, \emph{Messenger of Mathematics} 45 (1915), 81--84, formula (A). \url{https://ramanujan.sirinudi.org/Volumes/published/ram17.html}.
+\bibitem[Tao(2015)]{TaoSieveNotes} T. Tao, 254A, Notes 4: Some sieve theory, 21 January 2015, Lemma~29 and Theorem~30. \url{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}.
+\end{thebibliography}
+\end{document}
