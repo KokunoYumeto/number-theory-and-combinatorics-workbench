@@ -1,0 +1,69 @@
+{
+  "snapshot": {
+    "path": "drafts/08_E_SP_STABILITY/AUDIT_WAITING_PAPERS_20261206_E_SP_STABILITY.tex",
+    "sha256": "a127615c5e2d9ef3b5165b65b2a56ff354b8a8de25a6c045bd5efabe8c443038",
+    "provisional_for_final_citation_locations": true
+  },
+  "occurrences": [
+    {
+      "line": 44,
+      "manuscript_key": "mazon",
+      "global_key": "stability-mazon",
+      "scope": "PublishedPDF: Proposition2.1,p9;Theorem2.13andProposition2.14,p14;Theorem4.1andfullproof,pp28–29;Theorem4.7andfullproof,pp34–35. MedianCheeger/perimeter/coarea scope and circle/interval jump conventions matched. Sourceaudit records the needed signchoice inTheorem4.1 and the signed-square/absolutevalue repair inTheorem4.7; nullsets omitted inCorollary2.15 do not affect the nontriviallevel use."
+    },
+    {
+      "line": 45,
+      "manuscript_key": "discussion",
+      "global_key": "stability-discussion",
+      "scope": "Surviving primary Reddit correction sections3–4, especially rendered lines194–226, personally opened: dForga question; sharp circle inequality coefficient1/4 and single-arc equality examples; corrected proof and verification credited to The Clankers. Only the surviving statement, outline and credit were read; deleted full proof and Lean companion not inspected."
+    },
+    {
+      "line": 47,
+      "manuscript_key": "discussion",
+      "global_key": "stability-discussion",
+      "scope": "Surviving primary Reddit correction sections3–4, especially rendered lines194–226, personally opened: dForga question; sharp circle inequality coefficient1/4 and single-arc equality examples; corrected proof and verification credited to The Clankers. Only the surviving statement, outline and credit were read; deleted full proof and Lean companion not inspected."
+    },
+    {
+      "line": 51,
+      "manuscript_key": "notice",
+      "global_key": "stability-notice",
+      "scope": "Historical original record published2October2025; retained metadata includes the5August2026 correction/provenance notice. CurrentHTTP410tombstone confirms removal30October2026. Original authors and notice matched; full originalPDF unavailable. This source supports historical metadata/correction only, not a theorem premise. Correctedproof attribution comes from the surviving Reddit correction."
+    },
+    {
+      "line": 51,
+      "manuscript_key": "maintained",
+      "global_key": "stability-maintained",
+      "scope": "Collection version2026.08.07.4,published7August2026; retained archival metadata identifies Proof_of_Sharp_L1_Stability_on_the_Circle.pdf. CurrentHTTP410tombstone confirms removal30October2026. Full proofPDF unavailable and notread; historical advertisedMD5 is not a downloaded-filehash. Sharp prior theorem and examples checked separately in the surviving Reddit correction. No mathematical premise rests on this unavailable text."
+    },
+    {
+      "line": 154,
+      "manuscript_key": "fmpsob",
+      "global_key": "stability-fmpsob",
+      "scope": "Theorem1.1,p2 of authorfinal; definitions and dimensionn>=2 onp1. Publishermetadata confirmsJFA244(1)(2007),315–341. Contextual critical BV Sobolev quantitativeinequality, not an input to the one-dimensional proof; fullexternalproof not audited."
+    },
+    {
+      "line": 157,
+      "manuscript_key": "xiang-zhao",
+      "global_key": "stability-xiang-zhao",
+      "scope": "arXiv:2611.31854v1,24November2026; arithmeticmean definitionspp1–3;Theorem4.2(i),p41;completep=1proofpp42–43 read by root and noneditingreferee; sourceauditor independentlyreadstatement and proofstart. Finitepath ordinaryinequality and its central two-level extremizers; contextonly, not median deficitstability or its equalityclassification."
+    },
+    {
+      "line": 193,
+      "manuscript_key": "mazon",
+      "global_key": "stability-mazon",
+      "scope": "PublishedPDF: Proposition2.1,p9;Theorem2.13andProposition2.14,p14;Theorem4.1andfullproof,pp28–29;Theorem4.7andfullproof,pp34–35. MedianCheeger/perimeter/coarea scope and circle/interval jump conventions matched. Sourceaudit records the needed signchoice inTheorem4.1 and the signed-square/absolutevalue repair inTheorem4.7; nullsets omitted inCorollary2.15 do not affect the nontriviallevel use."
+    },
+    {
+      "line": 196,
+      "manuscript_key": "mazon",
+      "global_key": "stability-mazon",
+      "scope": "PublishedPDF: Proposition2.1,p9;Theorem2.13andProposition2.14,p14;Theorem4.1andfullproof,pp28–29;Theorem4.7andfullproof,pp34–35. MedianCheeger/perimeter/coarea scope and circle/interval jump conventions matched. Sourceaudit records the needed signchoice inTheorem4.1 and the signed-square/absolutevalue repair inTheorem4.7; nullsets omitted inCorollary2.15 do not affect the nontriviallevel use."
+    },
+    {
+      "line": 382,
+      "manuscript_key": "mazon",
+      "global_key": "stability-mazon",
+      "scope": "PublishedPDF: Proposition2.1,p9;Theorem2.13andProposition2.14,p14;Theorem4.1andfullproof,pp28–29;Theorem4.7andfullproof,pp34–35. MedianCheeger/perimeter/coarea scope and circle/interval jump conventions matched. Sourceaudit records the needed signchoice inTheorem4.1 and the signed-square/absolutevalue repair inTheorem4.7; nullsets omitted inCorollary2.15 do not affect the nontriviallevel use."
+    }
+  ]
+}

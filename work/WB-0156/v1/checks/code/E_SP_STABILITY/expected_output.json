@@ -1,0 +1,153 @@
+{
+  "arithmetic": "exact integers and fractions",
+  "families": [
+    {
+      "all_assertions_pass": true,
+      "cells": 4,
+      "circle_equality": 625,
+      "circle_first_equality": 45,
+      "integer_cost_checksums": [
+        2416,
+        1584,
+        2000,
+        4000
+      ],
+      "interval_equality": 195,
+      "interval_first_equality": 25,
+      "profiles": 625,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "all_assertions_pass": true,
+      "cells": 8,
+      "circle_equality": 1796,
+      "circle_first_equality": 52,
+      "integer_cost_checksums": [
+        444240,
+        334128,
+        397312,
+        655360
+      ],
+      "interval_equality": 192,
+      "interval_first_equality": 16,
+      "profiles": 65536,
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "all_assertions_pass": true,
+      "cells": 12,
+      "circle_equality": 1221,
+      "circle_first_equality": 39,
+      "integer_cost_checksums": [
+        4060944,
+        3244928,
+        3744144,
+        5668704
+      ],
+      "interval_equality": 97,
+      "interval_first_equality": 9,
+      "profiles": 531441,
+      "values": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "all_assertions_pass": true,
+      "cells": 16,
+      "circle_equality": 154,
+      "circle_first_equality": 18,
+      "integer_cost_checksums": [
+        421328,
+        316656,
+        380928,
+        524288
+      ],
+      "interval_equality": 22,
+      "interval_first_equality": 4,
+      "profiles": 65536,
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "all_assertions_pass": true,
+      "cells": 8,
+      "circle_equality": 391,
+      "circle_first_equality": 27,
+      "integer_cost_checksums": [
+        32096,
+        23680,
+        28512,
+        46656
+      ],
+      "interval_equality": 63,
+      "interval_first_equality": 9,
+      "profiles": 6561,
+      "values": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "historical_four_family_profiles": 663138,
+  "negative_controls": {
+    "circle_quarter_indicator": [
+      "1/4",
+      "1/4",
+      "2"
+    ],
+    "false_monotone_only_interval_class_rejected": true,
+    "false_three_sixteenths_circle_coefficient_rejected": true,
+    "false_unimodal_only_circle_class_rejected": true,
+    "interval_central_half_indicator": [
+      "1/2",
+      "1/2",
+      "2"
+    ]
+  },
+  "scope": "Finite exhaustive controls; no claim to a proof for all BV functions.",
+  "selection_counterexample": {
+    "false_interchange_rejected": true,
+    "integral_of_minima": "7/10",
+    "levelwise_minima": [
+      "3/10",
+      "2/5"
+    ],
+    "minimum_of_integral": "4/5",
+    "starts": [
+      "0",
+      "1/20",
+      "3/20",
+      "3/10",
+      "1/2",
+      "11/20",
+      "13/20",
+      "4/5"
+    ],
+    "window_integrals": [
+      "3/10",
+      "1/4",
+      "7/20",
+      "1/5",
+      "1/5",
+      "1/4",
+      "3/20",
+      "3/10"
+    ]
+  }
+}

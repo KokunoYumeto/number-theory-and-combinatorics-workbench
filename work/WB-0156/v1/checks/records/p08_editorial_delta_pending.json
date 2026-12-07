@@ -1,0 +1,10 @@
+{
+  "draft_sha256": "a127615c5e2d9ef3b5165b65b2a56ff354b8a8de25a6c045bd5efabe8c443038",
+  "abstract_count_approx": 178,
+  "status": "draft; final current-audit provenance remains pending fresh proof/comparison and referee",
+  "mathematical_statements_changed": false,
+  "profile_statement_moved_to_section1": true,
+  "known_coarea_proof_replaced_with_exact_citation": true,
+  "credit_correction": "Clankers authored corrected sharp bound; historical four authors separated",
+  "primary_access_limits": "Zenodo metadata only; surviving Reddit correction read"
+}

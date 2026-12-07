@@ -1,0 +1,18 @@
+{
+  "tex_sha256": "72a74bc37d89c1efe19938f09c420037b6fa26605872efd9b4565b4d6d412feb",
+  "pdf_sha256": "c5e9c3faee66951d59fbee1876150ebbd93c0344a3900278359fadd95128f9d0",
+  "pages": 9,
+  "abstract": "Mazón's median Cheeger characterization gives the sharp Poincaré inequality on a circle, and The Clankers' public correction answers dForga's stability question with the optimal coefficient. Building on these results, we classify every function attaining equality in that stability estimate and prove a sharper bound from the numbers and measures of its superlevel components. On the unit circle, one equality class consists of functions with connected nontrivial superlevel sets and extreme plateaux of measure at least one quarter. A second consists of four alternating constant quarters, with both high values at least both low values. These families include positive-deficit equality cases and functions that are not step functions. On an interval, the corresponding classification contains monotone functions with long extreme plateaux and three-step functions whose central half is an extremum. The proof minimizes two median errors on one cut shared by all levels, and identifies every loss in the resulting estimate. Produced and checked by GPT-6 Astra (ChatGPT Pro mode; effort setting unavailable), with earlier checks attributed to Claude Opus 5.5 at effort max; no human has checked it.",
+  "abstract_words": 178,
+  "abstract_matches_deposit": true,
+  "author_empty": true,
+  "formal_statements": 12,
+  "proof_environments": 9,
+  "referee_release_pending": false,
+  "main_statements": 4,
+  "visual_status": "PASS",
+  "postfreeze_comparison": "PASS",
+  "status": "posting-ready",
+  "assembled_utc": "2026-12-07T00:05:53.492667+00:00",
+  "referee_release_receipt": "records/p08_final_release_referee_receipt.json"
+}

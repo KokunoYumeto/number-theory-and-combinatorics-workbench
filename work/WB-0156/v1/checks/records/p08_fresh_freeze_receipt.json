@@ -1,0 +1,23 @@
+{
+  "artifact": "/workspace/scratch/26bba572f9b0/audit_work/records/p08_fresh_independent.md",
+  "sha256": "3cef90ff58c7573a23bc0ca63f4e9bce571141b4eea801c4b8029a6b73c6bc4d",
+  "bytes": 30065,
+  "words_approx": 4220,
+  "frozen_at_utc": "2026-12-06T23:55:31.019072+00:00",
+  "mode": "0o444",
+  "status": "Complete independent proof of all four supplied statements; no unresolved gap identified.",
+  "target_proof_access_before_freeze": false,
+  "external_sources_consulted": [],
+  "human_check_claimed": false,
+  "formal_verification_claimed": false,
+  "statement_inputs": [
+    {
+      "file": "p08_statement_only_input.tex",
+      "sha256": "58ad94423b48d80192eea36332be6aeb984b282805e259b00f4c157b58fc4d3a"
+    },
+    {
+      "file": "p08_additional_profile_statement.tex",
+      "sha256": "2f7807934dd1e103d7a7d1eb17cb9100e13c0057c7ac19dd5dc4e171b26f6f55"
+    }
+  ]
+}

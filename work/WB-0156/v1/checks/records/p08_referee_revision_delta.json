@@ -1,0 +1,13 @@
+{
+  "reviewed_utc": "2026-12-06T23:54:54.770768+00:00",
+  "status": "PASS_REVISED_DELTA_NOT_FINAL_RELEASE",
+  "tex_sha256": "a127615c5e2d9ef3b5165b65b2a56ff354b8a8de25a6c045bd5efabe8c443038",
+  "report_bytes": 7161,
+  "report_sha256": "0cb935d926bb5133902c4b71e570998347adb131c22dfcb374494acd20f3986f",
+  "all12_formal_statements_byte_identical": true,
+  "proof_environments": 9,
+  "required_remaining": [
+    "final current-audit provenance after reconstruction/comparison",
+    "exact final build/visual evidence"
+  ]
+}

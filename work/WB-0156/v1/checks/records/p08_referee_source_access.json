@@ -1,0 +1,195 @@
+{
+  "paper": "E_SP_STABILITY",
+  "reader": "nonediting referee GPT-6 Astra (ChatGPT Pro mode; reasoning effort not exposed)",
+  "date_utc": "2026-12-06T23:52:10.259440+00:00",
+  "queries": [
+    {
+      "engine": "system2",
+      "query": "\"Poincaré\" \"stability\" \"circle\" \"equality\" L1"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Quantitative stability\" \"Poincaré\" \"Kokuno\""
+    },
+    {
+      "engine": "system2",
+      "query": "\"The Clankers\" \"21843491\""
+    },
+    {
+      "engine": "system1",
+      "query": "\"Poincaré\" \"L1\" \"stability\" circle equality classification",
+      "recency_days": 365
+    },
+    {
+      "engine": "system1",
+      "query": "\"Poincaré-Wirtinger\" \"equality\" \"quarter\"",
+      "recency_days": 365
+    },
+    {
+      "engine": "system1",
+      "query": "\"circle\" \"unimodal\" \"Poincaré\" \"stability\""
+    },
+    {
+      "engine": "system1",
+      "query": "site:hexagonmath.org \"Poincaré\" \"circle\""
+    },
+    {
+      "engine": "system1",
+      "query": "site:arxiv.org \"L1\" \"Poincaré\" \"stability\""
+    },
+    {
+      "engine": "system2",
+      "query": "site:hexagonmath.org \"Poincaré\" \"stability\" \"median\""
+    },
+    {
+      "engine": "system2",
+      "query": "\"Sharp Poincaré-Wirtinger Inequalities on Finite Graphs\""
+    }
+  ],
+  "sources": [
+    {
+      "id": "reddit-correction",
+      "url": "https://www.reddit.com/r/LLMmathematics/comments/1n1ptv3/hey_saw_your_conjectures_heres_my_shot_at_proving/",
+      "ref": "turn861274444view2",
+      "exact_locator": "Correction sections3–4, fetchedlines194–226",
+      "access": "primary full web text opened/read; no local original copy",
+      "mathematics_checked": "Exact sharp1/4median/stabilitystatement, arcindicatorsharpness, nestedcoreproofidea; correctedproofcreditThe Clankers",
+      "complete_external_proof_read": false,
+      "sha256": null
+    },
+    {
+      "id": "historical-notice",
+      "url": "https://zenodo.org/records/17247282",
+      "refs": [
+        "turn734715769search1",
+        "turn834916310search1"
+      ],
+      "access": "indexed primary landingnotice read; origin unavailable",
+      "locator": "Correction and provenance notice dated5August2026",
+      "use": "Originalnamedauthors retained; falsecommonsinglearcselection disclaimed; repairedproofdirectedtomaintainedrecord",
+      "sha256": null
+    },
+    {
+      "id": "clankers-collection",
+      "url": "https://zenodo.org/records/21843491",
+      "refs": [
+        "turn834916310search0",
+        "turn817663165search0"
+      ],
+      "access": "indexed primary record metadata read; API and directPDFHTTP410 Gone",
+      "metadata": {
+        "author": "The Clankers",
+        "title": "Monthly Mathematics Conjectures: Open Problems, Evidence, and Complete Results",
+        "record_created": "2026-08-07",
+        "standalone_filename": "Proof_of_Sharp_L1_Stability_on_the_Circle.pdf",
+        "advertised_size": "333.7kB",
+        "advertised_md5": "14dcc2343bb03add26f1dccfc6ecf8ad"
+      },
+      "download_success": false,
+      "complete_proof_read": false,
+      "sha256": null
+    },
+    {
+      "id": "xiang-zhao2026",
+      "url": "https://arxiv.org/pdf/2611.31854",
+      "version": "2611.31854v1",
+      "version_date": "2026-11-24",
+      "authors": [
+        "Chenghao Xiang",
+        "Fayou Zhao"
+      ],
+      "title": "Sharp Poincaré–Wirtinger Inequalities on Finite Graphs",
+      "access": "actual primary PDF downloaded and exact relevantstatement/proofread",
+      "bytes": 551294,
+      "sha256": "bed9f7c176890efae3f4e430e9ef02a32093da7283c91d2856058abfde9e36ba",
+      "pages_read": [
+        1,
+        2,
+        40,
+        41,
+        42,
+        43
+      ],
+      "exact_locator": "Theorem4.2(i),printedpp41–43, complete p=1argument",
+      "scope": "Finitepath arithmetic-mean ordinaryinequality and itscentral twolevel extremizers; no claimedcontinuummedianstabilityclassification",
+      "full_paper_read": false
+    },
+    {
+      "id": "croce-dacorogna2003",
+      "url": "https://arxiv.org/pdf/1005.0197",
+      "ref": "turn617621190view1",
+      "access": "primaryPDFtheoremtextopened/read",
+      "exact_locator": "Theorem1.1,p1",
+      "scope": "p>1 periodicSobolevnormratio undernonlinearintegralconstraint, notmedianBVstability",
+      "full_proof_read": false,
+      "sha256": null
+    },
+    {
+      "id": "brandolini-etal2016",
+      "url": "https://arxiv.org/abs/1410.0676",
+      "ref": "turn997485034view1",
+      "access": "primaryabstractopened/read",
+      "scope": "HermiteNeumanneigenvalue/equalityforconvexplanarsets",
+      "full_proof_read": false,
+      "sha256": null
+    },
+    {
+      "id": "mazon2022-personal-referee-read",
+      "url": "https://doi.org/10.1007/s13324-022-00729-y",
+      "access": "personally read actual publishedPDF obtained by sourceworker; no extra download byreferee",
+      "bytes": 502569,
+      "sha256": "166f2d2e2ee11105ea25571c1e7fb80a81f21c76fde9354ac5cfc4e6326a39d8",
+      "pages_read": [
+        9,
+        14,
+        28,
+        29,
+        34,
+        35
+      ],
+      "exact_locators": [
+        "Proposition2.1",
+        "Theorem2.13",
+        "Proposition2.14",
+        "Theorem4.1 andproof",
+        "Theorem4.7 andproof"
+      ],
+      "scope": "coarea/circle-normalization; medianCheegercharacterization; actualsquaredmedianerror andcorrectvabs(v)repair",
+      "source_proof_nuance": "Theorem4.1p29 omitschoosingsignofnonzero minimizertoensurepositivepartnonzero. Replaceu by−u ifneeded; theoremunchanged."
+    }
+  ],
+  "origin_failures": [
+    {
+      "url": "https://zenodo.org/api/records/21843491",
+      "error": "HTTP Error410: Gone"
+    },
+    {
+      "url": "https://zenodo.org/api/records/17010427",
+      "error": "HTTP Error410: Gone"
+    },
+    {
+      "url": "https://zenodo.org/api/records/21801365",
+      "error": "HTTP Error410: Gone"
+    },
+    {
+      "url": "https://zenodo.org/records/21843491/files/Proof_of_Sharp_L1_Stability_on_the_Circle.pdf?download=1",
+      "error": "HTTP Error410: Gone"
+    }
+  ],
+  "mathematical_coverage_limit": "No fullproofread of unavailableClankersPDF; primaryRedditexacttheorempluscompletecurrentmanuscriptaudit. No assertionofglobalnovelty fromsearchabsence.",
+  "later_personal_origin_metadata_reads": {
+    "zenodo17247282_response.html": {
+      "bytes": 32964,
+      "sha256": "199c6c969e1f2801a8822fdc60b60a4d9a57c97ef2016dd667c833578964c309",
+      "fields_read": "retainedcitation/title/authors; removaldate2026-10-30; originalpublicationdate/version",
+      "full_external_proof_recovered": false
+    },
+    "zenodo21843491_response.html": {
+      "bytes": 102880,
+      "sha256": "6fb43987970b5efcf97f1d1435907ff1140ac0d96a0135ac9fb6579a82d290f5",
+      "fields_read": "retainedcitation/title/authors; removaldate2026-10-30; originalpublicationdate/version",
+      "full_external_proof_recovered": false
+    }
+  },
+  "later_updated_utc": "2026-12-06T23:55:24.784993+00:00"
+}

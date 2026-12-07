@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[left=26mm,right=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\dist}{\operatorname{dist}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\title{All equality cases in sharp $L^1$ stability on the circle and interval\thanks{AI-produced. The results were found, proved and written by
+GPT-6 Astra (OpenAI), ChatGPT Pro mode. The present revision was checked
+by separate instances of that model. Earlier checks are attributed to Claude
+Opus~5.5 (Anthropic) at effort max. The closing paragraph specifies the
+checks and their limits. No human has checked this text. To the extent
+that any rights exist in it, they are dedicated to the public domain
+under CC0~1.0.}}
+\author{}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Maz\'on's median Cheeger characterization gives the sharp Poincar\'e inequality on a circle, and The Clankers' public correction answers dForga's stability question with the optimal coefficient. Building on these results, we classify every function attaining equality in that stability estimate and prove a sharper bound from the numbers and measures of its superlevel components. On the unit circle, one equality class consists of functions with connected nontrivial superlevel sets and extreme plateaux of measure at least one quarter. A second consists of four alternating constant quarters, with both high values at least both low values. These families include positive-deficit equality cases and functions that are not step functions. On an interval, the corresponding classification contains monotone functions with long extreme plateaux and three-step functions whose central half is an extremum. The proof minimizes two median errors on one cut shared by all levels, and identifies every loss in the resulting estimate. Produced and checked by GPT-6 Astra (OpenAI), ChatGPT Pro mode, with earlier checks attributed to Claude Opus~5.5 at effort max; no human has checked it.
+\end{abstract}
+
+\section{The stability problem}
+For a half-circle indicator the variation counts two jumps. Consequently
+a half-circle step of height one has variation two and distance one half
+from the constants. The sharp median Poincar\'e inequality on the circle
+is a special case of Maz\'on's Cheeger characterization
+\citep[Proposition~2.14 and Theorem~4.1]{mazon}.\footnote{In the proof
+of the cited Theorem~4.1, choose the sign of a nonzero minimizer so that
+its positive part is nonzero before selecting a positive superlevel.
+Also, the perimeter-zero conclusion in Corollary~2.15 includes null as
+well as conull sets. These small corrections leave the variational
+characterization unchanged.} The stability question arose in dForga's August 2025 discussion
+\citep{discussion}. The public correction credits The Clankers with the
+sharp coefficient $1/4$ and a nested-level proof
+\citep[correction, Section~3]{discussion}. It also records equality for
+indicators of arcs of length between one quarter and one half. Kokuno,
+Miroku, Maya and Kais\=o are the authors named on the historical note,
+whose later notice directs readers to the corrected work
+\citep{notice,maintained}; they are not credited here as the authors of
+that correction. The cited Zenodo records retain historical metadata,
+but their full-text files are no longer available. The surviving public
+correction states the sharp theorem; a complete proof also follows below
+from our stronger profile estimate.
+
+Our contribution is that profile estimate and the complete circle and
+interval equality classifications. The calculation uses separate median
+errors on a single cut, so the geometry of all the levels is respected.
+Write $\T=\R/\mathbb Z$, with Lebesgue measure of total mass $1$. A half-circle is an arc of length $1/2$, with endpoints irrelevant to all assertions. For real $f\in BV(\T)$, set
+\[
+ D(f)=\inf_{c\in\R}\int_{\T}|f-c|,
+ \qquad V(f)=|Df|(\T),\qquad E(f)=V(f)-4D(f).
+\]
+Thus $V(f)$ counts both jumps of the indicator of a proper arc. Define
+\[
+ \mathcal S=\{a+(b-a)\one_I:a\le b,\ I\text{ a half-circle}\},
+ \qquad \delta(f)=\inf_{S\in\mathcal S}\|f-S\|_1.
+\]
+Constants belong to $\mathcal S$. Each constant $a$ is the $L^1$ limit of $a+\varepsilon\one_I$ as $\varepsilon\downarrow0$, so removing constants does not change the infimum; for a constant input, however, the infimum would no longer be attained.
+
+\begin{theorem}[Sharp inequality and sharp stability]\label{thm-stability-main}
+For every real $f\in BV(\T)$,
+\begin{equation}\label{eq-stability-main}
+ D(f)\le\frac{V(f)}4,
+ \qquad
+ \delta(f)\le\frac{E(f)}4=\frac{V(f)}4-D(f).
+\end{equation}
+The infimum defining $\delta(f)$ is attained. Equality in the first inequality holds exactly for the functions in $\mathcal S$. The coefficient $1/4$ in the second inequality cannot be decreased, even for indicators of single arcs.
+\end{theorem}
+
+The distance in the second inequality measures how much of the variation
+can remain after the best constant and the best two-valued approximation
+have both been paid for. In particular, a positive deficit can give equality.
+
+Call a nonconstant function \emph{circularly unimodal} if almost every nontrivial strict superlevel set is a single arc. A nontrivial level means a height between $\essinf f$ and $\esssup f$.
+
+\begin{theorem}[All stability equality cases on the circle]\label{thm-stability-equality}
+Equality $\delta(f)=E(f)/4$ holds precisely for constants and the union of these two classes, up to equality almost everywhere:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item\label{it-stability-unimodal} $f$ is circularly unimodal and, writing $a=\essinf f<b=\esssup f$,
+\[
+ |\{f=a\}|\ge\frac14,\qquad |\{f=b\}|\ge\frac14.
+\]
+\item\label{it-stability-quarters} On four consecutive arcs $J_0,J_1,J_2,J_3$ of length $1/4$, the function takes constant values $h_0,l_0,h_1,l_1$, respectively, where
+\[
+ \min(h_0,h_1)\ge\max(l_0,l_1).
+\]
+\end{enumerate}
+The two classes can overlap. The second class includes $\one_{J_0\cup J_2}$, which has two antipodal high quarters.
+\end{theorem}
+
+The interval analogue uses the fixed midpoint rather than a movable cut. For $J=(0,1)$ put
+\[
+ D_J(f)=\inf_c\int_J|f-c|,\quad V_J(f)=|Df|(J),\quad
+ \delta_J(f)=\inf_{a,b\in\R}\int_J
+ \left|f-a\one_{(0,1/2)}-b\one_{(1/2,1)}\right|.
+\]
+Here $V_J$ contains no boundary jumps.
+
+\begin{theorem}[The interval]\label{thm-stability-interval}
+For every real $f\in BV(0,1)$,
+\begin{equation}\label{eq-stability-interval}
+ D_J(f)\le\frac{V_J(f)}2,
+ \qquad \delta_J(f)\le\frac{V_J(f)}2-D_J(f).
+\end{equation}
+Both coefficients $1/2$ are sharp, and the infima are attained. Equality in the first inequality holds exactly for the functions constant on each half. Equality in the second holds exactly for constants and the following functions:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item a monotone function whose minimum and maximum plateaux each have length at least $1/4$;
+\item a function taking values $a,c,b$ on the first quarter, middle half and last quarter, with either $c\ge\max(a,b)$ or $c\le\min(a,b)$.
+\end{enumerate}
+The monotone functions may be increasing or decreasing.
+\end{theorem}
+
+The stronger bound retains the entire component profile. For a nonconstant
+$f\in BV(\T)$, put $a=\essinf f$, $b=\esssup f$, and, for almost every
+$t\in(a,b)$,
+\[
+ E_t=\{f>t\},\qquad q(t)=|E_t|,\qquad
+ s(t)=\min(q(t),1-q(t)),\qquad k(t)=\tfrac12\Per(E_t).
+\]
+Thus $k(t)$ is the number of arc components; the integrals below vanish
+for a constant function.
+
+\begin{theorem}[A sharper profile bound]\label{thm-stability-profile}
+With the preceding notation,
+\begin{equation}\label{eq-stability-profile}
+ \delta(f)\le
+ \int_{\{k=1\}}\min(s,\tfrac12-s)\,dt
+ +\int_{\{k\ge2\}}s\,dt
+ =\frac{E(f)}4-\mathcal R(f),
+\end{equation}
+where
+\begin{equation}\label{eq-stability-remainder}
+ \mathcal R(f)=
+ \int_{\{k=1\}}(\tfrac12-2s)_+\,dt
+ +\int_{\{k\ge2\}}(\tfrac{k}2-2s)\,dt\ge0.
+\end{equation}
+The integrals are over nontrivial levels. In particular this proves the stability inequality in Theorem~\ref{thm-stability-main}.
+\end{theorem}
+
+For comparison, the functional asymmetry estimate of Fusco, Maggi and
+Pratelli concerns the critical Sobolev embedding on Euclidean space in
+dimension at least two \citep[Theorem~1.1]{fmpsob}. Here the distance
+is an $L^1$ error on a one-dimensional compact space and the bound is
+linear in the deficit. The recent finite-path inequality of
+\citet[Theorem~4.2(i)]{xiang-zhao} instead measures deviation from the
+arithmetic mean; it does not assert stability toward the two-half
+approximants considered here.
+\section{Proof overview}
+
+Coarea decomposes the variation into the perimeters of the strict superlevel sets. A proper finite-perimeter set on a circle has an even number $2k$ of endpoints, and its median contribution is the smaller of its measure and its complement's measure. The ordinary inequality is therefore immediate at each level.
+
+Stability needs a single half-circle for the whole function. Only connected level sets with measures between one quarter and three quarters constrain this choice. The smaller ones form a nested core $U$; the larger ones form a nested enclosure $V$. Their geometry gives a half-circle $U\subset I\subset V$. One may either cut off the other heights or choose a median separately on each half. The latter description exposes every possible loss and gives the equality classification. The exceptional equality family comes from two-component half-measure levels: equality forces each half-circle to meet them in exactly a quarter, which means antipodal invariance. On an interval the midpoint already fixes the two halves, so the same calculation uses the number of interior boundary points.
+
+\section{Layer cake, coarea, and the sharp inequality}
+
+This section establishes the one-dimensional identities used throughout, including their validity for functions with jumps.
+
+\begin{lemma}[Median and layer-cake identities]\label{lem-stability-median}
+Let $A$ have finite positive measure $L$ and let $f$ be real and integrable on $A$. Put $q_A(t)=|A\cap\{f>t\}|$. Then
+\begin{equation}\label{eq-stability-median}
+ D_A(f):=\inf_c\int_A|f-c|
+ =\int_{\R}\min(q_A(t),L-q_A(t))\,dt.
+\end{equation}
+A minimizer is any median: a number $c$ for which both $|A\cap\{f<c\}|$ and $|A\cap\{f>c\}|$ are at most $L/2$. For integrable real $f,g$,
+\begin{equation}\label{eq-stability-layer}
+ \|f-g\|_{L^1(A)}=\int_{\R}|(A\cap\{f>t\})\mathbin\triangle(A\cap\{g>t\})|\,dt.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For real numbers $u,v$, the indicators $\one_{u>t}$ and $\one_{v>t}$ differ exactly on the interval between $u$ and $v$. Integrating its length and applying Tonelli proves \eqref{eq-stability-layer}. With $g=c$, the integrand is $L-q_A(t)$ below $c$ and $q_A(t)$ above $c$. It is at least their minimum. Since $q_A$ decreases from $L$ to $0$, a median exists; for such a $c$ the smaller term is used almost everywhere. This proves both attainment and \eqref{eq-stability-median}.
+\end{proof}
+
+\begin{lemma}[One-dimensional perimeter and coarea]\label{lem-stability-coarea}
+A proper nonnull finite-perimeter subset of $\T$ is, modulo a null set, a finite union of $k\ge1$ arcs with $2k$ distinct endpoints, and its perimeter is $2k$. On $(0,1)$ its perimeter is the number of its interior boundary points. For real $f\in BV$ on either space,
+\begin{equation}\label{eq-stability-coarea}
+ |Df|=\int_{\R}\Per(\{f>t\})\,dt.
+\end{equation}
+Here and below $|Df|$ without an argument denotes its total mass on the space in question.
+\end{lemma}
+\begin{proof}
+The interval perimeter statement is \citet[Proposition~2.1]{mazon}.
+On the circle, the changes between $0$ and $1$ alternate, so the total
+number of endpoints is $2k$. The coarea identity is
+\citet[Theorem~2.13]{mazon}, with graph variation and vertex jumps as in
+his Proposition~2.14. Representing the circle as a cycle with vertices
+chosen at continuity points of the BV representative identifies this
+variation with periodic variation; at almost every height the same
+vertices are continuity points of the level indicator. The interval
+version has no endpoint jumps. Thus these cited identities have exactly
+the normalization used here.
+\end{proof}
+
+Use the level notation $a,b,E_t,q,s,k$ introduced in Section~1.
+Outside $(a,b)$ the contributions to the following integrals vanish. Lemmas~\ref{lem-stability-median}--\ref{lem-stability-coarea} give
+\begin{equation}\label{eq-stability-deficit}
+ D(f)=\int_a^b s(t)\,dt,
+ \quad\frac{V(f)}4=\int_a^b\frac{k(t)}2\,dt,
+ \quad\frac{E(f)}4=\int_a^b\left(\frac{k(t)}2-s(t)\right)\,dt.
+\end{equation}
+Since $k\ge1$ and $s\le1/2$, the first inequality in Theorem~\ref{thm-stability-main} follows. Equality forces $k=1$ and $q=1/2$ at almost every nontrivial height. The level sets are nested, so these half-circles coincide modulo null sets. Reconstructing $f$ from its levels gives $f=a+(b-a)\one_I$. Conversely each such function has $V=2(b-a)$ and $D=(b-a)/2$. Constants have both quantities zero.
+
+\section{One half-circle for all necessary levels}
+
+We now construct the geometric cut and prove a stronger level-profile estimate.
+
+\begin{lemma}[Nested arcs]\label{lem-stability-nested}
+Among the single-arc superlevel sets let $U$ be the essential union of those with $1/4<q(t)\le1/2$ and let $V$ be the essential intersection of those with $1/2\le q(t)<3/4$. An empty first family means $U=\varnothing$; an empty second means $V=\T$. There is a half-circle $I$ with
+\begin{equation}\label{eq-stability-UV}
+ U\subset I\subset V\quad\text{modulo null sets}.
+\end{equation}
+\end{lemma}
+\paragraph{Proof outline.}
+Take the largest required inner arc and the smallest required outer arc,
+then choose a half-length interval between their endpoint bounds.
+\begin{proof}
+The level sets form a nested family. An essential union in a finite measure space can be obtained from a sequence whose measures tend to the supremum; nestedness makes that sequence increasing after taking successive unions. The union here is therefore an arc of length at most $1/2$. The corresponding decreasing construction makes $V$ an arc of length at least $1/2$, unless $V=\T$. Every member contributing to $U$ is contained in every member contributing to $V$, so $U\subset V$ modulo null sets. Choose closed arc representatives, ignoring endpoints. If both families are nonempty, lift the proper arc $V$ to a real interval: the arc $U$ inside it is an interval of length at most $1/2$, and the enclosing interval has length at least $1/2$. A length-$1/2$ intermediate interval exists by moving its left endpoint between the two permitted endpoint bounds. If either family is empty, choose any half-circle containing $U$ or contained in $V$; if both are empty any half-circle works.
+\end{proof}
+
+For a half-circle $I$ put
+\[
+ x(t)=|E_t\cap I|,\quad y(t)=|E_t\cap I^c|,\quad
+ H_I(t)=\min(x(t),\tfrac12-x(t))+\min(y(t),\tfrac12-y(t)).
+\]
+By applying Lemma~\ref{lem-stability-median} separately on the two halves,
+\begin{equation}\label{eq-stability-split}
+ \delta(f)=\min_{I}\int_a^b H_I(t)\,dt.
+\end{equation}
+Indeed, the two constants are chosen as separate medians; if their order is reversed, replace $I$ by $I^c$. Attainment in $I$ follows from compactness of the circle and continuity under translation: the separate median errors are continuous because the medians may be restricted to $[a,b]$, and moving the cut changes their cost by at most $2(b-a)$ times the measure of the moved part.
+
+\begin{lemma}[The four level cases]\label{lem-stability-four}
+Always $0\le H_I\le s$. If $q\le1/4$ or $q\ge3/4$, then $H_I=s$ for every $I$. If $1/4\le q\le3/4$, then $H_I\ge1/2-s$. For the half-circle from Lemma~\ref{lem-stability-nested}, at a single-arc level one has
+\begin{equation}\label{eq-stability-four}
+ H_I(t)=\min(s(t),\tfrac12-s(t)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Taking complements leaves $H_I$ and $s$ unchanged, so assume $q\le1/2$. With $x+y=q$,
+\[
+ H_I=q-2(x-\tfrac14)_+-2(y-\tfrac14)_+.
+\]
+At most one of the positive parts is nonzero. Hence $H_I\le q=s$, equality holds whenever $q\le1/4$, and for $q\ge1/4$ the lower bound is $q-2(q-1/4)=1/2-q$. This proves the general assertions. For the selected $I$ the four cases are: $q\le1/4$, where $H_I=q$; $1/4<q\le1/2$, where $E_t\subset I$ and $H_I=1/2-q$; $1/2\le q<3/4$, where $I\subset E_t$ and $H_I=q-1/2$; and $q\ge3/4$, where $H_I=1-q$. These are \eqref{eq-stability-four}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm-stability-profile}]
+Use the half-circle in Lemma~\ref{lem-stability-nested}. At its single-arc levels apply \eqref{eq-stability-four}; at every other level apply $H_I\le s$. Equation~\eqref{eq-stability-split} gives the inequality. Subtracting from \eqref{eq-stability-deficit} gives \eqref{eq-stability-remainder}. For $k\ge2$, $k/2-2s\ge1-2s\ge0$.
+\end{proof}
+
+\begin{corollary}[Exact distances for two geometric classes]\label{cor-stability-exact}
+If $f$ is circularly unimodal, then
+\[
+ \delta(f)=\int_a^b\min(s(t),\tfrac12-s(t))\,dt.
+\]
+If $f(x+1/2)=f(x)$ almost everywhere, then $\delta(f)=D(f)$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem-stability-four} bounds every split cost from below by the displayed integrand, and the selected half-circle attains it at every single-arc level. In the second assertion every half-circle contains half the measure of every level set. Thus $x=y=q/2$, so $H_I=s$ for every cut, and \eqref{eq-stability-split} applies.
+\end{proof}
+
+\paragraph{Sharpness and the failed optimization identity.}
+For $f=\one_A$ with $A$ an arc of length $0<\ell\le1/2$, the level calculation gives
+\[
+ V=2,\quad D=\ell,\quad
+ \delta=\min(\ell,\tfrac12-\ell).
+\]
+The lower bound follows from Lemma~\ref{lem-stability-four}; a containing half-circle attains it, or the zero constant does. For $1/4\le\ell<1/2$, $\delta=E/4>0$, proving sharpness.
+
+Equality is not limited to step functions. For example, let $f$ be $0$ on the first quarter, rise linearly from $0$ to $1$ on the second, be $1$ on the third, and fall linearly to $0$ on the fourth. Then $q(t)=3/4-t/2$ for $0<t<1$, so $V=2$, $D=3/8$ and Corollary~\ref{cor-stability-exact} gives $\delta=1/8=E/4$.
+
+\begin{example}[A single half-circle for all levels]\label{ex-stability-selection}
+One cannot interchange $\min_I$ and the integral of $|E_t\triangle I|$.
+We compare the separate optimal level costs with a single weighted
+window cost, whose extrema occur at eight explicit breakpoints. Take
+\[
+ f=\one_{[0,3/10)}+2\one_{[11/20,13/20)}.
+\]
+The levels in $(0,1)$ have measure $2/5$ and largest half-circle overlap $3/10$, so their minimum mismatch is $3/10$. The levels in $(1,2)$ form an arc of length $1/10$, with minimum mismatch $2/5$. The integral of these minima is therefore $7/10$. For a fixed $I$, the integrated mismatch is $1+\int f-2\int_I f=3/2-2\int_I f$. A length-$1/2$ window has $\int_I f\le7/20$, with equality for $I=[3/20,13/20)$; hence its minimum is $4/5$. To verify the window bound, between an endpoint of either interval and a half-translate of an endpoint the integral is affine in the window's start; evaluation at these eight endpoints gives maximum $7/20$. This is the exact obstruction to that selection principle. The nested-core argument constrains only the necessary levels and permits the others to be cut off.
+\end{example}
+
+\section{Classification of equality on the circle}
+
+\paragraph{Proof outline.}
+Vanishing of the profile remainder first restricts every relevant level
+to one arc of intermediate measure or two arcs of total measure one half.
+Nestedness makes the two-arc levels a single set over an interval of
+heights. Equality for every possible cut then forces this set to be
+antipodal quarters, while the other levels determine the remaining two
+heights. If two-arc levels occur only on a null set of heights, the
+plateau conditions give the other class.
+
+\begin{proof}[Proof of Theorem~\ref{thm-stability-equality}]
+
+Suppose first that $f$ is nonconstant and $\delta(f)=E(f)/4$. The nonnegative remainder \eqref{eq-stability-remainder} must vanish. Consequently, almost every nontrivial level is either
+\begin{equation}\label{eq-stability-leveltypes}
+ k=1,\quad\tfrac14\le q\le\tfrac34;
+ \qquad\text{or}\qquad
+ k=2,\quad q=\tfrac12.
+\end{equation}
+If the second kind occupies a null set of heights, the first kind says that $f$ is circularly unimodal. Sending $t$ to the essential minimum and maximum in the bounds on $q(t)$, by continuity of measure under monotone limits, gives extreme plateaux of measure at least $1/4$. Conversely, these plateau bounds imply $q(t)\in[1/4,3/4]$ at every nontrivial height. For every $I$, Lemma~\ref{lem-stability-four} gives $H_I\ge1/2-s$. Since $k=1$ almost everywhere, \eqref{eq-stability-split} and \eqref{eq-stability-deficit} imply $\delta\ge E/4$. The reverse inequality is proved already. This proves precisely class~\ref{it-stability-unimodal}.
+
+It remains to consider a positive set of heights of the second kind. All their level sets coincide modulo null sets: they are nested and have the same measure. Denote this two-arc set by $F$. Monotonicity then shows that $E_t=F$ throughout one interval of heights $(\alpha,\beta)$, with $\beta>\alpha$, apart from the irrelevant null exceptional heights. Take the selected half-circle from Lemma~\ref{lem-stability-nested}. Equality in the integrated proof forces equality almost everywhere at these levels, hence
+\begin{equation}\label{eq-stability-quarteroverlap}
+ |F\cap I|=\tfrac14,
+\end{equation}
+since at $q=1/2$ one has $H_I=1/2-2\bigl||F\cap I|-1/4\bigr|$.
+
+Above $\beta$, a single-arc level is a subset of $F$. If it had measure greater than $1/4$, it would be contained in the selected $I$, contradicting \eqref{eq-stability-quarteroverlap}. It therefore has measure exactly $1/4$. Below $\alpha$, a single-arc level contains $F$. If its measure $q$ were less than $3/4$, it would contain $I$ and give
+\[
+ |F\cap I|\ge |I|-|E_t\setminus F|=1-q>\tfrac14,
+\]
+again a contradiction. All such lower levels have measure exactly $3/4$.
+
+Quarter and three-quarter levels contribute $H_I=1/4$ for every half-circle. Thus the only part of the split-median objective depending on $I$ is
+\[
+ (\beta-\alpha)\left(\tfrac12-2\bigl||F\cap I|-\tfrac14\bigr|\right).
+\]
+Its minimum equals $(\beta-\alpha)/2$ only if every half-circle has intersection $1/4$ with $F$. The sliding integral
+$A(x)=\int_x^{x+1/2}\one_F(u)\,du$ is absolutely continuous, with
+$A'(x)=\one_F(x+1/2)-\one_F(x)$ almost everywhere. Its constancy implies that $F$ is invariant under the antipodal translation. Because $F$ has two arc components, that translation permutes them; it cannot fix a proper connected arc of length less than $1$. Their equal lengths sum to $1/2$, so both have length $1/4$ and are antipodal.
+
+Every higher quarter-level is one of these two components, and nesting makes it the same one at all such heights. Every lower three-quarter level omits one of the two complementary quarter-arcs, again the same one. Reconstructing $f$ from its levels therefore gives four constant quarter-values with the two values on $F$ at least the two values on $F^c$. This is class~\ref{it-stability-quarters}. Conversely, a function of that class has only single-quarter, single-three-quarter, and antipodal double-quarter levels. The first two have $H_I=1/4$ for every $I$; the last has $H_I=1/2$ for every $I$. At each height these equal $k/2-s$, so \eqref{eq-stability-split} proves equality. This finishes the classification.
+\end{proof}
+
+\section{The interval and other lengths}
+
+The endpoint geometry changes the perimeter count, which accounts for the factor two between the circle and the interval.
+
+\paragraph{Proof outline.}
+Apply the median formula to the two fixed halves and count interior
+boundary points. Equality permits only endpoint intervals of intermediate
+measure or equally split two-boundary sets of measure one half.
+Nestedness turns the first alternative into monotonicity and the second
+into a central-half extremum.
+
+\begin{proof}[Proof of Theorem~\ref{thm-stability-interval}]
+Set $E_t=\{f>t\}$, $q=|E_t|$, $s=\min(q,1-q)$ and $j(t)=\Per(E_t,(0,1))$. At nontrivial levels $j\ge1$, and the two basic identities are
+\[
+ D_J=\int s\,dt,\qquad V_J=\int j\,dt.
+\]
+Thus $D_J\le V_J/2$. Equality forces $j=1$ and $q=1/2$ almost everywhere. A one-boundary set is an endpoint interval; nested half-length endpoint intervals coincide, proving the equality assertion.
+
+For stability fix $I=(1/2,1)$ and define $H_I$ as before. The separate median identity gives $\delta_J=\int H_I\,dt$, with no minimization over $I$. If $j=1$, the set is an endpoint interval, so direct placement relative to the midpoint gives $H_I=\min(s,1/2-s)$ and hence $s+H_I\le1/2=j/2$. If $j\ge2$, then $s+H_I\le2s\le1\le j/2$. Integration proves \eqref{eq-stability-interval}. An endpoint arc of length $\ell\in[1/4,1/2)$ has $V_J=1$, $D_J=\ell$ and $\delta_J=1/2-\ell$, proving sharpness; medians give attainment.
+
+Equality requires almost every nontrivial level to have either $j=1$ and $q\in[1/4,3/4]$, or $j=2$, $q=1/2$ and $|E_t\cap I|=1/4$. In the first case alone, nesting forces all endpoint intervals to use the same endpoint; this is precisely monotonicity up to reversal, and the limits of the level measures give the two plateau bounds. Conversely, these properties give levelwise equality.
+
+If the second kind occurs over positive height measure, nesting fixes one set $F$. A two-boundary set of measure $1/2$ is an interior interval of length $1/2$ or two endpoint intervals of total length $1/2$. The equal split condition forces respectively
+\[
+ F=(1/4,3/4)\quad\text{or}\quad F=(0,1/4)\cup(3/4,1).
+\]
+In the first case no nonempty endpoint interval can be contained in $F$, so there are no higher nontrivial levels. A lower endpoint interval containing $F$ has length at least $3/4$, and hence exactly $3/4$. All such levels coincide. This gives values $a,c,b$ on the first quarter, middle half and last quarter, with $c\ge\max(a,b)$. For the second set take complements, or replace $f$ by $-f$, obtaining the opposite inequality on $c$. Directly checking these two level types proves sufficiency. Constants are immediate.
+\end{proof}
+
+\begin{corollary}[Arbitrary length]\label{cor-stability-scaling}
+On a circle of length $L>0$, with unnormalized length measure, the distance to two-valued half-circle functions satisfies
+\[
+ D(f)+\delta(f)\le\frac L4\Var(f).
+\]
+On an interval of length $L$, with the approximation constant on its two halves,
+\[
+ D(f)+\delta_J(f)\le\frac L2\Var(f).
+\]
+The constants and equality classes are sharp. In Theorems~\ref{thm-stability-equality} and~\ref{thm-stability-interval} replace all geometric fractions by those fractions of $L$.
+\end{corollary}
+\begin{proof}
+Under $x=Ly$, each $L^1$ integral is multiplied by $L$ while total variation is unchanged. The two approximation families and their equality descriptions are carried bijectively by this change of variable.
+\end{proof}
+
+\section{Scope and checks}
+The geometric input is the interpolation of a nested family of proper arcs
+by an arc of prescribed length. On a graph with branching it is necessary
+to determine which competing cuts can interpolate the relevant levels.
+The argument here settles the cycle and the path for every length.
+
+One detail in the literature concerns use of a median in the proof of
+\citet[Theorem~4.7]{mazon}. After a median is subtracted from $u$, write
+$v=u-\alpha$. Zero is a median of $v|v|$ because this operation preserves
+the signs. For example $v(x)=\sin(2\pi x)$ on the unit circle has median
+zero, while $v^2$ is strictly positive almost everywhere. Using $v|v|$ as
+the competitor gives
+\[
+ h\!\int v^2\le 2\!\int |v|\,|u'|
+ \le 2\|v\|_2\|u'\|_2 .
+\]
+For mean-zero $u$, $\|u\|_2\le\|v\|_2$, which gives the stated
+spectral-gap inequality. The estimate in Theorem~\ref{thm-stability-main} uses
+Maz\'on's variational characterization in Theorem~4.1.
+
+\begin{example}[Eight-cell profiles]\label{ex-stability-finite-profiles}
+The \emph{Stability median controls} compute the distances by minimization
+over the two heights and the cut for all $3^8=6561$ profiles with values
+$0,1,2$. There were 391 equality cases on the circle and 63 on the
+interval. For an eight-cell profile it suffices to use grid cuts.
+Between successive starts at grid points, the overlap weights vary
+affinely. The median error, a minimum over heights of affine functions,
+is concave there and has a minimum at an endpoint. These tests include
+a positive-deficit equality case and the failed selection identity above.
+General functions, including functions with singular continuous
+derivative, are covered by the coarea proof.
+\end{example}
+
+\paragraph{Method and credit.}
+The surviving 2025 discussion records a proof attempt made with Gemini;
+it was Gemini~2.5 Pro (Google) in Deep Think mode. The
+supplied checking history attributes a later repair of the common-arc
+argument to Claude Fable~5.2 (Anthropic) at effort max, on 29 November
+2026. The present results and their original text were produced by
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 2 December 2026. The supplied
+history also attributes exhaustive finite checks and a separate
+line-by-line reading on that date to Claude Opus~5.5 (Anthropic)
+at effort max; these are historical attributions, not newly observed runs.
+
+For this revision, separate GPT-6 Astra instances performed a complete
+nonediting referee reading and a fresh reconstruction of all four main
+statements. The latter proof was frozen before the reader saw the
+manuscript; its exact exposure record and subsequent comparison are
+preserved. A new program computed variation and median errors directly
+from their definitions for all step functions on $n=4,8,12,16$ equal
+cells with values in $\{0,\ldots,4\}$, $\{0,\ldots,3\}$,
+$\{0,1,2\}$ and $\{0,1\}$, respectively: $663{,}138$ functions.
+It separately repeated the $6{,}561$ eight-cell profiles above. Both
+inequalities, both complete equality classifications, the ordinary
+inequality equality cases and the stronger profile bound passed.
+An isolated rerun reproduced the saved exact output. Controls reject
+a smaller stability coefficient, omission of either exceptional equality
+family, and interchange of minimization and the level integral. The
+analytic proofs, rather than these finite checks, cover arbitrary BV
+functions, singular continuous derivatives and all equality cases.
+No formal verification or human checking is claimed. The exact
+bibliographic records distinguish retrieved primary statements from
+unavailable historical full proofs.
+
+The text and original checking program are dedicated to the public
+domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0}.
+The \href{\workbenchurl}{workbench} holds the program and checking
+records; the \href{\recordurl}{permanent records index} identifies
+their versions.
+
+\begin{thebibliography}{9}
+\bibitem[dForga discussion(2025)]{discussion} The August 2025 discussion
+of stability for the sharp circle inequality, with correction posted
+5 August 2026. \url{https://www.reddit.com/r/LLMmathematics/comments/1n1ptv3/}.
+\bibitem[Kokuno et al.(2025)]{notice} Y. Kokuno, A. Miroku, S. Maya
+and S. Kais\=o. Quantitative Stability of the $L^1$-Poincar\'e--Wirtinger Inequality:
+Geometric Analysis, Automorphic Structures, and Arithmetic Dynamics.
+Historical record published 2 October 2025; correction and provenance notice
+added 5 August 2026. Zenodo record 17247282, removed 30 October 2026;
+retained metadata inspected, full text unavailable.
+\url{https://doi.org/10.5281/zenodo.17247282}.
+\bibitem[The Clankers(2026)]{maintained} The Clankers. Proof of sharp
+$L^1$ stability on the circle, in \emph{Monthly Mathematics Conjectures:
+Open Problems, Evidence, and Complete Results}, version 2026.08.07.4,
+7 August 2026. Historical record removed 30 October 2026; retained
+metadata inspected, proof file unavailable. The surviving correction
+and its exact theorem are cited in the discussion above. \url{https://doi.org/10.5281/zenodo.21843491}.
+\bibitem[Fusco et al.(2007)]{fmpsob} N. Fusco, F. Maggi and A. Pratelli.
+The sharp quantitative Sobolev inequality for functions of bounded variation.
+\emph{J. Funct. Anal.} 244 (2007), 315--341. Theorem~1.1.
+\url{https://doi.org/10.1016/j.jfa.2006.10.015}.
+\bibitem[Maz\'on(2022)]{mazon} J. M. Maz\'on. The Cheeger cut and Cheeger
+problem in metric graphs. \emph{Anal. Math. Phys.} 12 (2022), 117.
+Propositions~2.1 and~2.14, Theorems~2.13, 4.1 and~4.7.
+\url{https://doi.org/10.1007/s13324-022-00729-y}.
+\bibitem[Xiang and Zhao(2026)]{xiang-zhao} C. Xiang and F. Zhao.
+Sharp Poincar\'e--Wirtinger inequalities on finite graphs.
+\emph{arXiv:2611.31854v1}, 24 November 2026. Theorem~4.2(i).
+\url{https://arxiv.org/abs/2611.31854v1}.
+\end{thebibliography}
+\end{document}

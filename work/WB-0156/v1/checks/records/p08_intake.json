@@ -1,0 +1,10 @@
+{
+  "paper": "E_SP_STABILITY",
+  "started_utc": "2026-12-06T23:45:58.664393+00:00",
+  "source_bytes": 30870,
+  "source_sha256": "250a6ad8905fc4480031d9b1f569dca4b9431c68fab782559e05cc824c099b0b",
+  "statement_input_sha256": "58ad94423b48d80192eea36332be6aeb984b282805e259b00f4c157b58fc4d3a",
+  "statement_input_lines": "incoming54\u2013117; definitions and three main theorems only",
+  "prior_paper_status": "01 posting-ready before start",
+  "telegram_order": "010"
+}

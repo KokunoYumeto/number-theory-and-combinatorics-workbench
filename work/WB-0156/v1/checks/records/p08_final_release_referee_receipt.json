@@ -1,0 +1,51 @@
+{
+  "status": "APPROVED_FOR_POSTING_READY_ASSEMBLY",
+  "approved_at_utc": "2026-12-07T00:05:23.534721+00:00",
+  "reviewer": "GPT-6 Astra (ChatGPT Pro mode; reasoning effort not exposed)",
+  "paper": "E_SP_STABILITY",
+  "report": {
+    "path": "records/REFEREE_E_SP_STABILITY_FINAL_RELEASE.md",
+    "bytes": 11588,
+    "sha256": "3a429ab1597b14c39f5b6d43d26f0a28975d642f0f6fbc2463b73d81617f196b"
+  },
+  "approved_tex_sha256": "72a74bc37d89c1efe19938f09c420037b6fa26605872efd9b4565b4d6d412feb",
+  "approved_pdf_sha256": "c5e9c3faee66951d59fbee1876150ebbd93c0344a3900278359fadd95128f9d0",
+  "counts": {
+    "pages": 9,
+    "abstract_visible_words": 178,
+    "formal_statements": 12,
+    "proof_environments": 9,
+    "main_statements": 4,
+    "used_bib_keys": 6,
+    "citation_occurrences": 10
+  },
+  "gates": {
+    "full_manuscript_review": "PASS",
+    "final_mathematical_and_provenance_delta": "PASS",
+    "complete_fresh_reconstruction": "PASS with immutable freeze and precise exposure record",
+    "complete_postfreeze_comparison": "PASS; entire saved comparison read and actual hashes verified",
+    "source_and_credit": "PASS with unavailable historical full-proof limitation preserved",
+    "computation": "PASS; program and clean-run evidence reviewed; no personal redundant rerun claimed",
+    "three_pass_build": "PASS; exact final logs clean",
+    "visual_coverage": "PASS; actual root inspection plus independently verified eight-page PNG equality",
+    "deposit_and_assembly_metadata": "PASS",
+    "final_nonediting_release": "PASS"
+  },
+  "metadata_snapshot": {
+    "WAITING/papers/08_E_SP_STABILITY/REVIEW.md": "7e1d7588197325697e5131de5e081a465fdd7d2d9a188d7fc988b18197318e04",
+    "WAITING/papers/08_E_SP_STABILITY/CHANGES.md": "93c575ba5ba28b9871092490f07293c65380acf4b2bd48721883e97d43aabfad",
+    "WAITING/papers/08_E_SP_STABILITY/DEPOSIT.md": "022c67f4c595c29cb7a84016e11407d027587ff0badaafec0931dd95f8fe6378",
+    "WAITING/papers/08_E_SP_STABILITY/CHECK_EVENTS.tsv": "a3c855caff80aff98944086a06602cca91dd60cdbe32254302b74c8a3f18d7f6",
+    "records/p08_final_build.json": "62d7925f8f565db1650e6e450e5c753b051eeaf4deafab5e91f64c228e3387e5",
+    "records/p08_final_visual_manifest.json": "393ec88e0277e124caeeb3fdda1e3aa24b326a699a9c2ed8cb62b0064b6b846b",
+    "records/p08_final_visual_review.md": "943245aaa6df1270bb0863ad38e711f3ede184edbe33c792cfc138f5a0ae72be",
+    "records/p08_final_deposit_metadata.json": "0964096b6d66a49fa0d74778de9ef36858d23fe49949fa7204e80e12d33c1f59",
+    "records/p08_fresh_comparison.md": "94c865c20286927799326a77c65b6c92741714b4339aa556de7ede6784b39522"
+  },
+  "required_changes": [],
+  "manuscript_edited_by_reviewer": false,
+  "global_ledgers_edited_by_reviewer": false,
+  "personal_all_page_visual_claim": false,
+  "external_publication_performed": false,
+  "further_math_build_or_optional_checks_requested": false
+}

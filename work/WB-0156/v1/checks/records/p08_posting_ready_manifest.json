@@ -1,0 +1,34 @@
+{
+  "paper": "E_SP_STABILITY",
+  "status": "posting-ready",
+  "assembled_utc": "2026-12-07T00:05:53.492667+00:00",
+  "approval": "records/p08_final_release_referee_receipt.json",
+  "files": {
+    "AUDIT_WAITING_PAPERS_20261206_E_SP_STABILITY.pdf": {
+      "bytes": 364346,
+      "sha256": "c5e9c3faee66951d59fbee1876150ebbd93c0344a3900278359fadd95128f9d0"
+    },
+    "AUDIT_WAITING_PAPERS_20261206_E_SP_STABILITY.tex": {
+      "bytes": 33969,
+      "sha256": "72a74bc37d89c1efe19938f09c420037b6fa26605872efd9b4565b4d6d412feb"
+    },
+    "BUILD.md": {
+      "bytes": 2346,
+      "sha256": "99ce73603ad6ac5f032abf222018ec4d9c28a2560fbef59f5de02e6b239d17eb"
+    }
+  },
+  "counts": {
+    "pages": 9,
+    "formal_statements": 12,
+    "proofs": 9,
+    "main_statements": 4,
+    "abstract_words": 178,
+    "bibliography_keys": 6,
+    "citation_occurrences": 10
+  },
+  "findings": {
+    "mathematics": 3,
+    "credit and citation": 2,
+    "presentation": 7
+  }
+}

@@ -1,0 +1,3 @@
+# Check records
+
+Records of the audit run AUDIT_WAITING_PAPERS_20261206 (GPT-6 Astra (OpenAI), ChatGPT Pro mode), checkpoint 06 (00:40 UTC on 7 December 2026), for this paper (its paper 08), as filed and under the run's own names: `WAITING/papers/08_E_SP_STABILITY/` (the review, version note, deposit sheet and check events, the table renamed `run_CHECK_EVENTS.tsv`), `records/` (the referee report and the run's `p08_*` files: source and citation audits, the frozen statement-only reconstruction and its comparison, build and visual records) and `code/E_SP_STABILITY/` (the program, its expected output and its clean rerun). Patches and build logs are left out.

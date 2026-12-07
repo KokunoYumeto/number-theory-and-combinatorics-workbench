@@ -1,0 +1,8 @@
+{
+  "recorded_at_utc": "2026-12-06T23:56:08.572991+00:00",
+  "frozen_proof_sha256": "3cef90ff58c7573a23bc0ca63f4e9bce571141b4eea801c4b8029a6b73c6bc4d",
+  "event": "After proof freeze, collaboration.list_agents unexpectedly returned the completed p08_referee and p08_sources final summaries while checking task status.",
+  "exposure": "Broad conclusions about target correctness, citation attribution and access, finite-test counts, and two Maz\u00f3n source-proof omission notes. No target manuscript or other proof/audit file was opened.",
+  "timing": "After immutable statement-only freeze at 2026-12-06T23:55:31.019072+00:00; before explicit root authorization to compare.",
+  "handling": "Immediately disclosed to root. Frozen proof remains unchanged. Awaiting authorization before target-file comparison."
+}

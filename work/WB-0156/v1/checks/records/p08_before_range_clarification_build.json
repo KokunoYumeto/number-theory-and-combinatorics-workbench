@@ -1,0 +1,39 @@
+{
+  "built_utc": "2026-12-06T23:58:30.680249+00:00",
+  "source_sha256": "74c95fd68f294ffb0ea11ee0b9f8c01f782d95504c86498e2b865c579e8b9e0a",
+  "pdf_sha256": "cb66e04b7d31d64170de2dddddcb02f87bbc466c668a53b5280417895ec4a641",
+  "source_bytes": 33967,
+  "pdf_bytes": 364340,
+  "pages": 9,
+  "command": [
+    "pdflatex",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-output-directory=/workspace/scratch/26bba572f9b0/tmp/p08_final_build",
+    "/workspace/scratch/26bba572f9b0/audit_work/drafts/08_E_SP_STABILITY/AUDIT_WAITING_PAPERS_20261206_E_SP_STABILITY.tex"
+  ],
+  "environment_overrides": {
+    "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf,/etc/texmf}",
+    "TEXMFVAR": "/workspace/scratch/26bba572f9b0/tmp/tex_local",
+    "TEXFORMATS": "/workspace/scratch/26bba572f9b0/tmp/tex_local:",
+    "TEXFONTMAPS": "/workspace/scratch/26bba572f9b0/tmp/tex_local:"
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "exit_code": 0
+    },
+    {
+      "pass": 2,
+      "exit_code": 0
+    },
+    {
+      "pass": 3,
+      "exit_code": 0
+    }
+  ],
+  "undefined_or_rerun_warnings": [],
+  "overfull_box_count": 0,
+  "overfull_box_widths_pt": [],
+  "visual_status": "pending actual inspection of everypage"
+}

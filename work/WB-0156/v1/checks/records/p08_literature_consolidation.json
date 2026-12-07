@@ -1,0 +1,87 @@
+{
+  "paper": "E_SP_STABILITY",
+  "completed_utc": "2026-12-06T23:54:17.322211+00:00",
+  "writer": "p08_sources;GPT-6 Astra (ChatGPT Pro mode; reasoning effort not exposed)",
+  "scope": "Append six verified source-use records and bibliography entries, preserving all paper01 bytes as prefixes",
+  "before": {
+    "LITERATURE.tsv": {
+      "bytes": 63407,
+      "sha256": "6297c9fd36a9dd9b9b713c290f86668e2bc3f20f09fbd8746b26ea55b6152379"
+    },
+    "LITERATURE.md": {
+      "bytes": 10231,
+      "sha256": "b7e0015b393f1740b6dc9fd9d1cd3be2e2ee86af4213acd92942b446754080af"
+    },
+    "AUDIT_WAITING_PAPERS_20261206_references.bib": {
+      "bytes": 98153,
+      "sha256": "945a170299e9f0bd16383bb21713bbd3621ed7f8e41394b3448891011c5e0177"
+    }
+  },
+  "after": {
+    "LITERATURE.tsv": {
+      "bytes": 68120,
+      "sha256": "4fe2d9653d22a9837f82eb338421b192d2583f4ae2b5349acf87f80dfc4ad5b4"
+    },
+    "LITERATURE.md": {
+      "bytes": 13829,
+      "sha256": "71615885e0dfe4bf7c37ad02a52e9dc447204cc8c030b53d6fbbb5e9f18bc879"
+    },
+    "AUDIT_WAITING_PAPERS_20261206_references.bib": {
+      "bytes": 103658,
+      "sha256": "e8bd3296103e841c3fdeecd66c09e62861c5b66b20870f63b638013f4680073e"
+    }
+  },
+  "prefix_preservation": {
+    "LITERATURE.tsv": true,
+    "LITERATURE.md": true,
+    "AUDIT_WAITING_PAPERS_20261206_references.bib": true
+  },
+  "counts": {
+    "bib_entries_before": 123,
+    "bib_entries_after": 129,
+    "tsv_rows_before": 122,
+    "tsv_rows_after": 128,
+    "normalized_distinct_works_before": 113,
+    "normalized_distinct_works_after": 119,
+    "manuscript_used_global_keys_after": 109,
+    "audit_only_keys_after": 20,
+    "normalized_cited_works_after": 99,
+    "p01_used_keys": 103,
+    "p01_citation_occurrences": 222,
+    "p08_draft_used_keys": 6,
+    "p08_draft_citation_occurrences": 10
+  },
+  "new_key_mapping": {
+    "discussion": "stability-discussion",
+    "notice": "stability-notice",
+    "maintained": "stability-maintained",
+    "fmpsob": "stability-fmpsob",
+    "mazon": "stability-mazon",
+    "xiang-zhao": "stability-xiang-zhao"
+  },
+  "source_scopes": {
+    "discussion": "Surviving primary Reddit correction sections3–4, especially rendered lines194–226, personally opened: dForga question; sharp circle inequality coefficient1/4 and single-arc equality examples; corrected proof and verification credited to The Clankers. Only the surviving statement, outline and credit were read; deleted full proof and Lean companion not inspected.",
+    "notice": "Historical original record published2October2025; retained metadata includes the5August2026 correction/provenance notice. CurrentHTTP410tombstone confirms removal30October2026. Original authors and notice matched; full originalPDF unavailable. This source supports historical metadata/correction only, not a theorem premise. Correctedproof attribution comes from the surviving Reddit correction.",
+    "maintained": "Collection version2026.08.07.4,published7August2026; retained archival metadata identifies Proof_of_Sharp_L1_Stability_on_the_Circle.pdf. CurrentHTTP410tombstone confirms removal30October2026. Full proofPDF unavailable and notread; historical advertisedMD5 is not a downloaded-filehash. Sharp prior theorem and examples checked separately in the surviving Reddit correction. No mathematical premise rests on this unavailable text.",
+    "fmpsob": "Theorem1.1,p2 of authorfinal; definitions and dimensionn>=2 onp1. Publishermetadata confirmsJFA244(1)(2007),315–341. Contextual critical BV Sobolev quantitativeinequality, not an input to the one-dimensional proof; fullexternalproof not audited.",
+    "mazon": "PublishedPDF: Proposition2.1,p9;Theorem2.13andProposition2.14,p14;Theorem4.1andfullproof,pp28–29;Theorem4.7andfullproof,pp34–35. MedianCheeger/perimeter/coarea scope and circle/interval jump conventions matched. Sourceaudit records the needed signchoice inTheorem4.1 and the signed-square/absolutevalue repair inTheorem4.7; nullsets omitted inCorollary2.15 do not affect the nontriviallevel use.",
+    "xiang-zhao": "arXiv:2611.31854v1,24November2026; arithmeticmean definitionspp1–3;Theorem4.2(i),p41;completep=1proofpp42–43 read by root and noneditingreferee; sourceauditor independentlyreadstatement and proofstart. Finitepath ordinaryinequality and its central two-level extremizers; contextonly, not median deficitstability or its equalityclassification."
+  },
+  "draft_snapshot": {
+    "path": "drafts/08_E_SP_STABILITY/AUDIT_WAITING_PAPERS_20261206_E_SP_STABILITY.tex",
+    "sha256": "a127615c5e2d9ef3b5165b65b2a56ff354b8a8de25a6c045bd5efabe8c443038",
+    "provisional_for_final_citation_locations": true
+  },
+  "source_audit_receipts": {
+    "p08_source_audit.md": "dee158ccf9c38c762870b4f6956301f9eaa0647abea99b51bb93f85b037d0a47",
+    "p08_source_audit.json": "f6c287e2ff1ae24f392543119df4f6b007a96697c1c0cce8c67e205d260e775f",
+    "p08_source_audit.tsv": "bbe2f47cf3620f6338f71948319c5f2180c44560f4ecf6c905ac74c46ae8739d"
+  },
+  "duplicate_metadata_fields_remaining": 0,
+  "unavailable_fulltexts": "Zenodo17247282and21843491;verifiedonlyforretainedmetadata/notice. Theoremstatementandcreditreadat survivingprimaryReddit; unavailabletexts supportnoneofthe newproofs.",
+  "final_metadata_refinement": {
+    "field": "stability-discussion author/title",
+    "reason": "Use the actual primary post author and title; the note separately gives dForga question credit and The Clankers corrected-proof credit.",
+    "prior_bib_sha256": "e225a014a2015ceefdbae24e9f933659df13e67f92cc9648a5bd7dfbc55abefd"
+  }
+}

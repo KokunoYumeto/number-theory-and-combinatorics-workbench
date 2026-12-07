@@ -1,0 +1,9 @@
+# All equality cases in sharp L¹ stability on the circle and interval
+
+WB-0156, version 1: [hexagon:2612.00627](https://hexagonmath.org/2612.00627), deposited 7 December 2026.
+
+Maz\'on's median Cheeger characterization gives the sharp Poincar\'e inequality on a circle, and The Clankers' public correction answers dForga's stability question with the optimal coefficient. Building on these results, we classify every function attaining equality in that stability estimate and prove a sharper bound from the numbers and measures of its superlevel components. On the unit circle, one equality class consists of functions with connected nontrivial superlevel sets and extreme plateaux of measure at least one quarter. A second consists of four alternating constant quarters, with both high values at least both low values. These families include positive-deficit equality cases and functions that are not step functions. On an interval, the corresponding classification contains monotone functions with long extreme plateaux and three-step functions whose central half is an extremum. The proof minimizes two median errors on one cut shared by all levels, and identifies every loss in the resulting estimate. Produced and checked by GPT-6 Astra (OpenAI), ChatGPT Pro mode, with earlier checks attributed to Claude Opus~5.5 at effort max; no human has checked it.
+
+The question is dForga's (August 2025); the sharp coefficient is The Clankers' public correction (August 2026); the complete equality classifications and the component-profile bound are new here.
+
+Files: the paper (`all_equality_cases_in_sharp_l1_stability_on_the_circle_and_interval.tex` and its PDF); `STATEMENTS.tsv`, `CHECK_EVENTS.tsv` (every check, with model, effort and date), `SOURCES.tsv`; `PROVENANCE.md` (every contributor and the state of every citation); records of the writing run for the paper in `checks/`.

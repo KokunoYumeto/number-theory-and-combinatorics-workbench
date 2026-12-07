@@ -1,0 +1,21 @@
+{
+  "paper": "E_SP_STABILITY",
+  "reviewer": "GPT-6 Astra (ChatGPT Pro mode; reasoning effort not exposed)",
+  "created_utc": "2026-12-06T23:51:08.692599+00:00",
+  "source_sha256": "250a6ad8905fc4480031d9b1f569dca4b9431c68fab782559e05cc824c099b0b",
+  "report": "records/REFEREE_E_SP_STABILITY.md",
+  "report_bytes": 23697,
+  "report_sha256": "771e2a5f892e174884ca36d82edba510f393ceb4cbcecc95b10d2c71469ba9a4",
+  "mathematical_disposition": "PASS for complete incoming argument; finite run counts await independent root reproduction",
+  "required_credit_finding": "R1 repaired-proof attribution to The Clankers",
+  "required_editorial_items": [
+    "R2 origin-source unavailability",
+    "R3 abstract and provenance",
+    "R4 full profile theorem in Section1",
+    "R5 long-proof outlines",
+    "R6 distinguish observed and historical checks"
+  ],
+  "fresh_independent_record_read": false,
+  "manuscript_edited": false,
+  "final_release": false
+}

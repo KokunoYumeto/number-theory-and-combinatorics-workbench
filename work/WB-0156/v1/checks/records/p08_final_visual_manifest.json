@@ -1,0 +1,64 @@
+{
+  "pdf_sha256": "c5e9c3faee66951d59fbee1876150ebbd93c0344a3900278359fadd95128f9d0",
+  "pages": [
+    {
+      "page": 1,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_01.png",
+      "sha256": "5063bb7be6586b26fd3c66668e55ae021b6051fb54639fcd527117f2f88bd655",
+      "byte_identical_to_previously_inspected": true
+    },
+    {
+      "page": 2,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_02.png",
+      "sha256": "b2ab90a86697fffef43d10838ed702d620378b908237dc7ee8891b2e0a79ada5",
+      "byte_identical_to_previously_inspected": true
+    },
+    {
+      "page": 3,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_03.png",
+      "sha256": "382b521c7f6e2f8ce73ae3184da6109052228da17dafe0009968a3b0ccc229a2",
+      "byte_identical_to_previously_inspected": true
+    },
+    {
+      "page": 4,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_04.png",
+      "sha256": "b8c90924afa8a48216876b42e59ed0eff2f1a65afb65b3d0aa032b61966cb24d",
+      "byte_identical_to_previously_inspected": true
+    },
+    {
+      "page": 5,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_05.png",
+      "sha256": "23cae07a007f9e1b3f8ddd78d78b196263719d25550f3fc577c952b1041ac9dc",
+      "byte_identical_to_previously_inspected": false
+    },
+    {
+      "page": 6,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_06.png",
+      "sha256": "217b8927d3e109f4f1c0fe2bad0da3e548fa77c4edc3ab0485c8a91cf76b88d0",
+      "byte_identical_to_previously_inspected": true
+    },
+    {
+      "page": 7,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_07.png",
+      "sha256": "273606b2b5711fa3b6a19231f90debf4b00a6002e609e5419503b4119d224511",
+      "byte_identical_to_previously_inspected": true
+    },
+    {
+      "page": 8,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_08.png",
+      "sha256": "93495ac255254a60036473948ee9de7073a5bfd405b4a57aaeb21ee632bfe913",
+      "byte_identical_to_previously_inspected": true
+    },
+    {
+      "page": 9,
+      "path": "/workspace/scratch/26bba572f9b0/tmp/p08_final_visual_after_range/page_09.png",
+      "sha256": "98c158e3b3320bf2b1d2a0998355c28141a825f9e88aa8fb50da24a8f33d9af4",
+      "byte_identical_to_previously_inspected": true
+    }
+  ],
+  "changed_pages": [
+    5
+  ],
+  "status": "PASS: root actually viewed all nine prior full pages and the revised final page5; other eight final renderings are byte-identical",
+  "inspection_completed_utc": "2026-12-07T00:02:48.406363+00:00"
+}

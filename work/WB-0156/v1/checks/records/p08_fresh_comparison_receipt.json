@@ -1,0 +1,112 @@
+{
+  "completed_at_utc": "2026-12-07T00:00:47.192937+00:00",
+  "decision": "PASS; all mathematical comparisons resolved; no further mathematical edit required.",
+  "report": "/workspace/scratch/26bba572f9b0/audit_work/records/p08_fresh_comparison.md",
+  "report_sha256": "94c865c20286927799326a77c65b6c92741714b4339aa556de7ede6784b39522",
+  "report_bytes": 17901,
+  "report_mode": "0o444",
+  "frozen_proof_sha256": "3cef90ff58c7573a23bc0ca63f4e9bce571141b4eea801c4b8029a6b73c6bc4d",
+  "frozen_proof_unchanged": true,
+  "frozen_proof_mode": "0o444",
+  "fully_read_manuscript_sha256": "a127615c5e2d9ef3b5165b65b2a56ff354b8a8de25a6c045bd5efabe8c443038",
+  "final_delta_read_and_transferred_sha256": "72a74bc37d89c1efe19938f09c420037b6fa26605872efd9b4565b4d6d412feb",
+  "intermediate_provenance_revision_sha256": "74c95fd68f294ffb0ea11ee0b9f8c01f782d95504c86498e2b865c579e8b9e0a",
+  "last_positive_length_clarification_read_and_accepted": true,
+  "proof_environments": 9,
+  "all_proof_environments_byte_identical_in_final_delta": true,
+  "formal_assertions": [
+    {
+      "type": "theorem",
+      "label": "thm-stability-main",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "theorem",
+      "label": "thm-stability-equality",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "theorem",
+      "label": "thm-stability-interval",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "theorem",
+      "label": "thm-stability-profile",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-stability-median",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-stability-coarea",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-stability-nested",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-stability-four",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "corollary",
+      "label": "cor-stability-exact",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "example",
+      "label": "ex-stability-selection",
+      "byte_identical_in_final_delta": false,
+      "comparison": "PASS"
+    },
+    {
+      "type": "corollary",
+      "label": "cor-stability-scaling",
+      "byte_identical_in_final_delta": true,
+      "comparison": "PASS"
+    },
+    {
+      "type": "example",
+      "label": "ex-stability-finite-profiles",
+      "byte_identical_in_final_delta": false,
+      "comparison": "PASS"
+    }
+  ],
+  "primary_source_personally_read": {
+    "file": "/workspace/scratch/26bba572f9b0/tmp/p08_sources/mazon_published.pdf",
+    "sha256": "166f2d2e2ee11105ea25571c1e7fb80a81f21c76fde9354ac5cfc4e6326a39d8",
+    "bytes": 502569,
+    "url": "https://doi.org/10.1007/s13324-022-00729-y",
+    "pages": [
+      9,
+      14,
+      28,
+      29,
+      34,
+      35
+    ]
+  },
+  "code_read": true,
+  "clean_rerun_receipt_read": true,
+  "personal_enumeration_rerun": false,
+  "postfreeze_status_tool_exposure_disclosed": true,
+  "human_check_claimed": false,
+  "formal_verification_claimed": false,
+  "remaining_scope": "Compilation and final PDF visual review are coordinator gates, not this proof comparison."
+}

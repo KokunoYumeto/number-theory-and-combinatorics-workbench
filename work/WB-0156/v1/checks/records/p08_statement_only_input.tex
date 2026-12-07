@@ -1,0 +1,65 @@
+% Statement-only input. No target proof or proof outline supplied.
+Write $\T=\R/\mathbb Z$, with Lebesgue measure of total mass $1$. A half-circle is an arc of length $1/2$, with endpoints irrelevant to all assertions. For real $f\in BV(\T)$, set
+\[
+ D(f)=\inf_{c\in\R}\int_{\T}|f-c|,
+ \qquad V(f)=|Df|(\T),\qquad E(f)=V(f)-4D(f).
+\]
+Thus $V(f)$ counts both jumps of the indicator of a proper arc. Define
+\[
+ \mathcal S=\{a+(b-a)\one_I:a\le b,\ I\text{ a half-circle}\},
+ \qquad \delta(f)=\inf_{S\in\mathcal S}\|f-S\|_1.
+\]
+Constants belong to $\mathcal S$. Each constant $a$ is the $L^1$ limit of $a+\varepsilon\one_I$ as $\varepsilon\downarrow0$, so removing constants does not change the infimum; for a constant input, however, the infimum would no longer be attained.
+
+\begin{theorem}[Sharp inequality and sharp stability]\label{thm-stability-main}
+For every real $f\in BV(\T)$,
+\begin{equation}\label{eq-stability-main}
+ D(f)\le\frac{V(f)}4,
+ \qquad
+ \delta(f)\le\frac{E(f)}4=\frac{V(f)}4-D(f).
+\end{equation}
+The infimum defining $\delta(f)$ is attained. Equality in the first inequality holds exactly for the functions in $\mathcal S$. The coefficient $1/4$ in the second inequality cannot be decreased, even for indicators of single arcs.
+\end{theorem}
+
+The distance in the second inequality measures how much of the variation
+can remain after the best constant and the best two-valued approximation
+have both been paid for. In particular, a positive deficit can give equality.
+
+Call a nonconstant function \emph{circularly unimodal} if almost every nontrivial strict superlevel set is a single arc. A nontrivial level means a height between $\essinf f$ and $\esssup f$.
+
+\begin{theorem}[All stability equality cases on the circle]\label{thm-stability-equality}
+Equality $\delta(f)=E(f)/4$ holds precisely for constants and the union of these two classes, up to equality almost everywhere:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item\label{it-stability-unimodal} $f$ is circularly unimodal and, writing $a=\essinf f<b=\esssup f$,
+\[
+ |\{f=a\}|\ge\frac14,\qquad |\{f=b\}|\ge\frac14.
+\]
+\item\label{it-stability-quarters} On four consecutive arcs $J_0,J_1,J_2,J_3$ of length $1/4$, the function takes constant values $h_0,l_0,h_1,l_1$, respectively, where
+\[
+ \min(h_0,h_1)\ge\max(l_0,l_1).
+\]
+\end{enumerate}
+The two classes can overlap. The second class includes $\one_{J_0\cup J_2}$, which has two antipodal high quarters.
+\end{theorem}
+
+The interval analogue uses the fixed midpoint rather than a movable cut. For $J=(0,1)$ put
+\[
+ D_J(f)=\inf_c\int_J|f-c|,\quad V_J(f)=|Df|(J),\quad
+ \delta_J(f)=\inf_{a,b\in\R}\int_J
+ \left|f-a\one_{(0,1/2)}-b\one_{(1/2,1)}\right|.
+\]
+Here $V_J$ contains no boundary jumps.
+
+\begin{theorem}[The interval]\label{thm-stability-interval}
+For every real $f\in BV(0,1)$,
+\begin{equation}\label{eq-stability-interval}
+ D_J(f)\le\frac{V_J(f)}2,
+ \qquad \delta_J(f)\le\frac{V_J(f)}2-D_J(f).
+\end{equation}
+Both coefficients $1/2$ are sharp, and the infima are attained. Equality in the first inequality holds exactly for the functions constant on each half. Equality in the second holds exactly for constants and the following functions:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item a monotone function whose minimum and maximum plateaux each have length at least $1/4$;
+\item a function taking values $a,c,b$ on the first quarter, middle half and last quarter, with either $c\ge\max(a,b)$ or $c\le\min(a,b)$.
+\end{enumerate}
+The monotone functions may be increasing or decreasing.
+\end{theorem}

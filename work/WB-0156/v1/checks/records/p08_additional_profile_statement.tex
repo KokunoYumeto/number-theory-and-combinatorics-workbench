@@ -1,0 +1,19 @@
+% Additional main statement, no target proof supplied.
+% For nonconstant real f in BV(T), a=essinf f,b=esssup f;
+% for a.e. t in(a,b):E_t={f>t},q(t)=|E_t|,s(t)=min(q(t),1-q(t)), k(t)=Per(E_t)/2.
+\begin{theorem}[A sharper profile bound]\label{thm-stability-profile}
+With the preceding notation,
+\begin{equation}\label{eq-stability-profile}
+ \delta(f)\le
+ \int_{\{k=1\}}\min(s,\tfrac12-s)\,dt
+ +\int_{\{k\ge2\}}s\,dt
+ =\frac{E(f)}4-\mathcal R(f),
+\end{equation}
+where
+\begin{equation}\label{eq-stability-remainder}
+ \mathcal R(f)=
+ \int_{\{k=1\}}(\tfrac12-2s)_+\,dt
+ +\int_{\{k\ge2\}}(\tfrac{k}2-2s)\,dt\ge0.
+\end{equation}
+The integrals are over nontrivial levels. In particular this proves the stability inequality in Theorem~\ref{thm-stability-main}.
+\end{theorem}
