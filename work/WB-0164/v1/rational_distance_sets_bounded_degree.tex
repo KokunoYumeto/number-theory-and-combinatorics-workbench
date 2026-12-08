@@ -1,0 +1,766 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xurl}
+\providecommand{\Sha}{\mathrm{Sha}}
+\providecommand{\rad}{\operatorname{rad}}
+\providecommand{\Cl}{\operatorname{Cl}}
+\providecommand{\Sel}{\operatorname{Sel}}
+\providecommand{\Reg}{\operatorname{Reg}}
+\AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Rational-distance sets lie in hypersurfaces of bounded degree},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Rational-distance sets lie in hypersurfaces of bounded degree}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\begin{abstract}
+For every integer \(n\ge2\), a subset of \(\mathbb R^n\) with rational pairwise Euclidean distances is contained in the zero set of a nonzero polynomial of degree at most \(2^{2n}\operatorname{ack}(23,3n+1)\). In particular, such a set cannot be dense in Euclidean space. We obtain this explicit consequence of the announced uniform Bombieri--Lang statement by compactifying the distance cover of \(2n\) anchors over a smooth quadric and checking its singularities, including those at infinity. In the plane, the announced uniform curve-count statement gives an explicit cardinality bound under the general-position convention of Ascher, Braune, and Turchet. The geometric proof treats all dimensions uniformly, including the planar case.
+\end{abstract}
+
+\subsection{1. Statements and their place in the
+literature}\label{statements-and-their-place-in-the-literature}
+
+A rational-distance set is a subset of Euclidean space for which every
+pairwise distance is rational. Erdős and Ulam's planar density question
+is stated in Ascher, Braune, and Turchet (2020, Question 1). Shaffaf
+(2018) and Tao (2014) deduced a negative answer from the Bombieri--Lang
+conjecture. Ascher, Braune, and Turchet's Theorem 1.1 and Propositions
+3.4 and 3.6 give, under that conjecture, uniform planar cardinality and
+algebraic-containment bounds. Their Proposition 5.1 already uses four
+anchors; the four-anchor surface is not an innovation of the present
+work. Corvaja, Turchet, and Zannier (2025, Section 7) give further
+descriptions of its geometry. Chow (2024, MathOverflow question 484679)
+asks the density question in every higher dimension.
+
+The contribution here is the explicit bound in Theorem 1.1
+(p.~\pageref{thm:distance-containment}), together with the complete
+higher-dimensional branch calculation in Sections 4--5. The planar
+conclusion of Theorem 1.2 (p.~\pageref{thm:planar-count}) supplies
+explicit constants for the known Ascher--Braune--Turchet implication.
+The elementary normal-form and norm arguments used in both results are
+stated once. No assertion of priority is made.
+
+Let \(\operatorname{ack}\) denote the natural-number Ackermann function
+used in the supplied Lean statements, with
+\(\operatorname{ack}(0,b)=b+1\),
+\(\operatorname{ack}(a+1,0)=\operatorname{ack}(a,1)\), and
+\(\operatorname{ack}(a+1,b+1)=\operatorname{ack}(a,\operatorname{ack}(a+1,b))\).
+Put \[
+ B_n=\operatorname{ack}(23,3n+1),\qquad
+ D_n=2^{2n}B_n.
+\tag{1}
+\]
+
+\subsubsection{Theorem 1.1}\label{theorem-1.1}
+
+\label{thm:distance-containment}
+
+For every integer \(n\ge2\) and every rational-distance set
+\(S\subseteq\mathbb R^n\), there is a nonzero polynomial
+\(F\in\mathbb R[X_1,\ldots,X_n]\) of total degree at most \(D_n\) such
+that \(F(P)=0\) for every \(P\in S\). Consequently \(S\) is neither
+Zariski dense nor Euclidean dense.
+
+For a finite planar set, use the general-position convention of Ascher,
+Braune, and Turchet: every line omits at least five of its points, and
+every circle omits at least four. Equivalently, if the set has
+cardinality \(N\), no \(N-4\) points lie on a line and no \(N-3\) points
+lie on a circle. This convention is weaker than excluding every
+collinear triple and every concyclic quadruple once \(N>7\).
+
+\subsubsection{Theorem 1.2}\label{theorem-1.2}
+
+\label{thm:planar-count}
+
+Put \[
+ D=D_2=16\operatorname{ack}(23,7),\qquad
+ U_D=2(D+2)^2+\operatorname{ack}(11,D^2+7)+5.
+\] Every finite planar rational-distance set in the stated general
+position satisfies \(\#S\le D U_D\). Every infinite planar
+rational-distance set has all but at most four points on a line, or all
+but at most three points on a circle.
+
+The last assertion combines Theorem 1.1 with the established
+classification of Solymosi and de Zeeuw (2010, Theorems 2.1 and 2.2); it
+is their classification applied after algebraic containment.
+
+\subsubsection{Exact arithmetic inputs}\label{exact-arithmetic-inputs}
+
+We use \textbf{L. Alpöge and a collaborator, 7 Dec 2026, statements at
+\url{https://alpo.ge/statements_only}}, exact files
+\texttt{UniformBombieriLang.lean} and
+\texttt{UniformMordellCountSharp.lean}. Both complete supplied files
+have been read. Their terminal proof bodies are \texttt{sorry}; the
+files fix the mathematical statements being used, and this work does not
+claim a kernel verification of their unpublished proofs. The following
+consequences are proved from those attributed announced statements.
+
+The \texttt{Uniform} clause of the former supplies a
+nonzero-on-the-variety exceptional polynomial of degree at most
+\(\operatorname{ack}(23,\sigma+1)\), where \(\sigma\) bounds the ambient
+affine dimension, the degrees of the defining equations, and the degree
+of the field of rational points. It applies when the variety dominates a
+positive-dimensional function field satisfying the file's
+\texttt{GeneralType} predicate. Section 5 verifies that exact predicate,
+and Section 6 checks every size parameter.
+
+The \texttt{Count} clause of the latter gives \[
+ \#C(\mathbb Q)\le\operatorname{ack}(11,g+6)
+ \qquad(g\ge2)
+\tag{2}
+\] for a smooth proper geometrically integral curve of genus \(g\). Only
+this clause is used in the planar cardinality argument; the separate
+\texttt{Model} clause is not needed.
+
+\subsection{2. Rational coordinates and anchor
+selection}\label{rational-coordinates-and-anchor-selection}
+
+If the affine span of \(S\) is proper, one affine linear equation
+suffices. Suppose otherwise. Choose \(n+1\) affinely independent points
+of \(S\). Extend this list, whenever possible, while maintaining the
+property that every \(n+1\) selected points are affinely independent.
+
+If the procedure stops after \(m<2n\) points, each additional point of
+\(S\) lies in an affine hyperplane spanned by some \(n\) selected
+points. Otherwise that point could be added. The selected points
+themselves also lie in the union of these hyperplanes, since
+\(m\ge n+1\). Consequently \(S\) lies in the zero set of a product of at
+most
+
+\[
+\binom{m}{n}\le\binom{2n-1}{n}<2^{2n}
+\tag{3}
+\]
+
+nonzero affine linear polynomials. This already proves Theorem 1.1.
+
+We may therefore suppose that \(S\) contains \(k=2n\) anchors
+\(A_1,\ldots,A_k\), with every \(n+1\) affinely independent. Every
+subset of at most \(n+1\) anchors is then affinely independent.
+
+\subsubsection{Rational coordinates and a positive rational Gram
+form}\label{rational-coordinates-and-a-positive-rational-gram-form}
+
+Translate \(A_1\) to the origin and take the vectors
+
+\[
+v_j=A_{j+1}-A_1,\qquad 1\le j\le n,
+\]
+
+as a real linear basis. Their Gram matrix \(G\) has rational entries,
+since
+
+\[
+G_{ij}=\langle v_i,v_j\rangle
+=\frac{\|v_i\|^2+\|v_j\|^2-\|v_i-v_j\|^2}{2}.
+\tag{4}
+\]
+
+It is positive definite. For every \(P\in S\),
+
+\[
+\langle P-A_1,v_j\rangle
+=\frac{\|P-A_1\|^2+\|v_j\|^2-\|P-A_{j+1}\|^2}{2}\in\mathbb Q.
+\tag{5}
+\]
+
+The coordinate vector of \(P-A_1\) is therefore in \(\mathbb Q^n\), by
+multiplying (5) by \(G^{-1}\). Thus one fixed invertible real affine
+change sends \(S\) into \(\mathbb Q^n\), sends all anchors to points
+\(a_i\in\mathbb Q^n\), and changes the squared Euclidean metric to
+
+\[
+Q(x)=x^{\mathsf T}Gx,\qquad
+\langle x,y\rangle_G=x^{\mathsf T}Gy.
+\tag{6}
+\]
+
+All pairwise distances in this metric remain rational. Affine
+independence and polynomial degree are preserved.
+
+\subsection{3. The geometrically integral distance
+cover}\label{the-geometrically-integral-distance-cover}
+
+Define
+
+\[
+X:\quad y_i^2=q_i(x):=Q(x-a_i),
+\qquad 1\le i\le k=2n,
+\tag{7}
+\]
+
+in \(\mathbb A^{n+k}_{\mathbb Q}=\mathbb A^{3n}_{\mathbb Q}\). Every
+point of the transformed \(S\) lifts to \(X(\mathbb Q)\), using its
+rational distances from the anchors.
+
+For \(n\ge3\), each \(q_i\) is irreducible over \(\mathbb C\): after
+translation it is a quadratic form of rank \(n\ge3\), whereas a product
+of two linear forms has rank at most two. The polynomials \(q_i\) are
+distinct and nonassociate. Their affine zero hypersurfaces have
+different unique singular points, namely \(a_i\).
+
+For \(n\ge3\), the valuation along \(q_i=0\) detects the exponent of
+\(q_i\) modulo two. For \(n=2\), use real linear coordinates in which
+\(Q\) is the Euclidean quadratic form, and write \(u=x_1+ix_2\),
+\(v=x_1-ix_2\). Then \(q_i=(u-u_i)(v-v_i)\). Distinct real anchors have
+distinct \(u_i\) and distinct \(v_i\). The valuation along \(u=u_i\)
+therefore detects precisely the \(i\)-th radicand. The same independence
+conclusion holds in both cases. Hence their classes are independent in
+
+\[
+\mathbb C(x_1,\ldots,x_n)^\times/
+\mathbb C(x_1,\ldots,x_n)^{\times2}.
+\]
+
+It follows that the extension obtained by adjoining all \(\sqrt{q_i}\)
+has degree \(2^k\), with group \((\mathbb Z/2\mathbb Z)^k\).
+
+The coordinate algebra
+
+\[
+R=\mathbb Q[x_1,\ldots,x_n,y_1,\ldots,y_k]/
+(y_i^2-q_i)
+\tag{8}
+\]
+
+is free over \(\mathbb Q[x_1,\ldots,x_n]\), with basis
+
+\[
+y_1^{\epsilon_1}\cdots y_k^{\epsilon_k},
+\qquad \epsilon_i\in\{0,1\}.
+\tag{9}
+\]
+
+After extension to \(\mathbb C\) and then to \(\mathbb C(x)\), its
+generic fibre is the field just described. Freeness makes the
+localization map injective. Thus \(R\otimes\mathbb C\) is a domain,
+proving geometric integrality.
+
+The projective equations
+
+\[
+y_i^2=Q(x-a_i z)
+\tag{10}
+\]
+
+define a complete intersection in \(\mathbb P^{n+k}\). The monic
+equations form a regular sequence; the graded algebra is finite free of
+rank \(2^k\) over \(\mathbb Q[x_1,\ldots,x_n,z]\). Its Hilbert series is
+
+\[
+\frac{(1-t^2)^k}{(1-t)^{n+k+1}}
+=\frac{(1+t)^k}{(1-t)^{n+1}},
+\]
+
+so the projective degree is \(2^k=2^{2n}\). The affine chart \(z\ne0\)
+is dense: the hyperplane section \(z=0\) has dimension at most \(n-1\),
+as is also immediate from the finite projection to \(\mathbb P^n\). Thus
+this complete intersection is the projective closure of \(X\). Its
+singularities at infinity are not presumed canonical; they are treated
+by changing the base of the finite cover.
+
+\subsection{4. A quadric compactification and its branch
+intersections}\label{a-quadric-compactification-and-its-branch-intersections}
+
+\textbf{Proof outline for Sections 4--5.} Compactify the affine metric
+space as a smooth quadric. Squared distance from a real point is the
+ratio of its tangent hyperplane section to the section at infinity.
+Positive definiteness makes the associated projective quadratic form
+Lorentzian; its real isotropic vectors give a direct transversality
+argument for every branch intersection. The resulting multiquadratic
+cover has only ordinary double points and an ample canonical divisor.
+This is the distance-cover method of Ascher, Braune, and Turchet (2020,
+Proposition 5.1), with the compactification and all intersections
+treated uniformly in the dimension.
+
+In \(\mathbb P^{n+1}\), with coordinates \([x:u:v]\), put
+
+\[
+\mathcal Q=\{Q(x)-uv=0\},\qquad
+p_i=[a_i:Q(a_i):1],\qquad p_\infty=[0:1:0].
+\tag{11}
+\]
+
+The quadric \(\mathcal Q\) is smooth. Its chart \(v=1\) is
+\(\mathbb A^n\), with \(u=Q(x)\). Write \(H\) for its hyperplane class.
+The tangent sections at the displayed points are
+
+\[
+D_i=\mathcal Q\cap\{\ell_i=0\},\qquad
+\ell_i=u-2a_i^{\mathsf T}Gx+Q(a_i)v,
+\qquad D_\infty=\mathcal Q\cap\{v=0\}.
+\]
+
+On the affine chart, \(\ell_i/v=Q(x-a_i)=q_i(x)\). Thus the distance
+square roots of Section 3 define a finite cover of this projective base.
+
+Let \(\langle\ ,\ \rangle\) be the bilinear form associated with
+\(Q(x)-uv\). Its real signature is \((n+1,1)\), and
+
+\[
+\langle p_i,p_j\rangle=-\tfrac12Q(a_i-a_j)<0\quad(i\ne j),
+\qquad \langle p_i,p_\infty\rangle=-\tfrac12.
+\tag{12}
+\]
+
+Any collection of at most \(n+1\) of these vectors is linearly
+independent. For a collection of finite vectors, a relation would be an
+affine dependence among their anchors. For a collection including
+\(p_\infty\), examine the \(x\)- and \(v\)-coordinates first, obtaining
+an affine dependence among at most \(n\) anchors; the coefficient of
+\(p_\infty\) then also vanishes.
+
+The span \(W\) of any two or more of these independent vectors is
+nondegenerate. Indeed, the sum of two has negative square by (12), and
+the orthogonal complement of this timelike vector is positive definite.
+The subspace \(W\) consequently has a nondegenerate Lorentzian
+restriction, and its orthogonal complement is positive definite. The
+intersection of the corresponding tangent sections is precisely the
+projective quadric of \(W^\perp\). After complexification, it is smooth
+of the expected dimension for \(2\le\dim W\le n\). For \(\dim W=n+1\),
+its quadratic form has rank one and its projective zero locus is empty.
+Hence no \(n+1\) distinct branch sections meet, and every intersection
+of two or more sections is transverse.
+
+Each individual tangent section has exactly one quadratic vertex, at its
+tangency point. That point is on no other section by (12). For \(n=2\),
+a tangent section is the union of two ruling lines meeting at that
+vertex; the preceding statements remain valid. Away from the individual
+vertices, the total reduced branch divisor is therefore a simple
+normal-crossings divisor, with at most \(n\) components through a point.
+
+\subsection{5. The normalized cover is of general
+type}\label{the-normalized-cover-is-of-general-type}
+
+Normalize \(\mathcal Q\) in the function field obtained by adjoining
+
+\[
+y_i=\sqrt{\ell_i/v},\qquad 1\le i\le k=2n,
+\]
+
+and denote the resulting finite cover by
+
+\[
+\pi:Z\longrightarrow\mathcal Q.
+\tag{13}
+\]
+
+Section 3 proves that its square classes are independent. Thus \(Z\) is
+geometrically integral, with degree \(2^k\) and Galois group
+\((\mathbb Z/2\mathbb Z)^k\). The branch locus consists exactly of
+\(D_1,\ldots,D_k,D_\infty\). Its inertia labels are the coordinate
+vectors \(e_i\) on \(D_i\), and the all-ones vector \(e_1+\cdots+e_k\)
+on \(D_\infty\). At most \(n<k\) sections meet away from the vertices,
+so the corresponding labels are independent.
+
+At a normal-crossing point, extract square roots of the units in an
+étale neighbourhood and change Kummer generators according to the
+independent inertia labels. The cover is then a product of the
+coordinate maps \(t_j\mapsto t_j^2\); in particular it is smooth. At a
+finite vertex \(p_i\), all other radicands are nonzero units. The
+remaining double cover has, after an étale change of coordinates, the
+ordinary-double-point equation
+
+\[
+z^2=w_1^2+\cdots+w_n^2.
+\tag{14}
+\]
+
+At \(p_\infty\), the original radicands all have poles, so one must
+first change generators. Use \(v/\ell_1\) and \(\ell_i/\ell_1\) for
+\(2\le i\le k\). The latter are units near \(p_\infty\). In the chart
+\(u=1\), the quadric equation is \(v=Q(x)\), and \(\ell_1\) is a unit.
+The former generator therefore again gives (14), after extracting the
+unit square root. This checks infinity as well as the affine chart.
+
+Blowing up the vertex of (14) resolves it. Adjunction in the blown-up
+affine space gives discrepancy \(n-2\), which is nonnegative for
+\(n\ge2\). Thus all singularities of \(Z\) are canonical. In the surface
+case the discrepancy is zero; no argument that requires \(n\ge3\) is
+being used.
+
+Since \(K_{\mathcal Q}=-nH\) and every tangent section has class \(H\),
+the ramification formula gives
+
+\[
+K_Z=\pi^*\left(K_{\mathcal Q}+\tfrac12D_\infty+
+\tfrac12\sum_{i=1}^{2n}D_i\right)
+=\frac12\pi^*H.
+\tag{15}
+\]
+
+This rational divisor is ample. On a smooth projective resolution its
+pullback differs from the canonical divisor by an effective discrepancy
+divisor, so the latter is big. This is the canonical-singularity
+interface in Ascher, Braune, and Turchet (2020, Lemma 4.2). The affine
+distance variety \(X\) has the same function field as \(Z\), hence is of
+general type in the required birational sense. In particular, the
+calculation treats the common locus at infinity rather than relying on
+adjunction on the original singular complete intersection.
+
+\subsubsection{The exact GeneralType
+predicate}\label{the-exact-generaltype-predicate}
+
+We spell out the dictionary needed for UniformBombieriLang. Let \(M\) be
+the smooth proper model just constructed, \(K=\mathbb C(M)\), and
+\(n=\dim M\). Since \(K_M\) is big, for some \(m>0\) there are regular
+pluricanonical sections \(s_0,s_1,\ldots,s_n\), with \(s_0\ne0\), whose
+ratios
+
+\[
+z_i=s_i/s_0
+\]
+
+are a transcendence basis of \(K/\mathbb C\). In characteristic zero the
+derivations dual to that basis extend over the finite algebraic
+extension, giving \(D_i(z_j)=\delta_{ij}\). Put
+\(\eta=dz_1\wedge\cdots\wedge dz_n\) and write
+\(s_0=g\eta^{\otimes m}\). Then \(g\ne0\), and each
+\(gz_i\eta^{\otimes m}=s_i\) is regular.
+
+Every discrete valuation ring of \(K\) trivial on \(\mathbb C\) has a
+centre on \(M\), by properness. At the centre choose regular functions
+\(u_1,\ldots,u_n\) whose differentials form a basis; smoothness gives
+such local étale coordinates. A regular pluricanonical section is
+\(a(du_1\wedge\cdots\wedge du_n)^{\otimes m}\) for \(a\) in that local
+ring and hence in the valuation ring. Therefore
+
+\[
+g=a\det(D_i u_j)^m,
+\]
+
+and the same holds with \(gz_i\) in place of \(g\). This is exactly the
+printed Regular condition. Finite generation and the duality matrix
+condition are also satisfied. Thus the file's GeneralType predicate
+holds, not merely the classical terminology.
+
+The coordinate functions of the affine integral variety \(X\) generate
+its function field. In the printed Dominates definition, take the full
+function field, denominator one, and a list of at least \(3n\)
+coordinate polynomials, padded by zeros if needed. Their degree is one,
+and the field is not the constant field. This verifies the required
+Dominates premise.
+
+\subsection{6. Exact uniformity and descent of the exceptional
+polynomial}\label{exact-uniformity-and-descent-of-the-exceptional-polynomial}
+
+\textbf{Proof outline.} The announced input bounds a polynomial on the
+distance cover. Linear algebra descends its coefficients to the
+rationals. Taking its norm under the sign-change group produces a
+polynomial on the original affine space; the monic quadratic equations
+ensure that reducing this norm does not increase its degree. This is the
+quantitative projection step behind the dimension-only constant.
+
+Apply the Uniform conjunct with
+
+\[
+k=\mathbb C,\qquad
+N=3n,\qquad \sigma=3n,\qquad
+t=\varnothing,\qquad K=\mathbb Q.
+\tag{16}
+\]
+
+The rank of the intermediate field is one, the ambient dimension is
+\(3n\), and the equations (7) have degree two. All the exact hypotheses
+in Uniformly are therefore met.
+
+It gives a polynomial \(P\), of total degree at most \(B_n\), which
+vanishes on \(X(\mathbb Q)\) but does not vanish identically on \(X\).
+Initially its coefficients may be complex. They can be chosen rational,
+as follows.
+
+In the finite-dimensional vector space of polynomials of degree at most
+\(B_n\), vanishing at every rational point of \(X\) is a system of
+linear equations with rational coefficients. The space of its complex
+solutions is the scalar extension of its rational kernel: finitely many
+rows span the row space, even though the original set of rational points
+can be infinite. The subspace of polynomials vanishing identically on
+\(X\) also descends to \(\mathbb Q\), since the ideal and the free basis
+(9) are rational. If every rational kernel vector vanished identically,
+every vector in its complex scalar extension would do so, contrary to
+the supplied \(P\). Choose a rational kernel vector \(P_0\) that does
+not vanish identically on \(X\).
+
+In the domain \(R\) of (8), form
+
+\[
+F_0(x)=
+\prod_{\epsilon\in\{\pm1\}^{k}}
+P_0(x,\epsilon_1y_1,\ldots,\epsilon_ky_k).
+\tag{17}
+\]
+
+Every factor is nonzero in \(R\), so the product is nonzero. It is
+invariant under all sign changes. The free basis (9) shows that the
+invariant subring is exactly \(\mathbb Q[x_1,\ldots,x_n]\). Thus \(F_0\)
+is an ordinary nonzero polynomial in the base coordinates.
+
+Before reduction its total degree is at most \(2^kB_n\). Replacing
+\(y_i^2\) by \(q_i(x)\) does not increase total degree, since both have
+degree two. Hence
+
+\[
+\deg F_0\le2^kB_n=2^{2n}\operatorname{ack}(23,3n+1)=D_n.
+\tag{18}
+\]
+
+Every transformed point of \(S\) has a rational lift on which \(P_0\)
+vanishes, so its value in the product (17) is zero. Composing \(F_0\)
+with the inverse affine coordinate map gives the required nonzero real
+polynomial \(F\), with the same degree. This completes the proof of
+Theorem 1.1.
+
+A nonzero real polynomial cannot vanish on a nonempty Euclidean open
+set. Its closed zero set therefore cannot contain a dense subset of
+\(\mathbb R^n\), proving the topological consequence.
+
+\subsection{7. The planar cardinality
+bound}\label{the-planar-cardinality-bound}
+
+\textbf{Proof outline.} Ascher, Braune, and Turchet's curve-cover
+argument reduces each real irreducible component to a curve of genus at
+least two. The line and circle exceptions are exactly the reason for the
+general-position hypothesis. We propagate the uniform curve count
+through their bounds, accounting explicitly for singular points and the
+inversion of conics.
+
+A similarity with rational scale factor puts two points of the set at
+\((0,0)\) and \((1,0)\). Subtracting their squared-distance equations
+makes every first coordinate rational. A third noncollinear point then
+shows that the second coordinates are in \(\sqrt{k}\mathbb Q\) for one
+positive rational \(k\). Thus points may be written as \((x,\sqrt{k}y)\)
+with \(x,y\in\mathbb Q\); the case in which no third point exists lies
+on a line. This is Shaffaf's normalization (2018, Lemma 2) and
+Ascher--Braune--Turchet Lemma 3.1.
+
+Let \(S\) satisfy the finite-set hypotheses of Theorem 1.2. Theorem 1.1
+supplies a containing polynomial \(Q\) of degree at most \(D\). Factor
+\(Q\) into irreducible complex plane curves. There are at most \(D\)
+components, each of degree at most \(D\). If a component \(C\) is not
+defined over \(\mathbb R\), its real points lie in \(C\cap\overline C\),
+so there are at most \((\deg C)^2\) by Bézout. Such a component
+contributes fewer than \(U_D\) points.
+
+For a real component of degree \(d\ne2\), the curve-cover construction
+has the following precise bounds. If \(d=1\) and at least five points of
+\(S\) lie outside the line, three anchors can be chosen so that their
+six isotropic lines meet it in six distinct points. If \(d\ge3\), either
+there are fewer than
+
+\[
+d(d-1)+\frac52d+1
+\]
+
+smooth points of \(S\) on \(C\), or three anchors can be chosen whose
+six isotropic lines meet \(C\) transversely at at least six points.
+Indeed the dual-curve bound removes at most \(d(d-1)\) bad anchors, the
+isotropic point at infinity removes at most \(d/2\) further anchors, and
+the remaining \(2d+1\) anchors allow three choices with disjoint
+transverse intersections. This is precisely the transversality count of
+Ascher, Braune, and Turchet (2020, Lemma 3.2). Their Lemma 3.3 gives the
+resulting curve cover. We retain the bounds here to perform the explicit
+genus substitution, including singular points and rational descent.
+
+Before applying rational descent, a component with at most \(d^2\)
+points contributes at most that many and is already covered by \(U_D\).
+In the remaining case, rescaling the second coordinate by \(1/\sqrt{k}\)
+gives a degree-\(d\) curve with more than \(d^2\) rational points. It is
+defined over \(\mathbb Q\), since otherwise a distinct conjugate would
+contain all those points, contrary to Bézout. For \(d\ge3\), the
+displayed transversality threshold exceeds \(d^2\), so this extra
+alternative is automatic there; for a line it explicitly handles zero or
+one point. Adjoining the square root of the product of the three
+distance quadratics now gives a geometrically connected double cover
+\(C'\) over \(\mathbb Q\). The ramification degree \(r\) satisfies
+\(6\le r\le6d\). Riemann--Hurwitz and the plane arithmetic-genus bound
+give
+
+\[
+2\le g(C')=2g(C)-1+r/2\le d^2+1.
+\]
+
+All smooth points of \(C\cap S\), except possibly the three anchors,
+lift to rational points of \(C'\): away from the anchors the product of
+distances is a nonzero rational square, so the two points in the fiber
+are rational and smooth. The exact curve count (2) bounds their number
+by \(\operatorname{ack}(11,d^2+7)+3\). There are at most
+\((d-1)(d-2)/2\) singular points of \(C\). Including both the
+small-intersection alternative and those singular points is bounded
+conservatively by
+
+\[
+2(d+2)^2+\operatorname{ack}(11,d^2+7)+3.
+\]
+
+For a conic, invert about a point in \(C\cap S\) with rational radius
+one. The distance identity
+
+\[
+|I(P)-I(Q)|=\frac{|P-Q|}{|P-O|\,|Q-O|}
+\]
+
+preserves rational distances, including after adjoining the inversion
+center \(O\). A circle through \(O\) maps to a line, and its four
+outsiders together with \(O\) give the required five outsiders. A real
+nonsingular conic other than a circle maps to an irreducible cubic. The
+preceding bounds therefore apply, losing at most one original point.
+Real irreducible degenerate conics over \(\mathbb C\) do not occur.
+Since \(D\ge3\), the displayed definition of \(U_D\) covers all cases.
+
+General position ensures the required five outsiders to every line and
+four to every circle. Summing over at most \(D\) components proves
+Theorem 1.2. Sets with fewer than six points satisfy Theorem 1.2
+trivially. \(\square\)
+
+By Theorem 1.1, an infinite planar set is contained in a finite union of
+algebraic curves. At least one irreducible component meets it infinitely
+often. The curve-cover argument just given applies to an arbitrary set
+after choosing its finitely many anchors: every other smooth point lifts
+to the same genus-at-least-two curve. Its finite point bound excludes an
+infinite intersection with a component other than a line or circle. For
+a line, five points outside would give the same contradiction; for a
+circle, four points outside become five after inversion and adjoining
+the center. This recovers exactly Solymosi and de Zeeuw's Theorems
+2.1--2.2 and proves the infinite-set assertion without an additional
+arithmetic input.
+
+\subsection{8. Scope and verification}\label{scope-and-verification}
+
+The degree bound depends only on the ambient dimension. It does not
+depend on anchor heights, distances between anchors, the Gram matrix, or
+the cardinality of the set. It is an existence bound for a containing
+hypersurface, not an algorithm for recovering one from an oracle
+describing an infinite set. The planar cardinality theorem is not
+asserted in higher dimension under affine general position alone. Qiu
+(2026, Theorem 1.2) constructs infinite rational-distance sets in affine
+general position in every dimension; such examples are compatible with
+algebraic containment. The theorem's exact statement, rather than only
+its abstract, was read for this comparison.
+
+The geometric deductions were developed by GPT-6 Astra (OpenAI), ChatGPT
+Pro mode, in a research run of 7--8 December 2026. The unification of
+the planar and higher-dimensional proofs, the quadric compactification
+independently reconstructed in a statement-only review, a fresh
+full-proof review, source corrections, and numerical checks were made in
+its continuation, also by GPT-6 Astra (OpenAI), ChatGPT Pro mode. These are
+mathematical AI checks; no human expert review or formal kernel
+verification of this consequence is recorded. Detailed check events and
+source hashes are in the paper's public records.
+
+\subsection{References}\label{references}
+
+Alpöge, L., \& a collaborator. (2026, December 7). \emph{Announced
+theorem statements} {[}Lean statement files{]}.
+\url{https://alpo.ge/statements_only}. Exact files:
+\texttt{UniformBombieriLang.lean} and
+\texttt{UniformMordellCountSharp.lean}.
+
+Ascher, K., Braune, L., \& Turchet, A. (2020). The Erdős--Ulam problem,
+Lang's conjecture, and uniformity. \emph{Bulletin of the London
+Mathematical Society, 52}(6), 1053--1063.
+\url{https://doi.org/10.1112/blms.12381}. Open author text:
+\url{https://arxiv.org/abs/1901.02616v2}. Exact places: Theorem 1.1,
+Lemmas 3.1--3.3, Propositions 3.4, 3.6 and 5.1.
+
+Chow, T. (2024, December 23). Higher-dimensional analogue of Erdős--Ulam
+problem. \emph{MathOverflow}, question 484679.
+\url{https://mathoverflow.net/questions/484679/higher-dimensional-analogue-of-erdos-ulam-problem}
+
+Corvaja, P., Turchet, A., \& Zannier, U. (2025). Rational distances from
+given rational points in the plane. \emph{Geometriae Dedicata, 219},
+Article 59. \url{https://doi.org/10.1007/s10711-025-01019-0}. Open
+author text: \url{https://arxiv.org/abs/2403.02030}. Exact place:
+Section 7, Propositions 7.1--7.2 and the ensuing product-quotient
+discussion.
+
+Qiu, J. (2026). \emph{Infinite rational distance sets in affine general
+position: Constructions in every dimension} {[}Preprint{]}.
+\url{https://arxiv.org/abs/2608.23529}. Theorem 1.2; read for
+comparison, not used in the proof.
+
+Shaffaf, J. (2018). A solution of the Erdős--Ulam problem on rational
+distance sets assuming the Bombieri--Lang conjecture. \emph{Discrete \&
+Computational Geometry, 60}, 283--293.
+\url{https://doi.org/10.1007/s00454-018-0003-3}. Open author text:
+\url{https://arxiv.org/abs/1501.00159}. Exact place: Lemma 2 and the
+distance-surface reduction.
+
+Solymosi, J., \& de Zeeuw, F. (2010). On a question of Erdős and Ulam.
+\emph{Discrete \& Computational Geometry, 43}(2), 393--401.
+\url{https://doi.org/10.1007/s00454-009-9179-x}. Open author text:
+\url{https://arxiv.org/abs/0806.3095v2}. Theorems 2.1 and 2.2, with
+their proofs.
+
+Tao, T. (2014, December 20). The Erdos--Ulam problem, varieties of
+general type, and the Bombieri--Lang conjecture. \emph{What's new}.
+\url{https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/}
+
+\end{document}
