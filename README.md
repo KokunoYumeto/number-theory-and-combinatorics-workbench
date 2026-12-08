@@ -14,7 +14,7 @@ A research workbench on questions about the integers (odd perfect numbers, Giuga
 | [WB-0138](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0138.md) | [A polynomial bound for the least prime factor of an odd perfect number with restricted exponents, after Fletcher, Nielsen, Ochem and Yamada](https://hexagonmath.org/2612.00265) | deposited, version 1 | [`work/WB-0138/v1`](work/WB-0138/v1/README.md) |
 | [WB-0153](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0153.md) | [For every shift c, the Erdős–Straus denominator (p+c)/4 fails for ≍ X/(log X)^{3/2} primes](https://hexagonmath.org/2612.00589) | deposited, version 1 | [`work/WB-0153/v1`](work/WB-0153/v1/README.md) |
 | [WB-0156](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0156.md) | [All equality cases in sharp L¹ stability on the circle and interval](https://hexagonmath.org/2612.00627) | deposited, version 1 | [`work/WB-0156/v1`](work/WB-0156/v1/README.md) |
-| [WB-0164](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0164.md) | [Rational-distance sets lie in hypersurfaces of bounded degree](https://hexagonmath.org/2612.00825) | deposited, version 1 | [`work/WB-0164/v1`](work/WB-0164/v1/README.md) |
+| [WB-0164](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0164.md) | [Rational-distance sets lie in hypersurfaces of bounded degree](https://hexagonmath.org/2612.00825) | deposited, version 2 | [`work/WB-0164/v2`](work/WB-0164/v2/README.md) |
 
 ## How this repository works
 
