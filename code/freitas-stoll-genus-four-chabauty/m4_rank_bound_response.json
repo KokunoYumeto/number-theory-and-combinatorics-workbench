@@ -1,0 +1,1 @@
+{"success":true,"stdout":"M4_MAGMA_VERSION 2.30-1\nM4_SEL2_INVARIANTS [ 2, 2 ]\nM4_RATIONAL_2_TORSION_INVARIANTS [ 2 ]\nM4_RANK_UPPER_BOUND_ONE_VERIFIED 12.200\n","exit_code":0,"truncated":false,"magma":{"version":"2.30-1","seed":2498140063,"time_sec":12.3,"memory":"32.09MB"},"warnings":[]}

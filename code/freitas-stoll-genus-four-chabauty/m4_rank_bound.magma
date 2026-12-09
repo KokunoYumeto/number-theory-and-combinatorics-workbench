@@ -1,0 +1,19 @@
+// Public curve and published rank computation from Freitas--Stoll, Section 7.
+// Fresh session; default rigorous class-group bounds; no GRH flag.
+SetQuitOnError(true);
+vmajor, vminor, vpatch := GetVersion();
+printf "M4_MAGMA_VERSION %o.%o-%o\n", vmajor, vminor, vpatch;
+SetSeed(1);
+R<x> := PolynomialRing(Rationals());
+f := 30*x^9 + 75*x^8 - 360*x^7 - 300*x^6 + 756*x^5
+     + 330*x^4 - 360*x^3 - 60*x^2 + 30*x + 3;
+C := HyperellipticCurve(f);
+J := Jacobian(C);
+t0 := Cputime();
+S, mS := TwoSelmerGroup(J);
+print "M4_SEL2_INVARIANTS", Invariants(S);
+T := TwoTorsionSubgroup(J);
+print "M4_RATIONAL_2_TORSION_INVARIANTS", Invariants(T);
+assert Invariants(S) eq [2, 2];
+assert Invariants(T) eq [2];
+print "M4_RANK_UPPER_BOUND_ONE_VERIFIED", Cputime(t0);

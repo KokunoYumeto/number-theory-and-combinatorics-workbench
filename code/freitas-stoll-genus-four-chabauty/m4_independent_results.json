@@ -1,0 +1,217 @@
+{
+  "event": "fresh independent computation of analytic and finite-field implications",
+  "scope": "Newton sums supplied by separate exact Cantor certificate; no rank replay",
+  "primitive_coefficients_degrees_1_to_7": [
+    [
+      "-1/24",
+      "5/144",
+      "-35/432",
+      "445/5184",
+      "-3637/15552",
+      "23471/93312",
+      "-547805/653184"
+    ],
+    [
+      "-1/24",
+      "1/72",
+      "-25/432",
+      "65/2592",
+      "-2569/15552",
+      "881/15552",
+      "-406979/653184"
+    ],
+    [
+      "-1/24",
+      "-1/144",
+      "-7/144",
+      "-95/5184",
+      "-2257/15552",
+      "-7559/93312",
+      "-53609/93312"
+    ],
+    [
+      "-1/24",
+      "-1/36",
+      "-23/432",
+      "-71/1296",
+      "-2485/15552",
+      "-4711/23328",
+      "-420617/653184"
+    ]
+  ],
+  "correct_log_mod121": [
+    77,
+    44,
+    77,
+    55
+  ],
+  "wrong_source_functional_mod121": [
+    44,
+    11,
+    44,
+    0
+  ],
+  "primitive_log_mod11": [
+    7,
+    4,
+    7,
+    5
+  ],
+  "source_form_pairings_mod11": [
+    5,
+    0,
+    5
+  ],
+  "correct_form_pairings_mod11": [
+    0,
+    0,
+    0
+  ],
+  "torsion_characters": [
+    1,
+    1,
+    1,
+    -1,
+    -1
+  ],
+  "point_characters": [
+    1,
+    1,
+    -1,
+    -1,
+    1
+  ],
+  "four_classes": [
+    [
+      1,
+      1,
+      -1,
+      -1,
+      1
+    ],
+    [
+      1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "finite_point_table": [
+    {
+      "x": 0,
+      "ys": [
+        5,
+        6
+      ],
+      "characters": [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "in_four_class_span": false
+    },
+    {
+      "x": 1,
+      "ys": [
+        1,
+        10
+      ],
+      "characters": [
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "in_four_class_span": true
+    },
+    {
+      "x": 3,
+      "ys": [
+        1,
+        10
+      ],
+      "characters": [
+        1,
+        -1,
+        1,
+        1,
+        -1
+      ],
+      "in_four_class_span": false
+    },
+    {
+      "x": 6,
+      "ys": [
+        0
+      ],
+      "characters": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "in_four_class_span": false
+    },
+    {
+      "x": 8,
+      "ys": [
+        3,
+        8
+      ],
+      "characters": [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "in_four_class_span": false
+    },
+    {
+      "x": 9,
+      "ys": [
+        5,
+        6
+      ],
+      "characters": [
+        -1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "in_four_class_span": false
+    }
+  ],
+  "allowed_finite_points": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      10
+    ]
+  ],
+  "infinity_allowed": true,
+  "script_sha256": "2edd270de768eb76071b08509d1c8fe83beb72b674babf4dfc554f8b9ddf2fff"
+}
